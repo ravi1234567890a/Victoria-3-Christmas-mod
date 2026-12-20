@@ -1,0 +1,15 @@
+{
+  "name": "Merry Christmas, Austin!",
+  "id": "merry.christmas.austin",
+  "version": "4.0",
+  "supported_game_version": "1.12.*",
+  "short_description": "A Christmas campaign dedicated to Austin Tang: 60 events, a branching Grand Vision with alternate endings, the Baron Humbug rivalry, Christmas Through the Ages, a Christmas Cheer system with permanent rewards, and 9 decisions.",
+  "tags": [
+    "Events",
+    "Gameplay"
+  ],
+  "relationships": [],
+  "game_custom_data": {
+    "multiplayer_synchronized": true
+  }
+}

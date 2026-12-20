@@ -1,0 +1,129 @@
+mca_throw_christmas_party = {
+	is_shown = {
+		is_player = yes
+	}
+	possible = {
+		NOT = { has_modifier = mca_party_hangover }
+		NOT = { has_modifier = mca_christmas_party }
+	}
+	when_taken = {
+		add_modifier = { name = mca_christmas_party months = 6 }
+		add_modifier = { name = mca_party_hangover months = 18 }
+		mca_cheer_10 = yes
+	}
+}
+
+mca_appoint_austin = {
+	is_shown = {
+		is_player = yes
+		NOT = { has_variable = mca_austin_appointed }
+	}
+	possible = {
+		always = yes
+	}
+	when_taken = {
+		set_variable = mca_austin_appointed
+		trigger_event = { id = merry_christmas_austin.5 days = 1 popup = yes }
+		mca_cheer_15 = yes
+	}
+}
+
+mca_declare_national_holiday = {
+	is_shown = {
+		is_player = yes
+		NOT = { has_modifier = mca_national_holiday }
+	}
+	possible = {
+		OR = {
+			has_modifier = mca_cheer_tier_2
+			has_modifier = mca_cheer_tier_3
+			has_modifier = mca_cheer_tier_4
+		}
+	}
+	when_taken = {
+		add_modifier = { name = mca_national_holiday }
+		mca_cheer_20 = yes
+	}
+}
+
+mca_fund_santas_workshops = {
+	is_shown = {
+		is_player = yes
+	}
+	possible = {
+		NOT = { has_modifier = mca_santas_workshops }
+	}
+	when_taken = {
+		add_modifier = { name = mca_santas_workshops months = 24 }
+		mca_cheer_5 = yes
+	}
+}
+
+mca_send_christmas_greetings = {
+	is_shown = {
+		is_player = yes
+		mca_is_christmas_month = yes
+	}
+	possible = {
+		NOT = { has_modifier = mca_christmas_greetings }
+	}
+	when_taken = {
+		add_modifier = { name = mca_christmas_greetings months = 11 }
+		mca_cheer_5 = yes
+	}
+}
+
+mca_light_national_tree = {
+	is_shown = {
+		is_player = yes
+		mca_is_christmas_month = yes
+	}
+	possible = {
+		NOT = { has_modifier = mca_national_tree }
+	}
+	when_taken = {
+		add_modifier = { name = mca_national_tree months = 2 }
+		mca_cheer_5 = yes
+	}
+}
+
+mca_underdog_spirit_decision = {
+	is_shown = {
+		is_player = yes
+	}
+	possible = {
+		is_at_war = yes
+		NOT = { has_modifier = mca_underdog_rest }
+	}
+	when_taken = {
+		add_modifier = { name = mca_underdog_spirit months = 6 }
+		add_modifier = { name = mca_underdog_rest months = 24 }
+		mca_cheer_5 = yes
+	}
+}
+
+mca_lite_mode_on = {
+	is_shown = {
+		is_player = yes
+		NOT = { has_variable = mca_lite_mode }
+	}
+	possible = {
+		always = yes
+	}
+	when_taken = {
+		set_variable = mca_lite_mode
+	}
+}
+
+mca_lite_mode_off = {
+	is_shown = {
+		is_player = yes
+		has_variable = mca_lite_mode
+	}
+	possible = {
+		always = yes
+	}
+	when_taken = {
+		remove_variable = mca_lite_mode
+	}
+}

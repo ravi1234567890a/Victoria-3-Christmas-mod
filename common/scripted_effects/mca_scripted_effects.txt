@@ -1,0 +1,80 @@
+mca_init_vars = {
+	if = { limit = { NOT = { has_variable = mca_cheer } } set_variable = { name = mca_cheer value = 0 } }
+	if = { limit = { NOT = { has_variable = mca_christmases } } set_variable = { name = mca_christmases value = 0 } }
+}
+
+mca_update_cheer_tier = {
+	if = {
+		limit = { var:mca_cheer >= 300 NOT = { has_variable = mca_tier_4 } }
+		set_variable = mca_tier_4
+		remove_modifier = mca_cheer_tier_1 remove_modifier = mca_cheer_tier_2 remove_modifier = mca_cheer_tier_3
+		add_modifier = { name = mca_cheer_tier_4 }
+		trigger_event = { id = merry_christmas_austin.33 days = 1 popup = yes }
+	}
+	else_if = {
+		limit = { var:mca_cheer >= 150 NOT = { has_variable = mca_tier_3 } }
+		set_variable = mca_tier_3
+		remove_modifier = mca_cheer_tier_1 remove_modifier = mca_cheer_tier_2 remove_modifier = mca_cheer_tier_4
+		add_modifier = { name = mca_cheer_tier_3 }
+		trigger_event = { id = merry_christmas_austin.32 days = 1 popup = yes }
+	}
+	else_if = {
+		limit = { var:mca_cheer >= 75 NOT = { has_variable = mca_tier_2 } }
+		set_variable = mca_tier_2
+		remove_modifier = mca_cheer_tier_1 remove_modifier = mca_cheer_tier_3 remove_modifier = mca_cheer_tier_4
+		add_modifier = { name = mca_cheer_tier_2 }
+		trigger_event = { id = merry_christmas_austin.31 days = 1 popup = yes }
+	}
+	else_if = {
+		limit = { var:mca_cheer >= 25 NOT = { has_variable = mca_tier_1 } }
+		set_variable = mca_tier_1
+		remove_modifier = mca_cheer_tier_2 remove_modifier = mca_cheer_tier_3 remove_modifier = mca_cheer_tier_4
+		add_modifier = { name = mca_cheer_tier_1 }
+		trigger_event = { id = merry_christmas_austin.30 days = 1 popup = yes }
+	}
+}
+
+mca_cheer_5 = {
+	mca_init_vars = yes
+	custom_tooltip = mca_cheer_tt_5
+	hidden_effect = {
+		change_variable = { name = mca_cheer add = 5 }
+		mca_update_cheer_tier = yes
+	}
+}
+
+mca_cheer_10 = {
+	mca_init_vars = yes
+	custom_tooltip = mca_cheer_tt_10
+	hidden_effect = {
+		change_variable = { name = mca_cheer add = 10 }
+		mca_update_cheer_tier = yes
+	}
+}
+
+mca_cheer_15 = {
+	mca_init_vars = yes
+	custom_tooltip = mca_cheer_tt_15
+	hidden_effect = {
+		change_variable = { name = mca_cheer add = 15 }
+		mca_update_cheer_tier = yes
+	}
+}
+
+mca_cheer_20 = {
+	mca_init_vars = yes
+	custom_tooltip = mca_cheer_tt_20
+	hidden_effect = {
+		change_variable = { name = mca_cheer add = 20 }
+		mca_update_cheer_tier = yes
+	}
+}
+
+mca_cheer_minus_10 = {
+	mca_init_vars = yes
+	custom_tooltip = mca_cheer_tt_minus_10
+	hidden_effect = {
+		change_variable = { name = mca_cheer add = -10 }
+		mca_update_cheer_tier = yes
+	}
+}

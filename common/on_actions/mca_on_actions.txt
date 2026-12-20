@@ -1,0 +1,7 @@
+# Checked once a month for every country; event triggers limit these to human players
+on_monthly_pulse_country = {
+	events = {
+		merry_christmas_austin.1   # welcome letter (once)
+		merry_christmas_austin.2   # Merry Christmas, Austin! (every December, starts the season)
+	}
+}

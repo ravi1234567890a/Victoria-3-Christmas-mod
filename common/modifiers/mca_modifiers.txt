@@ -1,0 +1,682 @@
+mca_cheer_tier_1 = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	country_prestige_add = 5
+}
+
+mca_cheer_tier_2 = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	country_prestige_add = 10
+	country_legitimacy_base_add = 3
+}
+
+mca_cheer_tier_3 = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	country_prestige_add = 15
+	country_legitimacy_base_add = 5
+	state_standard_of_living_add = 0.5
+	building_throughput_add = 0.02
+}
+
+mca_cheer_tier_4 = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	country_prestige_add = 25
+	country_legitimacy_base_add = 10
+	state_standard_of_living_add = 1
+	country_authority_add = 50
+	building_throughput_add = 0.05
+}
+
+mca_christmas_spirit = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	country_prestige_add = 10
+	country_legitimacy_base_add = 5
+}
+
+mca_gifts_for_all = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	state_standard_of_living_add = 2
+}
+
+mca_austins_banquet = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	country_prestige_add = 25
+	country_legitimacy_base_add = 10
+}
+
+mca_peace_on_earth = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	interest_group_approval_add = 3
+}
+
+mca_gingerbread_cake = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	country_authority_add = 50
+}
+
+mca_fruitcake = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	country_bureaucracy_add = 50
+}
+
+mca_chocolate_cake = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	country_influence_add = 25
+}
+
+mca_snowball_champion = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	country_prestige_add = 15
+}
+
+mca_hot_cocoa = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	state_mortality_mult = -0.1
+	state_standard_of_living_add = 1
+}
+
+mca_ig_pleased = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	interest_group_approval_add = 2
+}
+
+mca_ig_displeased = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds"
+	interest_group_approval_add = -2
+}
+
+mca_ig_delighted = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	interest_group_approval_add = 4
+}
+
+mca_ig_furious = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds"
+	interest_group_approval_add = -4
+}
+
+mca_minister_of_christmas = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	country_legitimacy_base_add = 5
+	country_prestige_add = 10
+}
+
+mca_christmas_market = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	goods_output_groceries_mult = 0.1
+	goods_output_liquor_mult = 0.1
+}
+
+mca_austin_opens_market = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	country_prestige_add = 10
+}
+
+mca_carols_at_court = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	country_legitimacy_base_add = 5
+}
+
+mca_caroling_nation = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	state_mortality_mult = -0.05
+}
+
+mca_christmas_tree_craze = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	goods_output_wood_mult = 0.1
+}
+
+mca_glass_ornaments = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	goods_output_glass_mult = 0.1
+}
+
+mca_christmas_cards = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	goods_output_paper_mult = 0.1
+	country_influence_add = 10
+}
+
+mca_diplomatic_cards = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	country_infamy_decay_mult = 0.1
+}
+
+mca_christmas_day_off = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	state_standard_of_living_add = 1
+	country_legitimacy_base_add = 5
+}
+
+mca_bah_humbug = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds"
+	country_construction_add = 10
+}
+
+mca_paper_crowns = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	country_prestige_add = 10
+}
+
+mca_quiet_christmas = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	country_authority_add = 25
+}
+
+mca_imported_geese = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	state_standard_of_living_add = 1
+}
+
+mca_turkey_dinner = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	goods_output_meat_mult = 0.1
+}
+
+mca_toy_soldiers = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	country_prestige_add = 5
+	unit_morale_recovery_mult = 0.1
+}
+
+mca_christmas_rations = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	unit_defense_mult = 0.05
+}
+
+mca_blizzard_relief = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	state_mortality_mult = -0.1
+}
+
+mca_snowed_in = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	state_standard_of_living_add = 1
+	country_construction_add = -5
+}
+
+mca_santa_sighted = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	country_prestige_add = 15
+}
+
+mca_sleigh_engineering = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	goods_output_engines_mult = 0.05
+}
+
+mca_holiday_rail = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	state_standard_of_living_add = 1
+	state_migration_pull_mult = 0.1
+}
+
+mca_holiday_fares = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	goods_output_transportation_mult = 0.1
+}
+
+mca_letters_from_abroad = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	country_influence_add = 15
+}
+
+mca_overseas_friendship = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	country_infamy_decay_mult = 0.15
+}
+
+mca_christmas_truce = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	country_war_exhaustion_casualties_mult = -0.1
+	country_prestige_add = 10
+}
+
+mca_christmas_offensive = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds"
+	unit_offense_mult = 0.1
+}
+
+mca_gift_pocket_watch = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	country_bureaucracy_add = 25
+}
+
+mca_gift_toy_train = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	state_infrastructure_add = 3
+}
+
+mca_gift_sweater = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	goods_output_clothes_mult = 0.1
+}
+
+mca_christmas_charity = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	state_standard_of_living_add = 2
+	country_legitimacy_base_add = 5
+}
+
+mca_new_year_fireworks = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	country_prestige_add = 10
+}
+
+mca_new_year_toast = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	country_legitimacy_base_add = 5
+	country_authority_add = 25
+}
+
+mca_anniversary_5 = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	country_prestige_add = 10
+}
+
+mca_anniversary_10 = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	country_prestige_add = 20
+}
+
+mca_anniversary_25 = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	country_prestige_add = 30
+	country_legitimacy_base_add = 10
+}
+
+mca_anniversary_50 = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	country_prestige_add = 25
+}
+
+mca_christmas_rush = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	building_throughput_add = 0.1
+}
+
+mca_seasonal_hiring = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	building_throughput_add = 0.05
+	state_standard_of_living_add = 0.5
+}
+
+mca_toy_exports = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	goods_output_furniture_mult = 0.1
+	goods_output_porcelain_mult = 0.05
+	country_influence_add = 10
+}
+
+mca_toys_at_home = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	state_standard_of_living_add = 1
+}
+
+mca_christmas_boom = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	country_construction_add = 15
+	building_throughput_add = 0.05
+}
+
+mca_christmas_crash = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds"
+	country_construction_add = -10
+	building_throughput_add = -0.05
+}
+
+mca_steady_markets = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	country_legitimacy_base_add = 5
+}
+
+mca_luxury_store = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	goods_output_luxury_clothes_mult = 0.1
+	goods_output_luxury_furniture_mult = 0.1
+}
+
+mca_peoples_store = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	goods_output_clothes_mult = 0.1
+	goods_output_furniture_mult = 0.05
+}
+
+mca_christmas_bonus = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	state_standard_of_living_add = 1
+}
+
+mca_no_bonus = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	country_construction_add = 5
+}
+
+mca_sacred_christmas = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	country_legitimacy_base_add = 5
+}
+
+mca_merry_commerce = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	goods_output_groceries_mult = 0.05
+	goods_output_liquor_mult = 0.05
+}
+
+mca_debate_won = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	country_legitimacy_base_add = 10
+}
+
+mca_holiday_decree = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	country_authority_add = 50
+}
+
+mca_christmas_friendship = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	country_influence_add = 25
+	country_infamy_decay_mult = 0.2
+}
+
+mca_christmas_leverage = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	country_prestige_add = 15
+	country_authority_add = 25
+}
+
+mca_ind_heavy = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	goods_output_steel_mult = 0.1
+	goods_output_iron_mult = 0.1
+	goods_output_coal_mult = 0.1
+}
+
+mca_ind_consumer = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	goods_output_clothes_mult = 0.1
+	goods_output_furniture_mult = 0.1
+	goods_output_tools_mult = 0.1
+}
+
+mca_ind_expo_open = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	country_prestige_add = 20
+	country_construction_add = 10
+}
+
+mca_ind_expo_secret = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	building_throughput_add = 0.05
+}
+
+mca_economic_miracle = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	building_throughput_add = 0.05
+	country_construction_add = 10
+}
+
+mca_prosperity_for_all = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	state_standard_of_living_add = 1
+	building_throughput_add = 0.02
+}
+
+mca_ref_lectures = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	country_bureaucracy_add = 25
+}
+
+mca_ref_press = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	country_legitimacy_base_add = 5
+}
+
+mca_ref_franchise = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	country_legitimacy_base_add = 10
+}
+
+mca_ref_experts = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	country_bureaucracy_add = 50
+}
+
+mca_christmas_charter = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	country_legitimacy_base_add = 10
+	state_standard_of_living_add = 0.5
+}
+
+mca_enlightened_crown = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	country_authority_add = 100
+	country_bureaucracy_add = 50
+}
+
+mca_con_open_fair = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	country_influence_add = 15
+	goods_output_groceries_mult = 0.05
+}
+
+mca_con_home_fair = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	goods_output_furniture_mult = 0.1
+	goods_output_clothes_mult = 0.05
+}
+
+mca_con_envoy = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	country_influence_add = 25
+	country_infamy_decay_mult = 0.2
+}
+
+mca_con_host = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	country_prestige_add = 25
+}
+
+mca_christmas_concord = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	country_influence_add = 40
+	country_infamy_decay_mult = 0.25
+}
+
+mca_merchant_empire = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	country_prestige_add = 30
+	building_throughput_add = 0.03
+}
+
+mca_humbug_challenge = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	country_legitimacy_base_add = 3
+}
+
+mca_humbug_olive_branch = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	country_infamy_decay_mult = 0.05
+}
+
+mca_press_war = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	country_authority_add = 25
+}
+
+mca_rival_workshops = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	goods_output_furniture_mult = 0.1
+	goods_output_porcelain_mult = 0.1
+}
+
+mca_humbug_defeated = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	country_prestige_add = 15
+	building_throughput_add = 0.02
+}
+
+mca_humbug_triumphant = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds"
+	country_legitimacy_base_add = -5
+}
+
+mca_humbug_buyout = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds"
+	country_construction_add = -15
+}
+
+mca_era_rail_a = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	state_infrastructure_add = 3
+}
+
+mca_era_rail_b = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	goods_output_transportation_mult = 0.1
+}
+
+mca_era_telegraph_a = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	country_influence_add = 15
+}
+
+mca_era_telegraph_b = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	country_bureaucracy_add = 25
+}
+
+mca_era_photo_a = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	country_prestige_add = 10
+}
+
+mca_era_photo_b = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	goods_output_glass_mult = 0.05
+	goods_output_paper_mult = 0.05
+}
+
+mca_era_lights_a = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	country_prestige_add = 15
+}
+
+mca_era_lights_b = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	goods_output_electricity_mult = 0.1
+}
+
+mca_era_phone_a = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	country_legitimacy_base_add = 5
+}
+
+mca_era_phone_b = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	goods_output_telephones_mult = 0.1
+}
+
+mca_era_auto_a = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	goods_output_automobiles_mult = 0.1
+}
+
+mca_era_auto_b = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	state_infrastructure_add = 3
+}
+
+mca_era_film_a = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	state_standard_of_living_add = 1
+}
+
+mca_era_film_b = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	country_influence_add = 20
+}
+
+mca_era_radio_a = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	country_legitimacy_base_add = 10
+}
+
+mca_era_radio_b = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	goods_output_radios_mult = 0.1
+}
+
+mca_era_air_a = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	country_bureaucracy_add = 25
+}
+
+mca_era_air_b = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	country_prestige_add = 15
+}
+
+mca_era_bells_a = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	country_legitimacy_base_add = 5
+}
+
+mca_era_bells_b = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	state_mortality_mult = -0.05
+}
+
+mca_austins_legacy = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	country_prestige_add = 25
+	country_legitimacy_base_add = 10
+	building_throughput_add = 0.05
+	country_influence_add = 25
+}
+
+mca_christmas_party = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	country_prestige_add = 10
+	country_legitimacy_base_add = 10
+}
+
+mca_party_hangover = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds"
+	country_bureaucracy_add = -10
+}
+
+mca_national_holiday = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	state_standard_of_living_add = 1
+	country_legitimacy_base_add = 5
+	country_bureaucracy_add = -10
+}
+
+mca_santas_workshops = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	goods_output_furniture_mult = 0.1
+	goods_output_porcelain_mult = 0.1
+}
+
+mca_christmas_greetings = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	country_influence_add = 20
+}
+
+mca_underdog_spirit = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	unit_offense_mult = 0.1
+	unit_defense_mult = 0.1
+	country_war_exhaustion_casualties_mult = -0.1
+}
+
+mca_underdog_rest = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds"
+	country_war_exhaustion_casualties_mult = 0.02
+}
+
+mca_national_tree = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	country_prestige_add = 15
+}

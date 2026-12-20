@@ -1,0 +1,2009 @@
+namespace = merry_christmas_austin
+
+merry_christmas_austin.1 = {
+	type = country_event
+	placement = root
+	title = merry_christmas_austin.1.t
+	desc = merry_christmas_austin.1.d
+	flavor = merry_christmas_austin.1.f
+	event_image = { video = "unspecific_signed_contract" }
+	on_opened_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+	duration = 3
+	trigger = {
+		is_player = yes
+		NOT = { has_variable = mca_welcomed }
+	}
+	immediate = {
+		set_variable = mca_welcomed
+		mca_init_vars = yes
+	}
+	option = {
+		name = merry_christmas_austin.1.a
+		default_option = yes
+		add_modifier = { name = mca_christmas_spirit months = 12 }
+		mca_cheer_5 = yes
+	}
+}
+
+merry_christmas_austin.2 = {
+	type = country_event
+	placement = root
+	title = merry_christmas_austin.2.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { NOT = { var:mca_christmases >= 2 } }
+				desc = merry_christmas_austin.2.d1
+			}
+			triggered_desc = {
+				trigger = { is_at_war = yes }
+				desc = merry_christmas_austin.2.d2
+			}
+			triggered_desc = {
+				trigger = { has_variable = mca_tier_4 }
+				desc = merry_christmas_austin.2.d3
+			}
+			triggered_desc = {
+				trigger = { has_variable = mca_austin_appointed }
+				desc = merry_christmas_austin.2.d4
+			}
+			desc = merry_christmas_austin.2.d
+		}
+	}
+	flavor = merry_christmas_austin.2.f
+	event_image = { video = "europenorthamerica_london_center" }
+	on_opened_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+	duration = 3
+	cooldown = { months = 6 }
+	trigger = {
+		is_player = yes
+		mca_is_christmas_month = yes
+	}
+	immediate = {
+		mca_init_vars = yes
+		change_variable = { name = mca_christmases add = 1 }
+		if = { limit = { NOT = { has_variable = mca_lite_mode } }
+			random_list = {
+				10 = { trigger_event = { id = merry_christmas_austin.10 days = 3 popup = yes } }
+				10 = { trigger_event = { id = merry_christmas_austin.11 days = 3 popup = yes } }
+				10 = { trigger_event = { id = merry_christmas_austin.12 days = 3 popup = yes } }
+				10 = { trigger_event = { id = merry_christmas_austin.13 days = 3 popup = yes } }
+				10 = { trigger_event = { id = merry_christmas_austin.15 days = 3 popup = yes } }
+				10 = { trigger_event = { id = merry_christmas_austin.17 days = 3 popup = yes } }
+			}
+			random_list = {
+				10 = { trigger_event = { id = merry_christmas_austin.14 days = 8 popup = yes } }
+				10 = { trigger_event = { id = merry_christmas_austin.16 days = 8 popup = yes } }
+				10 = { trigger_event = { id = merry_christmas_austin.25 days = 8 popup = yes } }
+				10 = { trigger_event = { id = merry_christmas_austin.26 days = 8 popup = yes } }
+				10 = { trigger_event = { id = merry_christmas_austin.27 days = 8 popup = yes } }
+				10 = { trigger_event = { id = merry_christmas_austin.28 days = 8 popup = yes } }
+			}
+			random_list = {
+				10 = { trigger_event = { id = merry_christmas_austin.18 days = 15 popup = yes } }
+				10 = { trigger_event = { id = merry_christmas_austin.19 days = 15 popup = yes } }
+				10 = { trigger_event = { id = merry_christmas_austin.20 days = 15 popup = yes } }
+				10 = { trigger_event = { id = merry_christmas_austin.21 days = 15 popup = yes } }
+				10 = { trigger_event = { id = merry_christmas_austin.80 days = 15 popup = yes } }
+				10 = { trigger_event = { id = merry_christmas_austin.81 days = 15 popup = yes } }
+				10 = { trigger_event = { id = merry_christmas_austin.82 days = 15 popup = yes } }
+				10 = { trigger_event = { id = merry_christmas_austin.83 days = 15 popup = yes } }
+			}
+			random_list = {
+				10 = { trigger = { game_date >= 1845.1.1 } trigger_event = { id = merry_christmas_austin.90 days = 20 popup = yes } }
+				10 = { trigger = { game_date >= 1852.1.1 } trigger_event = { id = merry_christmas_austin.91 days = 20 popup = yes } }
+				10 = { trigger = { game_date >= 1860.1.1 } trigger_event = { id = merry_christmas_austin.92 days = 20 popup = yes } }
+				10 = { trigger = { game_date >= 1882.1.1 } trigger_event = { id = merry_christmas_austin.93 days = 20 popup = yes } }
+				10 = { trigger = { game_date >= 1890.1.1 } trigger_event = { id = merry_christmas_austin.94 days = 20 popup = yes } }
+				10 = { trigger = { game_date >= 1905.1.1 } trigger_event = { id = merry_christmas_austin.95 days = 20 popup = yes } }
+				10 = { trigger = { game_date >= 1910.1.1 } trigger_event = { id = merry_christmas_austin.96 days = 20 popup = yes } }
+				10 = { trigger = { game_date >= 1924.1.1 } trigger_event = { id = merry_christmas_austin.97 days = 20 popup = yes } }
+				10 = { trigger = { game_date >= 1928.1.1 } trigger_event = { id = merry_christmas_austin.98 days = 20 popup = yes } }
+				10 = { trigger_event = { id = merry_christmas_austin.99 days = 20 popup = yes } }
+			}
+			trigger_event = { id = merry_christmas_austin.3 days = 18 popup = yes }
+			trigger_event = { id = merry_christmas_austin.4 days = 21 popup = yes }
+			trigger_event = { id = merry_christmas_austin.24 days = 30 popup = yes }
+		}
+		if = { limit = { NOT = { has_variable = mca_humbug_done } var:mca_christmases >= 3 }
+			if = { limit = { NOT = { has_variable = mca_humbug_stage } } trigger_event = { id = merry_christmas_austin.100 days = 6 popup = yes } }
+			else_if = { limit = { var:mca_humbug_stage >= 2 } trigger_event = { id = merry_christmas_austin.102 days = 6 popup = yes } }
+			else = { trigger_event = { id = merry_christmas_austin.101 days = 6 popup = yes } }
+		}
+		if = { limit = { has_variable = mca_path_industry NOT = { has_variable = mca_path_done } }
+			if = { limit = { var:mca_path_stage >= 2 } trigger_event = { id = merry_christmas_austin.72 days = 12 popup = yes } }
+			else = { trigger_event = { id = merry_christmas_austin.71 days = 12 popup = yes } }
+		}
+		if = { limit = { has_variable = mca_path_reform NOT = { has_variable = mca_path_done } }
+			if = { limit = { var:mca_path_stage >= 2 } trigger_event = { id = merry_christmas_austin.75 days = 12 popup = yes } }
+			else = { trigger_event = { id = merry_christmas_austin.74 days = 12 popup = yes } }
+		}
+		if = { limit = { has_variable = mca_path_concord NOT = { has_variable = mca_path_done } }
+			if = { limit = { var:mca_path_stage >= 2 } trigger_event = { id = merry_christmas_austin.78 days = 12 popup = yes } }
+			else = { trigger_event = { id = merry_christmas_austin.77 days = 12 popup = yes } }
+		}
+		if = { limit = { is_at_war = yes } trigger_event = { id = merry_christmas_austin.22 days = 23 popup = yes } }
+		trigger_event = { id = merry_christmas_austin.23 days = 24 popup = yes }
+		if = { limit = { has_variable = mca_path_done has_variable = mca_tier_4 has_variable = mca_humbug_done NOT = { has_variable = mca_legacy } } trigger_event = { id = merry_christmas_austin.110 days = 27 popup = yes } }
+		if = { limit = { var:mca_christmases >= 50 NOT = { has_variable = mca_anniv_50 } } set_variable = mca_anniv_50 trigger_event = { id = merry_christmas_austin.43 days = 26 popup = yes } }
+		else_if = { limit = { var:mca_christmases >= 25 NOT = { has_variable = mca_anniv_25 } } set_variable = mca_anniv_25 trigger_event = { id = merry_christmas_austin.42 days = 26 popup = yes } }
+		else_if = { limit = { var:mca_christmases >= 10 NOT = { has_variable = mca_anniv_10 } } set_variable = mca_anniv_10 trigger_event = { id = merry_christmas_austin.41 days = 26 popup = yes } }
+		else_if = { limit = { var:mca_christmases >= 5 NOT = { has_variable = mca_anniv_5 } } set_variable = mca_anniv_5 trigger_event = { id = merry_christmas_austin.40 days = 26 popup = yes } }
+	}
+	option = {
+		name = merry_christmas_austin.2.a
+		default_option = yes
+		every_scope_state = {
+			add_modifier = { name = mca_gifts_for_all months = 3 }
+		}
+		mca_cheer_10 = yes
+	}
+	option = {
+		name = merry_christmas_austin.2.b
+		add_modifier = { name = mca_austins_banquet months = 12 }
+		mca_cheer_10 = yes
+	}
+	option = {
+		name = merry_christmas_austin.2.c
+		every_interest_group = {
+			add_modifier = { name = mca_peace_on_earth months = 6 }
+		}
+		mca_cheer_10 = yes
+	}
+}
+
+merry_christmas_austin.3 = {
+	type = country_event
+	placement = root
+	title = merry_christmas_austin.3.t
+	desc = merry_christmas_austin.3.d
+	flavor = merry_christmas_austin.3.f
+	event_image = { video = "middleeast_upperclass_party" }
+	on_opened_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+	duration = 3
+	trigger = {
+		is_player = yes
+	}
+	immediate = {
+
+	}
+	option = {
+		name = merry_christmas_austin.3.a
+		default_option = yes
+		add_modifier = { name = mca_gingerbread_cake months = 12 }
+		mca_cheer_5 = yes
+	}
+	option = {
+		name = merry_christmas_austin.3.b
+		add_modifier = { name = mca_fruitcake months = 12 }
+		mca_cheer_5 = yes
+	}
+	option = {
+		name = merry_christmas_austin.3.c
+		add_modifier = { name = mca_chocolate_cake months = 12 }
+		mca_cheer_5 = yes
+	}
+}
+
+merry_christmas_austin.4 = {
+	type = country_event
+	placement = root
+	title = merry_christmas_austin.4.t
+	desc = merry_christmas_austin.4.d
+	flavor = merry_christmas_austin.4.f
+	event_image = { video = "unspecific_ruler_speaking_to_people" }
+	on_opened_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+	duration = 3
+	trigger = {
+		is_player = yes
+	}
+	immediate = {
+
+	}
+	option = {
+		name = merry_christmas_austin.4.a
+		default_option = yes
+		add_modifier = { name = mca_snowball_champion months = 6 }
+		mca_cheer_5 = yes
+	}
+	option = {
+		name = merry_christmas_austin.4.b
+		every_scope_state = {
+			add_modifier = { name = mca_hot_cocoa months = 3 }
+		}
+		mca_cheer_5 = yes
+	}
+}
+
+merry_christmas_austin.5 = {
+	type = country_event
+	placement = root
+	title = merry_christmas_austin.5.t
+	desc = merry_christmas_austin.5.d
+	flavor = merry_christmas_austin.5.f
+	event_image = { video = "asia_politician_parliament_motion" }
+	on_opened_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+	duration = 3
+	trigger = {
+		is_player = yes
+	}
+	immediate = {
+
+	}
+	option = {
+		name = merry_christmas_austin.5.a
+		default_option = yes
+		custom_tooltip = mca_path_tt
+		create_character = {
+			first_name = "Austin"
+			last_name = "Tang"
+			age = 30
+			interest_group = ig_industrialists
+			ig_leader = yes
+			save_scope_as = mca_austin_new
+		}
+		set_variable = { name = mca_austin value = scope:mca_austin_new }
+		trigger_event = { id = merry_christmas_austin.6 days = 1 popup = yes }
+		add_modifier = { name = mca_minister_of_christmas months = 24 }
+		if = { limit = { exists = ig:ig_industrialists } ig:ig_industrialists = { add_modifier = { name = mca_ig_pleased months = 24 } } }
+		set_variable = mca_path_industry
+		set_variable = { name = mca_path_stage value = 1 }
+		trigger_event = { id = merry_christmas_austin.70 days = 8 popup = yes }
+		mca_cheer_15 = yes
+	}
+	option = {
+		name = merry_christmas_austin.5.b
+		custom_tooltip = mca_path_tt
+		create_character = {
+			first_name = "Austin"
+			last_name = "Tang"
+			age = 30
+			interest_group = ig_intelligentsia
+			ig_leader = yes
+			save_scope_as = mca_austin_new
+		}
+		set_variable = { name = mca_austin value = scope:mca_austin_new }
+		trigger_event = { id = merry_christmas_austin.6 days = 1 popup = yes }
+		add_modifier = { name = mca_minister_of_christmas months = 24 }
+		if = { limit = { exists = ig:ig_intelligentsia } ig:ig_intelligentsia = { add_modifier = { name = mca_ig_pleased months = 24 } } }
+		set_variable = mca_path_reform
+		set_variable = { name = mca_path_stage value = 1 }
+		trigger_event = { id = merry_christmas_austin.73 days = 8 popup = yes }
+		mca_cheer_15 = yes
+	}
+	option = {
+		name = merry_christmas_austin.5.c
+		custom_tooltip = mca_path_tt
+		create_character = {
+			first_name = "Austin"
+			last_name = "Tang"
+			age = 30
+			interest_group = ig_petty_bourgeoisie
+			ig_leader = yes
+			save_scope_as = mca_austin_new
+		}
+		set_variable = { name = mca_austin value = scope:mca_austin_new }
+		trigger_event = { id = merry_christmas_austin.6 days = 1 popup = yes }
+		add_modifier = { name = mca_minister_of_christmas months = 24 }
+		if = { limit = { exists = ig:ig_petty_bourgeoisie } ig:ig_petty_bourgeoisie = { add_modifier = { name = mca_ig_pleased months = 24 } } }
+		set_variable = mca_path_concord
+		set_variable = { name = mca_path_stage value = 1 }
+		trigger_event = { id = merry_christmas_austin.76 days = 8 popup = yes }
+		mca_cheer_15 = yes
+	}
+}
+
+merry_christmas_austin.10 = {
+	type = country_event
+	placement = root
+	title = merry_christmas_austin.10.t
+	desc = merry_christmas_austin.10.d
+	flavor = merry_christmas_austin.10.f
+	event_image = { video = "asia_farmers_market" }
+	on_opened_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_trade.dds"
+	duration = 3
+	trigger = {
+		is_player = yes
+	}
+	immediate = {
+
+	}
+	option = {
+		name = merry_christmas_austin.10.a
+		default_option = yes
+		add_modifier = { name = mca_christmas_market months = 6 }
+		mca_cheer_5 = yes
+	}
+	option = {
+		name = merry_christmas_austin.10.b
+		add_modifier = { name = mca_austin_opens_market months = 6 }
+		mca_cheer_10 = yes
+	}
+}
+
+merry_christmas_austin.11 = {
+	type = country_event
+	placement = root
+	title = merry_christmas_austin.11.t
+	desc = merry_christmas_austin.11.d
+	flavor = merry_christmas_austin.11.f
+	event_image = { video = "southamerica_christianity" }
+	on_opened_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+	duration = 3
+	trigger = {
+		is_player = yes
+	}
+	immediate = {
+
+	}
+	option = {
+		name = merry_christmas_austin.11.a
+		default_option = yes
+		add_modifier = { name = mca_carols_at_court months = 6 }
+		mca_cheer_10 = yes
+	}
+	option = {
+		name = merry_christmas_austin.11.b
+		add_modifier = { name = mca_caroling_nation months = 6 }
+		mca_cheer_5 = yes
+	}
+}
+
+merry_christmas_austin.12 = {
+	type = country_event
+	placement = root
+	title = merry_christmas_austin.12.t
+	desc = merry_christmas_austin.12.d
+	flavor = merry_christmas_austin.12.f
+	event_image = { video = "southamerica_aristocrats" }
+	on_opened_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	duration = 3
+	trigger = {
+		is_player = yes
+	}
+	immediate = {
+
+	}
+	option = {
+		name = merry_christmas_austin.12.a
+		default_option = yes
+		add_modifier = { name = mca_christmas_tree_craze months = 12 }
+		mca_cheer_5 = yes
+	}
+	option = {
+		name = merry_christmas_austin.12.b
+		add_modifier = { name = mca_glass_ornaments months = 12 }
+		mca_cheer_5 = yes
+	}
+}
+
+merry_christmas_austin.13 = {
+	type = country_event
+	placement = root
+	title = merry_christmas_austin.13.t
+	desc = merry_christmas_austin.13.d
+	flavor = merry_christmas_austin.13.f
+	event_image = { video = "unspecific_signed_contract" }
+	on_opened_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	duration = 3
+	trigger = {
+		is_player = yes
+	}
+	immediate = {
+
+	}
+	option = {
+		name = merry_christmas_austin.13.a
+		default_option = yes
+		add_modifier = { name = mca_christmas_cards months = 12 }
+		mca_cheer_5 = yes
+	}
+	option = {
+		name = merry_christmas_austin.13.b
+		add_modifier = { name = mca_diplomatic_cards months = 12 }
+		mca_cheer_5 = yes
+	}
+}
+
+merry_christmas_austin.14 = {
+	type = country_event
+	placement = root
+	title = merry_christmas_austin.14.t
+	desc = merry_christmas_austin.14.d
+	flavor = merry_christmas_austin.14.f
+	event_image = { video = "europenorthamerica_rich_and_poor" }
+	on_opened_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_industry.dds"
+	duration = 3
+	trigger = {
+		is_player = yes
+	}
+	immediate = {
+
+	}
+	option = {
+		name = merry_christmas_austin.14.a
+		default_option = yes
+		add_modifier = { name = mca_christmas_day_off months = 6 }
+		mca_cheer_15 = yes
+	}
+	option = {
+		name = merry_christmas_austin.14.b
+		add_modifier = { name = mca_bah_humbug months = 3 }
+		mca_cheer_minus_10 = yes
+	}
+}
+
+merry_christmas_austin.15 = {
+	type = country_event
+	placement = root
+	title = merry_christmas_austin.15.t
+	desc = merry_christmas_austin.15.d
+	flavor = merry_christmas_austin.15.f
+	event_image = { video = "middleeast_middleclass_cafe" }
+	on_opened_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+	duration = 3
+	trigger = {
+		is_player = yes
+	}
+	immediate = {
+
+	}
+	option = {
+		name = merry_christmas_austin.15.a
+		default_option = yes
+		add_modifier = { name = mca_paper_crowns months = 6 }
+		mca_cheer_5 = yes
+	}
+	option = {
+		name = merry_christmas_austin.15.b
+		add_modifier = { name = mca_quiet_christmas months = 6 }
+		mca_cheer_minus_10 = yes
+	}
+}
+
+merry_christmas_austin.16 = {
+	type = country_event
+	placement = root
+	title = merry_christmas_austin.16.t
+	desc = merry_christmas_austin.16.d
+	flavor = merry_christmas_austin.16.f
+	event_image = { video = "africa_prosperous_farm" }
+	on_opened_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_trade.dds"
+	duration = 3
+	trigger = {
+		is_player = yes
+	}
+	immediate = {
+
+	}
+	option = {
+		name = merry_christmas_austin.16.a
+		default_option = yes
+		every_scope_state = {
+			add_modifier = { name = mca_imported_geese months = 3 }
+		}
+		mca_cheer_5 = yes
+	}
+	option = {
+		name = merry_christmas_austin.16.b
+		add_modifier = { name = mca_turkey_dinner months = 6 }
+		mca_cheer_5 = yes
+	}
+}
+
+merry_christmas_austin.17 = {
+	type = country_event
+	placement = root
+	title = merry_christmas_austin.17.t
+	desc = merry_christmas_austin.17.d
+	flavor = merry_christmas_austin.17.f
+	event_image = { video = "unspecific_military_parade" }
+	on_opened_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+	duration = 3
+	trigger = {
+		is_player = yes
+	}
+	immediate = {
+
+	}
+	option = {
+		name = merry_christmas_austin.17.a
+		default_option = yes
+		add_modifier = { name = mca_toy_soldiers months = 12 }
+		mca_cheer_5 = yes
+	}
+	option = {
+		name = merry_christmas_austin.17.b
+		add_modifier = { name = mca_christmas_rations months = 6 }
+		mca_cheer_5 = yes
+	}
+}
+
+merry_christmas_austin.18 = {
+	type = country_event
+	placement = root
+	title = merry_christmas_austin.18.t
+	desc = merry_christmas_austin.18.d
+	flavor = merry_christmas_austin.18.f
+	event_image = { video = "europenorthamerica_antarctica" }
+	on_opened_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+	duration = 3
+	trigger = {
+		is_player = yes
+	}
+	immediate = {
+
+	}
+	option = {
+		name = merry_christmas_austin.18.a
+		default_option = yes
+		every_scope_state = {
+			add_modifier = { name = mca_blizzard_relief months = 3 }
+		}
+		mca_cheer_10 = yes
+	}
+	option = {
+		name = merry_christmas_austin.18.b
+		add_modifier = { name = mca_snowed_in months = 3 }
+		mca_cheer_5 = yes
+	}
+}
+
+merry_christmas_austin.19 = {
+	type = country_event
+	placement = root
+	title = merry_christmas_austin.19.t
+	desc = merry_christmas_austin.19.d
+	flavor = merry_christmas_austin.19.f
+	event_image = { video = "unspecific_airship" }
+	on_opened_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+	duration = 3
+	trigger = {
+		is_player = yes
+	}
+	immediate = {
+
+	}
+	option = {
+		name = merry_christmas_austin.19.a
+		default_option = yes
+		add_modifier = { name = mca_santa_sighted months = 12 }
+		mca_cheer_15 = yes
+	}
+	option = {
+		name = merry_christmas_austin.19.b
+		add_modifier = { name = mca_sleigh_engineering months = 12 }
+		mca_cheer_5 = yes
+	}
+}
+
+merry_christmas_austin.20 = {
+	type = country_event
+	placement = root
+	title = merry_christmas_austin.20.t
+	desc = merry_christmas_austin.20.d
+	flavor = merry_christmas_austin.20.f
+	event_image = { video = "unspecific_trains" }
+	on_opened_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_industry.dds"
+	duration = 3
+	trigger = {
+		is_player = yes
+	}
+	immediate = {
+
+	}
+	option = {
+		name = merry_christmas_austin.20.a
+		default_option = yes
+		every_scope_state = {
+			add_modifier = { name = mca_holiday_rail months = 3 }
+		}
+		mca_cheer_10 = yes
+	}
+	option = {
+		name = merry_christmas_austin.20.b
+		add_modifier = { name = mca_holiday_fares months = 3 }
+		mca_cheer_5 = yes
+	}
+}
+
+merry_christmas_austin.21 = {
+	type = country_event
+	placement = root
+	title = merry_christmas_austin.21.t
+	desc = merry_christmas_austin.21.d
+	flavor = merry_christmas_austin.21.f
+	event_image = { video = "unspecific_steam_ship" }
+	on_opened_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_trade.dds"
+	duration = 3
+	trigger = {
+		is_player = yes
+	}
+	immediate = {
+
+	}
+	option = {
+		name = merry_christmas_austin.21.a
+		default_option = yes
+		add_modifier = { name = mca_letters_from_abroad months = 6 }
+		mca_cheer_5 = yes
+	}
+	option = {
+		name = merry_christmas_austin.21.b
+		add_modifier = { name = mca_overseas_friendship months = 12 }
+		mca_cheer_10 = yes
+	}
+}
+
+merry_christmas_austin.22 = {
+	type = country_event
+	placement = root
+	title = merry_christmas_austin.22.t
+	desc = merry_christmas_austin.22.d
+	flavor = merry_christmas_austin.22.f
+	event_image = { video = "middleeast_battlefield_trenches" }
+	on_opened_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+	duration = 3
+	trigger = {
+		is_player = yes
+	}
+	immediate = {
+
+	}
+	option = {
+		name = merry_christmas_austin.22.a
+		default_option = yes
+		add_modifier = { name = mca_christmas_truce months = 6 }
+		mca_cheer_20 = yes
+	}
+	option = {
+		name = merry_christmas_austin.22.b
+		add_modifier = { name = mca_christmas_offensive months = 2 }
+		mca_cheer_minus_10 = yes
+	}
+}
+
+merry_christmas_austin.23 = {
+	type = country_event
+	placement = root
+	title = merry_christmas_austin.23.t
+	desc = merry_christmas_austin.23.d
+	flavor = merry_christmas_austin.23.f
+	event_image = { video = "southamerica_aristocrats" }
+	on_opened_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+	duration = 3
+	trigger = {
+		is_player = yes
+	}
+	immediate = {
+
+	}
+	option = {
+		name = merry_christmas_austin.23.a
+		default_option = yes
+		random_list = {
+			33 = { add_modifier = { name = mca_gift_pocket_watch months = 12 } }
+			33 = { add_modifier = { name = mca_gift_toy_train months = 12 } }
+			33 = { add_modifier = { name = mca_gift_sweater months = 12 } }
+		}
+		mca_cheer_10 = yes
+	}
+	option = {
+		name = merry_christmas_austin.23.b
+		add_modifier = { name = mca_christmas_charity months = 3 }
+		mca_cheer_15 = yes
+	}
+}
+
+merry_christmas_austin.24 = {
+	type = country_event
+	placement = root
+	title = merry_christmas_austin.24.t
+	desc = merry_christmas_austin.24.d
+	flavor = merry_christmas_austin.24.f
+	event_image = { video = "middleeast_upperclass_party" }
+	on_opened_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+	duration = 3
+	trigger = {
+		is_player = yes
+	}
+	immediate = {
+
+	}
+	option = {
+		name = merry_christmas_austin.24.a
+		default_option = yes
+		add_modifier = { name = mca_new_year_fireworks months = 6 }
+		mca_cheer_5 = yes
+	}
+	option = {
+		name = merry_christmas_austin.24.b
+		add_modifier = { name = mca_new_year_toast months = 12 }
+		mca_cheer_5 = yes
+	}
+}
+
+merry_christmas_austin.30 = {
+	type = country_event
+	placement = root
+	title = merry_christmas_austin.30.t
+	desc = merry_christmas_austin.30.d
+	flavor = merry_christmas_austin.30.f
+	event_image = { video = "unspecific_ruler_speaking_to_people" }
+	on_opened_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+	duration = 3
+	trigger = {
+		is_player = yes
+	}
+	immediate = {
+
+	}
+	option = {
+		name = merry_christmas_austin.30.a
+		default_option = yes
+		custom_tooltip = mca_tier_reward_tt
+	}
+}
+
+merry_christmas_austin.31 = {
+	type = country_event
+	placement = root
+	title = merry_christmas_austin.31.t
+	desc = merry_christmas_austin.31.d
+	flavor = merry_christmas_austin.31.f
+	event_image = { video = "europenorthamerica_london_center" }
+	on_opened_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+	duration = 3
+	trigger = {
+		is_player = yes
+	}
+	immediate = {
+
+	}
+	option = {
+		name = merry_christmas_austin.31.a
+		default_option = yes
+		custom_tooltip = mca_tier_reward_tt
+	}
+}
+
+merry_christmas_austin.32 = {
+	type = country_event
+	placement = root
+	title = merry_christmas_austin.32.t
+	desc = merry_christmas_austin.32.d
+	flavor = merry_christmas_austin.32.f
+	event_image = { video = "unspecific_world_fair" }
+	on_opened_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+	duration = 3
+	trigger = {
+		is_player = yes
+	}
+	immediate = {
+
+	}
+	option = {
+		name = merry_christmas_austin.32.a
+		default_option = yes
+		custom_tooltip = mca_tier_reward_tt
+	}
+}
+
+merry_christmas_austin.33 = {
+	type = country_event
+	placement = root
+	title = merry_christmas_austin.33.t
+	desc = merry_christmas_austin.33.d
+	flavor = merry_christmas_austin.33.f
+	event_image = { video = "unspecific_world_fair" }
+	on_opened_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+	duration = 3
+	trigger = {
+		is_player = yes
+	}
+	immediate = {
+
+	}
+	option = {
+		name = merry_christmas_austin.33.a
+		default_option = yes
+		custom_tooltip = mca_tier_reward_tt
+	}
+}
+
+merry_christmas_austin.40 = {
+	type = country_event
+	placement = root
+	title = merry_christmas_austin.40.t
+	desc = merry_christmas_austin.40.d
+	flavor = merry_christmas_austin.40.f
+	event_image = { video = "unspecific_military_parade" }
+	on_opened_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+	duration = 3
+	trigger = {
+		is_player = yes
+	}
+	immediate = {
+
+	}
+	option = {
+		name = merry_christmas_austin.40.a
+		default_option = yes
+		add_modifier = { name = mca_anniversary_5 months = 12 }
+		mca_cheer_20 = yes
+	}
+}
+
+merry_christmas_austin.41 = {
+	type = country_event
+	placement = root
+	title = merry_christmas_austin.41.t
+	desc = merry_christmas_austin.41.d
+	flavor = merry_christmas_austin.41.f
+	event_image = { video = "unspecific_military_parade" }
+	on_opened_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+	duration = 3
+	trigger = {
+		is_player = yes
+	}
+	immediate = {
+
+	}
+	option = {
+		name = merry_christmas_austin.41.a
+		default_option = yes
+		add_modifier = { name = mca_anniversary_10 months = 12 }
+		mca_cheer_20 = yes
+	}
+}
+
+merry_christmas_austin.42 = {
+	type = country_event
+	placement = root
+	title = merry_christmas_austin.42.t
+	desc = merry_christmas_austin.42.d
+	flavor = merry_christmas_austin.42.f
+	event_image = { video = "unspecific_world_fair" }
+	on_opened_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+	duration = 3
+	trigger = {
+		is_player = yes
+	}
+	immediate = {
+
+	}
+	option = {
+		name = merry_christmas_austin.42.a
+		default_option = yes
+		add_modifier = { name = mca_anniversary_25 months = 24 }
+		mca_cheer_20 = yes
+	}
+}
+
+merry_christmas_austin.43 = {
+	type = country_event
+	placement = root
+	title = merry_christmas_austin.43.t
+	desc = merry_christmas_austin.43.d
+	flavor = merry_christmas_austin.43.f
+	event_image = { video = "unspecific_world_fair" }
+	on_opened_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+	duration = 3
+	trigger = {
+		is_player = yes
+	}
+	immediate = {
+
+	}
+	option = {
+		name = merry_christmas_austin.43.a
+		default_option = yes
+		add_modifier = { name = mca_anniversary_50 }
+		mca_cheer_20 = yes
+	}
+}
+
+merry_christmas_austin.25 = {
+	type = country_event
+	placement = root
+	title = merry_christmas_austin.25.t
+	desc = merry_christmas_austin.25.d
+	flavor = merry_christmas_austin.25.f
+	event_image = { video = "unspecific_gears_pistons" }
+	on_opened_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_industry.dds"
+	duration = 3
+	trigger = {
+		is_player = yes
+	}
+	immediate = {
+
+	}
+	option = {
+		name = merry_christmas_austin.25.a
+		default_option = yes
+		add_modifier = { name = mca_christmas_rush months = 3 }
+		if = { limit = { exists = ig:ig_industrialists } ig:ig_industrialists = { add_modifier = { name = mca_ig_pleased months = 24 } } }
+		if = { limit = { exists = ig:ig_trade_unions } ig:ig_trade_unions = { add_modifier = { name = mca_ig_displeased months = 24 } } }
+		mca_cheer_minus_10 = yes
+	}
+	option = {
+		name = merry_christmas_austin.25.b
+		add_modifier = { name = mca_seasonal_hiring months = 3 }
+		if = { limit = { exists = ig:ig_trade_unions } ig:ig_trade_unions = { add_modifier = { name = mca_ig_pleased months = 24 } } }
+		mca_cheer_5 = yes
+	}
+}
+
+merry_christmas_austin.26 = {
+	type = country_event
+	placement = root
+	title = merry_christmas_austin.26.t
+	desc = merry_christmas_austin.26.d
+	flavor = merry_christmas_austin.26.f
+	event_image = { video = "southamerica_factory_opening" }
+	on_opened_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_trade.dds"
+	duration = 3
+	trigger = {
+		is_player = yes
+	}
+	immediate = {
+
+	}
+	option = {
+		name = merry_christmas_austin.26.a
+		default_option = yes
+		add_modifier = { name = mca_toy_exports months = 12 }
+		if = { limit = { exists = ig:ig_industrialists } ig:ig_industrialists = { add_modifier = { name = mca_ig_pleased months = 24 } } }
+		mca_cheer_5 = yes
+	}
+	option = {
+		name = merry_christmas_austin.26.b
+		every_scope_state = {
+			add_modifier = { name = mca_toys_at_home months = 3 }
+		}
+		if = { limit = { exists = ig:ig_petty_bourgeoisie } ig:ig_petty_bourgeoisie = { add_modifier = { name = mca_ig_pleased months = 24 } } }
+		mca_cheer_10 = yes
+	}
+}
+
+merry_christmas_austin.27 = {
+	type = country_event
+	placement = root
+	title = merry_christmas_austin.27.t
+	desc = merry_christmas_austin.27.d
+	flavor = merry_christmas_austin.27.f
+	event_image = { video = "europenorthamerica_capitalists_meeting" }
+	on_opened_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_trade.dds"
+	duration = 3
+	trigger = {
+		is_player = yes
+	}
+	immediate = {
+
+	}
+	option = {
+		name = merry_christmas_austin.27.a
+		default_option = yes
+		random_list = {
+			60 = { add_modifier = { name = mca_christmas_boom months = 12 } }
+			40 = { add_modifier = { name = mca_christmas_crash months = 12 } }
+		}
+		if = { limit = { exists = ig:ig_industrialists } ig:ig_industrialists = { add_modifier = { name = mca_ig_pleased months = 24 } } }
+		mca_cheer_5 = yes
+	}
+	option = {
+		name = merry_christmas_austin.27.b
+		add_modifier = { name = mca_steady_markets months = 12 }
+		if = { limit = { exists = ig:ig_industrialists } ig:ig_industrialists = { add_modifier = { name = mca_ig_displeased months = 24 } } }
+		if = { limit = { exists = ig:ig_intelligentsia } ig:ig_intelligentsia = { add_modifier = { name = mca_ig_pleased months = 24 } } }
+	}
+}
+
+merry_christmas_austin.28 = {
+	type = country_event
+	placement = root
+	title = merry_christmas_austin.28.t
+	desc = merry_christmas_austin.28.d
+	flavor = merry_christmas_austin.28.f
+	event_image = { video = "europenorthamerica_london_center" }
+	on_opened_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_trade.dds"
+	duration = 3
+	trigger = {
+		is_player = yes
+	}
+	immediate = {
+
+	}
+	option = {
+		name = merry_christmas_austin.28.a
+		default_option = yes
+		add_modifier = { name = mca_luxury_store months = 12 }
+		if = { limit = { exists = ig:ig_landowners } ig:ig_landowners = { add_modifier = { name = mca_ig_pleased months = 24 } } }
+		mca_cheer_5 = yes
+	}
+	option = {
+		name = merry_christmas_austin.28.b
+		add_modifier = { name = mca_peoples_store months = 12 }
+		if = { limit = { exists = ig:ig_petty_bourgeoisie } ig:ig_petty_bourgeoisie = { add_modifier = { name = mca_ig_pleased months = 24 } } }
+		mca_cheer_10 = yes
+	}
+}
+
+merry_christmas_austin.80 = {
+	type = country_event
+	placement = root
+	title = merry_christmas_austin.80.t
+	desc = merry_christmas_austin.80.d
+	flavor = merry_christmas_austin.80.f
+	event_image = { video = "asia_union_leader" }
+	on_opened_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_protest.dds"
+	duration = 3
+	trigger = {
+		is_player = yes
+	}
+	immediate = {
+
+	}
+	option = {
+		name = merry_christmas_austin.80.a
+		default_option = yes
+		every_scope_state = {
+			add_modifier = { name = mca_christmas_bonus months = 3 }
+		}
+		if = { limit = { exists = ig:ig_trade_unions } ig:ig_trade_unions = { add_modifier = { name = mca_ig_pleased months = 24 } } }
+		if = { limit = { exists = ig:ig_industrialists } ig:ig_industrialists = { add_modifier = { name = mca_ig_displeased months = 24 } } }
+		mca_cheer_10 = yes
+	}
+	option = {
+		name = merry_christmas_austin.80.b
+		add_modifier = { name = mca_no_bonus months = 6 }
+		if = { limit = { exists = ig:ig_industrialists } ig:ig_industrialists = { add_modifier = { name = mca_ig_pleased months = 24 } } }
+		if = { limit = { exists = ig:ig_trade_unions } ig:ig_trade_unions = { add_modifier = { name = mca_ig_displeased months = 24 } } }
+		mca_cheer_minus_10 = yes
+	}
+}
+
+merry_christmas_austin.81 = {
+	type = country_event
+	placement = root
+	title = merry_christmas_austin.81.t
+	desc = merry_christmas_austin.81.d
+	flavor = merry_christmas_austin.81.f
+	event_image = { video = "southamerica_christianity" }
+	on_opened_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+	duration = 3
+	trigger = {
+		is_player = yes
+	}
+	immediate = {
+
+	}
+	option = {
+		name = merry_christmas_austin.81.a
+		default_option = yes
+		add_modifier = { name = mca_sacred_christmas months = 12 }
+		if = { limit = { exists = ig:ig_devout } ig:ig_devout = { add_modifier = { name = mca_ig_pleased months = 24 } } }
+		if = { limit = { exists = ig:ig_petty_bourgeoisie } ig:ig_petty_bourgeoisie = { add_modifier = { name = mca_ig_displeased months = 24 } } }
+		mca_cheer_5 = yes
+	}
+	option = {
+		name = merry_christmas_austin.81.b
+		add_modifier = { name = mca_merry_commerce months = 12 }
+		if = { limit = { exists = ig:ig_petty_bourgeoisie } ig:ig_petty_bourgeoisie = { add_modifier = { name = mca_ig_pleased months = 24 } } }
+		if = { limit = { exists = ig:ig_devout } ig:ig_devout = { add_modifier = { name = mca_ig_displeased months = 24 } } }
+		mca_cheer_5 = yes
+	}
+}
+
+merry_christmas_austin.82 = {
+	type = country_event
+	placement = root
+	title = merry_christmas_austin.82.t
+	desc = merry_christmas_austin.82.d
+	flavor = merry_christmas_austin.82.f
+	event_image = { video = "unspecific_politicians_arguing" }
+	on_opened_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_election.dds"
+	duration = 3
+	trigger = {
+		is_player = yes
+	}
+	immediate = {
+
+	}
+	option = {
+		name = merry_christmas_austin.82.a
+		default_option = yes
+		add_modifier = { name = mca_debate_won months = 12 }
+		if = { limit = { exists = ig:ig_intelligentsia } ig:ig_intelligentsia = { add_modifier = { name = mca_ig_pleased months = 24 } } }
+		mca_cheer_10 = yes
+	}
+	option = {
+		name = merry_christmas_austin.82.b
+		add_modifier = { name = mca_holiday_decree months = 12 }
+		if = { limit = { exists = ig:ig_intelligentsia } ig:ig_intelligentsia = { add_modifier = { name = mca_ig_displeased months = 24 } } }
+		if = { limit = { exists = ig:ig_armed_forces } ig:ig_armed_forces = { add_modifier = { name = mca_ig_pleased months = 24 } } }
+		mca_cheer_5 = yes
+	}
+}
+
+merry_christmas_austin.83 = {
+	type = country_event
+	placement = root
+	title = merry_christmas_austin.83.t
+	desc = merry_christmas_austin.83.d
+	flavor = merry_christmas_austin.83.f
+	event_image = { video = "africa_diplomats_negotiating" }
+	on_opened_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+	duration = 3
+	trigger = {
+		is_player = yes
+	}
+	immediate = {
+
+	}
+	option = {
+		name = merry_christmas_austin.83.a
+		default_option = yes
+		add_modifier = { name = mca_christmas_friendship months = 12 }
+		if = { limit = { exists = ig:ig_petty_bourgeoisie } ig:ig_petty_bourgeoisie = { add_modifier = { name = mca_ig_pleased months = 24 } } }
+		mca_cheer_10 = yes
+	}
+	option = {
+		name = merry_christmas_austin.83.b
+		add_modifier = { name = mca_christmas_leverage months = 12 }
+		if = { limit = { exists = ig:ig_armed_forces } ig:ig_armed_forces = { add_modifier = { name = mca_ig_pleased months = 24 } } }
+		mca_cheer_5 = yes
+	}
+}
+
+merry_christmas_austin.70 = {
+	type = country_event
+	placement = root
+	title = merry_christmas_austin.70.t
+	desc = merry_christmas_austin.70.d
+	flavor = merry_christmas_austin.70.f
+	event_image = { video = "southamerica_factory_opening" }
+	gui_window = event_window_1char_tabloid
+	left_icon = scope:austin
+	on_opened_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_industry.dds"
+	duration = 3
+	trigger = {
+		is_player = yes
+	}
+	immediate = {
+		if = { limit = { has_variable = mca_austin } var:mca_austin = { save_scope_as = austin } }
+		set_variable = { name = mca_path_stage value = 2 }
+	}
+	option = {
+		name = merry_christmas_austin.70.a
+		default_option = yes
+		add_modifier = { name = mca_ind_heavy months = 60 }
+		custom_tooltip = mca_path_next_tt
+	}
+	option = {
+		name = merry_christmas_austin.70.b
+		add_modifier = { name = mca_ind_consumer months = 60 }
+		if = { limit = { exists = ig:ig_petty_bourgeoisie } ig:ig_petty_bourgeoisie = { add_modifier = { name = mca_ig_pleased months = 36 } } }
+		custom_tooltip = mca_path_next_tt
+	}
+}
+
+merry_christmas_austin.71 = {
+	type = country_event
+	placement = root
+	title = merry_christmas_austin.71.t
+	desc = merry_christmas_austin.71.d
+	flavor = merry_christmas_austin.71.f
+	event_image = { video = "unspecific_world_fair" }
+	gui_window = event_window_1char_tabloid
+	left_icon = scope:austin
+	on_opened_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_industry.dds"
+	duration = 3
+	trigger = {
+		is_player = yes
+	}
+	immediate = {
+		if = { limit = { has_variable = mca_austin } var:mca_austin = { save_scope_as = austin } }
+		set_variable = { name = mca_path_stage value = 2 }
+	}
+	option = {
+		name = merry_christmas_austin.71.a
+		default_option = yes
+		add_modifier = { name = mca_ind_expo_open months = 24 }
+		custom_tooltip = mca_path_next_tt
+	}
+	option = {
+		name = merry_christmas_austin.71.b
+		add_modifier = { name = mca_ind_expo_secret months = 24 }
+		custom_tooltip = mca_path_next_tt
+	}
+}
+
+merry_christmas_austin.72 = {
+	type = country_event
+	placement = root
+	title = merry_christmas_austin.72.t
+	desc = merry_christmas_austin.72.d
+	flavor = merry_christmas_austin.72.f
+	event_image = { video = "unspecific_gears_pistons" }
+	gui_window = event_window_1char_tabloid
+	left_icon = scope:austin
+	on_opened_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_industry.dds"
+	duration = 3
+	trigger = {
+		is_player = yes
+	}
+	immediate = {
+		if = { limit = { has_variable = mca_austin } var:mca_austin = { save_scope_as = austin } }
+		set_variable = mca_path_done
+	}
+	option = {
+		name = merry_christmas_austin.72.a
+		default_option = yes
+		add_modifier = { name = mca_economic_miracle }
+		if = { limit = { exists = ig:ig_industrialists } ig:ig_industrialists = { add_modifier = { name = mca_ig_delighted months = 60 } } }
+		if = { limit = { exists = ig:ig_trade_unions } ig:ig_trade_unions = { add_modifier = { name = mca_ig_displeased months = 60 } } }
+		custom_tooltip = mca_path_end_tt
+		mca_cheer_20 = yes
+	}
+	option = {
+		name = merry_christmas_austin.72.b
+		add_modifier = { name = mca_prosperity_for_all }
+		if = { limit = { exists = ig:ig_trade_unions } ig:ig_trade_unions = { add_modifier = { name = mca_ig_delighted months = 60 } } }
+		if = { limit = { exists = ig:ig_industrialists } ig:ig_industrialists = { add_modifier = { name = mca_ig_displeased months = 60 } } }
+		custom_tooltip = mca_path_end_tt
+		mca_cheer_20 = yes
+	}
+}
+
+merry_christmas_austin.73 = {
+	type = country_event
+	placement = root
+	title = merry_christmas_austin.73.t
+	desc = merry_christmas_austin.73.d
+	flavor = merry_christmas_austin.73.f
+	event_image = { video = "europenorthamerica_art_gallery" }
+	gui_window = event_window_1char_tabloid
+	left_icon = scope:austin
+	on_opened_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	duration = 3
+	trigger = {
+		is_player = yes
+	}
+	immediate = {
+		if = { limit = { has_variable = mca_austin } var:mca_austin = { save_scope_as = austin } }
+		set_variable = { name = mca_path_stage value = 2 }
+	}
+	option = {
+		name = merry_christmas_austin.73.a
+		default_option = yes
+		add_modifier = { name = mca_ref_lectures months = 60 }
+		custom_tooltip = mca_path_next_tt
+	}
+	option = {
+		name = merry_christmas_austin.73.b
+		add_modifier = { name = mca_ref_press months = 60 }
+		if = { limit = { exists = ig:ig_landowners } ig:ig_landowners = { add_modifier = { name = mca_ig_displeased months = 36 } } }
+		custom_tooltip = mca_path_next_tt
+	}
+}
+
+merry_christmas_austin.74 = {
+	type = country_event
+	placement = root
+	title = merry_christmas_austin.74.t
+	desc = merry_christmas_austin.74.d
+	flavor = merry_christmas_austin.74.f
+	event_image = { video = "asia_politician_parliament_motion" }
+	gui_window = event_window_1char_tabloid
+	left_icon = scope:austin
+	on_opened_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_election.dds"
+	duration = 3
+	trigger = {
+		is_player = yes
+	}
+	immediate = {
+		if = { limit = { has_variable = mca_austin } var:mca_austin = { save_scope_as = austin } }
+		set_variable = { name = mca_path_stage value = 2 }
+	}
+	option = {
+		name = merry_christmas_austin.74.a
+		default_option = yes
+		add_modifier = { name = mca_ref_franchise months = 24 }
+		if = { limit = { exists = ig:ig_trade_unions } ig:ig_trade_unions = { add_modifier = { name = mca_ig_pleased months = 24 } } }
+		if = { limit = { exists = ig:ig_landowners } ig:ig_landowners = { add_modifier = { name = mca_ig_displeased months = 24 } } }
+		custom_tooltip = mca_path_next_tt
+	}
+	option = {
+		name = merry_christmas_austin.74.b
+		add_modifier = { name = mca_ref_experts months = 24 }
+		if = { limit = { exists = ig:ig_intelligentsia } ig:ig_intelligentsia = { add_modifier = { name = mca_ig_pleased months = 24 } } }
+		custom_tooltip = mca_path_next_tt
+	}
+}
+
+merry_christmas_austin.75 = {
+	type = country_event
+	placement = root
+	title = merry_christmas_austin.75.t
+	desc = merry_christmas_austin.75.d
+	flavor = merry_christmas_austin.75.f
+	event_image = { video = "europenorthamerica_springtime_of_nations" }
+	gui_window = event_window_1char_tabloid
+	left_icon = scope:austin
+	on_opened_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_election.dds"
+	duration = 3
+	trigger = {
+		is_player = yes
+	}
+	immediate = {
+		if = { limit = { has_variable = mca_austin } var:mca_austin = { save_scope_as = austin } }
+		set_variable = mca_path_done
+	}
+	option = {
+		name = merry_christmas_austin.75.a
+		default_option = yes
+		add_modifier = { name = mca_christmas_charter }
+		if = { limit = { exists = ig:ig_intelligentsia } ig:ig_intelligentsia = { add_modifier = { name = mca_ig_delighted months = 60 } } }
+		if = { limit = { exists = ig:ig_landowners } ig:ig_landowners = { add_modifier = { name = mca_ig_furious months = 60 } } }
+		custom_tooltip = mca_path_end_tt
+		mca_cheer_20 = yes
+	}
+	option = {
+		name = merry_christmas_austin.75.b
+		add_modifier = { name = mca_enlightened_crown }
+		if = { limit = { exists = ig:ig_landowners } ig:ig_landowners = { add_modifier = { name = mca_ig_pleased months = 60 } } }
+		if = { limit = { exists = ig:ig_intelligentsia } ig:ig_intelligentsia = { add_modifier = { name = mca_ig_displeased months = 60 } } }
+		custom_tooltip = mca_path_end_tt
+		mca_cheer_20 = yes
+	}
+}
+
+merry_christmas_austin.76 = {
+	type = country_event
+	placement = root
+	title = merry_christmas_austin.76.t
+	desc = merry_christmas_austin.76.d
+	flavor = merry_christmas_austin.76.f
+	event_image = { video = "asia_farmers_market" }
+	gui_window = event_window_1char_tabloid
+	left_icon = scope:austin
+	on_opened_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_trade.dds"
+	duration = 3
+	trigger = {
+		is_player = yes
+	}
+	immediate = {
+		if = { limit = { has_variable = mca_austin } var:mca_austin = { save_scope_as = austin } }
+		set_variable = { name = mca_path_stage value = 2 }
+	}
+	option = {
+		name = merry_christmas_austin.76.a
+		default_option = yes
+		add_modifier = { name = mca_con_open_fair months = 60 }
+		custom_tooltip = mca_path_next_tt
+	}
+	option = {
+		name = merry_christmas_austin.76.b
+		add_modifier = { name = mca_con_home_fair months = 60 }
+		if = { limit = { exists = ig:ig_industrialists } ig:ig_industrialists = { add_modifier = { name = mca_ig_pleased months = 36 } } }
+		custom_tooltip = mca_path_next_tt
+	}
+}
+
+merry_christmas_austin.77 = {
+	type = country_event
+	placement = root
+	title = merry_christmas_austin.77.t
+	desc = merry_christmas_austin.77.d
+	flavor = merry_christmas_austin.77.f
+	event_image = { video = "africa_diplomats_negotiating" }
+	gui_window = event_window_1char_tabloid
+	left_icon = scope:austin
+	on_opened_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+	duration = 3
+	trigger = {
+		is_player = yes
+	}
+	immediate = {
+		if = { limit = { has_variable = mca_austin } var:mca_austin = { save_scope_as = austin } }
+		set_variable = { name = mca_path_stage value = 2 }
+	}
+	option = {
+		name = merry_christmas_austin.77.a
+		default_option = yes
+		add_modifier = { name = mca_con_envoy months = 24 }
+		custom_tooltip = mca_path_next_tt
+	}
+	option = {
+		name = merry_christmas_austin.77.b
+		add_modifier = { name = mca_con_host months = 24 }
+		custom_tooltip = mca_path_next_tt
+	}
+}
+
+merry_christmas_austin.78 = {
+	type = country_event
+	placement = root
+	title = merry_christmas_austin.78.t
+	desc = merry_christmas_austin.78.d
+	flavor = merry_christmas_austin.78.f
+	event_image = { video = "unspecific_signed_contract" }
+	gui_window = event_window_1char_tabloid
+	left_icon = scope:austin
+	on_opened_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_trade.dds"
+	duration = 3
+	trigger = {
+		is_player = yes
+	}
+	immediate = {
+		if = { limit = { has_variable = mca_austin } var:mca_austin = { save_scope_as = austin } }
+		set_variable = mca_path_done
+	}
+	option = {
+		name = merry_christmas_austin.78.a
+		default_option = yes
+		add_modifier = { name = mca_christmas_concord }
+		if = { limit = { exists = ig:ig_petty_bourgeoisie } ig:ig_petty_bourgeoisie = { add_modifier = { name = mca_ig_delighted months = 60 } } }
+		custom_tooltip = mca_path_end_tt
+		mca_cheer_20 = yes
+	}
+	option = {
+		name = merry_christmas_austin.78.b
+		add_modifier = { name = mca_merchant_empire }
+		if = { limit = { exists = ig:ig_industrialists } ig:ig_industrialists = { add_modifier = { name = mca_ig_delighted months = 60 } } }
+		if = { limit = { exists = ig:ig_trade_unions } ig:ig_trade_unions = { add_modifier = { name = mca_ig_displeased months = 60 } } }
+		custom_tooltip = mca_path_end_tt
+		mca_cheer_20 = yes
+	}
+}
+
+merry_christmas_austin.6 = {
+	type = country_event
+	placement = root
+	title = merry_christmas_austin.6.t
+	desc = merry_christmas_austin.6.d
+	flavor = merry_christmas_austin.6.f
+	event_image = { video = "asia_politician_parliament_motion" }
+	gui_window = event_window_1char_tabloid
+	left_icon = scope:austin
+	on_opened_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+	duration = 3
+	trigger = {
+		is_player = yes
+	}
+	immediate = {
+		if = { limit = { has_variable = mca_austin } var:mca_austin = { save_scope_as = austin } }
+	}
+	option = {
+		name = merry_christmas_austin.6.a
+		default_option = yes
+		custom_tooltip = mca_path_tt
+	}
+}
+
+merry_christmas_austin.100 = {
+	type = country_event
+	placement = root
+	title = merry_christmas_austin.100.t
+	desc = merry_christmas_austin.100.d
+	flavor = merry_christmas_austin.100.f
+	event_image = { video = "europenorthamerica_capitalists_meeting" }
+	on_opened_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+	duration = 3
+	trigger = {
+		is_player = yes
+	}
+	immediate = {
+		set_variable = { name = mca_humbug_stage value = 1 }
+	}
+	option = {
+		name = merry_christmas_austin.100.a
+		default_option = yes
+		add_modifier = { name = mca_humbug_challenge months = 12 }
+		custom_tooltip = mca_humbug_next_tt
+		mca_cheer_5 = yes
+	}
+	option = {
+		name = merry_christmas_austin.100.b
+		add_modifier = { name = mca_humbug_olive_branch months = 12 }
+		custom_tooltip = mca_humbug_next_tt
+		mca_cheer_5 = yes
+	}
+}
+
+merry_christmas_austin.101 = {
+	type = country_event
+	placement = root
+	title = merry_christmas_austin.101.t
+	desc = merry_christmas_austin.101.d
+	flavor = merry_christmas_austin.101.f
+	event_image = { video = "europenorthamerica_rich_and_poor" }
+	on_opened_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	duration = 3
+	trigger = {
+		is_player = yes
+	}
+	immediate = {
+		set_variable = { name = mca_humbug_stage value = 2 }
+	}
+	option = {
+		name = merry_christmas_austin.101.a
+		default_option = yes
+		add_modifier = { name = mca_press_war months = 12 }
+		if = { limit = { exists = ig:ig_intelligentsia } ig:ig_intelligentsia = { add_modifier = { name = mca_ig_pleased months = 24 } } }
+		custom_tooltip = mca_humbug_next_tt
+		mca_cheer_5 = yes
+	}
+	option = {
+		name = merry_christmas_austin.101.b
+		add_modifier = { name = mca_rival_workshops months = 12 }
+		if = { limit = { exists = ig:ig_petty_bourgeoisie } ig:ig_petty_bourgeoisie = { add_modifier = { name = mca_ig_pleased months = 24 } } }
+		custom_tooltip = mca_humbug_next_tt
+		mca_cheer_5 = yes
+	}
+}
+
+merry_christmas_austin.102 = {
+	type = country_event
+	placement = root
+	title = merry_christmas_austin.102.t
+	desc = merry_christmas_austin.102.d
+	flavor = merry_christmas_austin.102.f
+	event_image = { video = "unspecific_politicians_arguing" }
+	on_opened_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_election.dds"
+	duration = 3
+	trigger = {
+		is_player = yes
+	}
+	immediate = {
+
+	}
+	option = {
+		name = merry_christmas_austin.102.a
+		default_option = yes
+		custom_tooltip = mca_humbug_odds_tt
+		if = {
+			limit = { has_variable = mca_tier_4 }
+			random_list = {
+				90 = {
+					add_modifier = { name = mca_humbug_defeated }
+					set_variable = mca_humbug_done
+					mca_cheer_20 = yes
+				}
+				10 = {
+					add_modifier = { name = mca_humbug_triumphant months = 12 }
+					mca_cheer_minus_10 = yes
+				}
+			}
+		}
+		else_if = {
+			limit = { has_variable = mca_tier_3 }
+			random_list = {
+				75 = {
+					add_modifier = { name = mca_humbug_defeated }
+					set_variable = mca_humbug_done
+					mca_cheer_20 = yes
+				}
+				25 = {
+					add_modifier = { name = mca_humbug_triumphant months = 12 }
+					mca_cheer_minus_10 = yes
+				}
+			}
+		}
+		else_if = {
+			limit = { has_variable = mca_tier_2 }
+			random_list = {
+				60 = {
+					add_modifier = { name = mca_humbug_defeated }
+					set_variable = mca_humbug_done
+					mca_cheer_20 = yes
+				}
+				40 = {
+					add_modifier = { name = mca_humbug_triumphant months = 12 }
+					mca_cheer_minus_10 = yes
+				}
+			}
+		}
+		else_if = {
+			limit = { has_variable = mca_tier_1 }
+			random_list = {
+				45 = {
+					add_modifier = { name = mca_humbug_defeated }
+					set_variable = mca_humbug_done
+					mca_cheer_20 = yes
+				}
+				55 = {
+					add_modifier = { name = mca_humbug_triumphant months = 12 }
+					mca_cheer_minus_10 = yes
+				}
+			}
+		}
+		else = {
+			random_list = {
+				30 = {
+					add_modifier = { name = mca_humbug_defeated }
+					set_variable = mca_humbug_done
+					mca_cheer_20 = yes
+				}
+				70 = {
+					add_modifier = { name = mca_humbug_triumphant months = 12 }
+					mca_cheer_minus_10 = yes
+				}
+			}
+		}
+	}
+	option = {
+		name = merry_christmas_austin.102.b
+		add_modifier = { name = mca_humbug_defeated }
+		set_variable = mca_humbug_done
+		mca_cheer_20 = yes
+		add_modifier = { name = mca_humbug_buyout months = 24 }
+	}
+}
+
+merry_christmas_austin.90 = {
+	type = country_event
+	placement = root
+	title = merry_christmas_austin.90.t
+	desc = merry_christmas_austin.90.d
+	flavor = merry_christmas_austin.90.f
+	event_image = { video = "unspecific_trains" }
+	on_opened_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_industry.dds"
+	duration = 3
+	trigger = {
+		is_player = yes
+	}
+	immediate = {
+
+	}
+	option = {
+		name = merry_christmas_austin.90.a
+		default_option = yes
+		add_modifier = { name = mca_era_rail_a months = 24 }
+		mca_cheer_5 = yes
+	}
+	option = {
+		name = merry_christmas_austin.90.b
+		add_modifier = { name = mca_era_rail_b months = 24 }
+		mca_cheer_5 = yes
+	}
+}
+
+merry_christmas_austin.91 = {
+	type = country_event
+	placement = root
+	title = merry_christmas_austin.91.t
+	desc = merry_christmas_austin.91.d
+	flavor = merry_christmas_austin.91.f
+	event_image = { video = "unspecific_signed_contract" }
+	on_opened_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+	duration = 3
+	trigger = {
+		is_player = yes
+	}
+	immediate = {
+
+	}
+	option = {
+		name = merry_christmas_austin.91.a
+		default_option = yes
+		add_modifier = { name = mca_era_telegraph_a months = 24 }
+		mca_cheer_5 = yes
+	}
+	option = {
+		name = merry_christmas_austin.91.b
+		add_modifier = { name = mca_era_telegraph_b months = 24 }
+		mca_cheer_5 = yes
+	}
+}
+
+merry_christmas_austin.92 = {
+	type = country_event
+	placement = root
+	title = merry_christmas_austin.92.t
+	desc = merry_christmas_austin.92.d
+	flavor = merry_christmas_austin.92.f
+	event_image = { video = "europenorthamerica_art_gallery" }
+	on_opened_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+	duration = 3
+	trigger = {
+		is_player = yes
+	}
+	immediate = {
+
+	}
+	option = {
+		name = merry_christmas_austin.92.a
+		default_option = yes
+		add_modifier = { name = mca_era_photo_a months = 24 }
+		mca_cheer_5 = yes
+	}
+	option = {
+		name = merry_christmas_austin.92.b
+		add_modifier = { name = mca_era_photo_b months = 24 }
+		mca_cheer_5 = yes
+	}
+}
+
+merry_christmas_austin.93 = {
+	type = country_event
+	placement = root
+	title = merry_christmas_austin.93.t
+	desc = merry_christmas_austin.93.d
+	flavor = merry_christmas_austin.93.f
+	event_image = { video = "europenorthamerica_london_center" }
+	on_opened_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_industry.dds"
+	duration = 3
+	trigger = {
+		is_player = yes
+	}
+	immediate = {
+
+	}
+	option = {
+		name = merry_christmas_austin.93.a
+		default_option = yes
+		add_modifier = { name = mca_era_lights_a months = 24 }
+		mca_cheer_5 = yes
+	}
+	option = {
+		name = merry_christmas_austin.93.b
+		add_modifier = { name = mca_era_lights_b months = 24 }
+		mca_cheer_5 = yes
+	}
+}
+
+merry_christmas_austin.94 = {
+	type = country_event
+	placement = root
+	title = merry_christmas_austin.94.t
+	desc = merry_christmas_austin.94.d
+	flavor = merry_christmas_austin.94.f
+	event_image = { video = "unspecific_signed_contract" }
+	on_opened_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+	duration = 3
+	trigger = {
+		is_player = yes
+	}
+	immediate = {
+
+	}
+	option = {
+		name = merry_christmas_austin.94.a
+		default_option = yes
+		add_modifier = { name = mca_era_phone_a months = 24 }
+		mca_cheer_5 = yes
+	}
+	option = {
+		name = merry_christmas_austin.94.b
+		add_modifier = { name = mca_era_phone_b months = 24 }
+		mca_cheer_5 = yes
+	}
+}
+
+merry_christmas_austin.95 = {
+	type = country_event
+	placement = root
+	title = merry_christmas_austin.95.t
+	desc = merry_christmas_austin.95.d
+	flavor = merry_christmas_austin.95.f
+	event_image = { video = "unspecific_automobile" }
+	on_opened_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_industry.dds"
+	duration = 3
+	trigger = {
+		is_player = yes
+	}
+	immediate = {
+
+	}
+	option = {
+		name = merry_christmas_austin.95.a
+		default_option = yes
+		add_modifier = { name = mca_era_auto_a months = 24 }
+		mca_cheer_5 = yes
+	}
+	option = {
+		name = merry_christmas_austin.95.b
+		add_modifier = { name = mca_era_auto_b months = 24 }
+		mca_cheer_5 = yes
+	}
+}
+
+merry_christmas_austin.96 = {
+	type = country_event
+	placement = root
+	title = merry_christmas_austin.96.t
+	desc = merry_christmas_austin.96.d
+	flavor = merry_christmas_austin.96.f
+	event_image = { video = "europenorthamerica_art_gallery" }
+	on_opened_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+	duration = 3
+	trigger = {
+		is_player = yes
+	}
+	immediate = {
+
+	}
+	option = {
+		name = merry_christmas_austin.96.a
+		default_option = yes
+		add_modifier = { name = mca_era_film_a months = 24 }
+		mca_cheer_5 = yes
+	}
+	option = {
+		name = merry_christmas_austin.96.b
+		add_modifier = { name = mca_era_film_b months = 24 }
+		mca_cheer_5 = yes
+	}
+}
+
+merry_christmas_austin.97 = {
+	type = country_event
+	placement = root
+	title = merry_christmas_austin.97.t
+	desc = merry_christmas_austin.97.d
+	flavor = merry_christmas_austin.97.f
+	event_image = { video = "unspecific_ruler_speaking_to_people" }
+	on_opened_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+	duration = 3
+	trigger = {
+		is_player = yes
+	}
+	immediate = {
+
+	}
+	option = {
+		name = merry_christmas_austin.97.a
+		default_option = yes
+		add_modifier = { name = mca_era_radio_a months = 24 }
+		mca_cheer_5 = yes
+	}
+	option = {
+		name = merry_christmas_austin.97.b
+		add_modifier = { name = mca_era_radio_b months = 24 }
+		mca_cheer_5 = yes
+	}
+}
+
+merry_christmas_austin.98 = {
+	type = country_event
+	placement = root
+	title = merry_christmas_austin.98.t
+	desc = merry_christmas_austin.98.d
+	flavor = merry_christmas_austin.98.f
+	event_image = { video = "unspecific_airplane" }
+	on_opened_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+	duration = 3
+	trigger = {
+		is_player = yes
+	}
+	immediate = {
+
+	}
+	option = {
+		name = merry_christmas_austin.98.a
+		default_option = yes
+		add_modifier = { name = mca_era_air_a months = 24 }
+		mca_cheer_5 = yes
+	}
+	option = {
+		name = merry_christmas_austin.98.b
+		add_modifier = { name = mca_era_air_b months = 24 }
+		mca_cheer_5 = yes
+	}
+}
+
+merry_christmas_austin.99 = {
+	type = country_event
+	placement = root
+	title = merry_christmas_austin.99.t
+	desc = merry_christmas_austin.99.d
+	flavor = merry_christmas_austin.99.f
+	event_image = { video = "southamerica_christianity" }
+	on_opened_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+	duration = 3
+	trigger = {
+		is_player = yes
+	}
+	immediate = {
+
+	}
+	option = {
+		name = merry_christmas_austin.99.a
+		default_option = yes
+		add_modifier = { name = mca_era_bells_a months = 24 }
+		mca_cheer_5 = yes
+	}
+	option = {
+		name = merry_christmas_austin.99.b
+		add_modifier = { name = mca_era_bells_b months = 24 }
+		mca_cheer_5 = yes
+	}
+}
+
+merry_christmas_austin.110 = {
+	type = country_event
+	placement = root
+	title = merry_christmas_austin.110.t
+	desc = merry_christmas_austin.110.d
+	flavor = merry_christmas_austin.110.f
+	event_image = { video = "unspecific_world_fair" }
+	gui_window = event_window_1char_tabloid
+	left_icon = scope:austin
+	on_opened_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+	duration = 3
+	trigger = {
+		is_player = yes
+	}
+	immediate = {
+		if = { limit = { has_variable = mca_austin } var:mca_austin = { save_scope_as = austin } }
+		set_variable = mca_legacy
+	}
+	option = {
+		name = merry_christmas_austin.110.a
+		default_option = yes
+		add_modifier = { name = mca_austins_legacy }
+		mca_cheer_20 = yes
+	}
+}
