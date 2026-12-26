@@ -3,7 +3,18 @@
 
 Built around what Austin loves in a campaign: **an incredibly powerful economy, deep political institutions, diplomacy, beating stronger opponents, and changing the course of history.**
 
-**65 events · 10 decisions · 145 modifiers · 3 branching storylines with earned endings · a yearly economic ledger · a multi-year rivalry · a capstone legacy**
+**A winter grand-campaign expansion: 150+ events · 32 journal entries · 300+ modifiers · built to play differently every campaign**
+
+Every system is themed around winter and Christmas, and every one is driven by the real state of your country, so no two campaigns go the same way:
+
+| System | What it does |
+|---|---|
+| 🎅 **Austin's Letter to Santa** | 3 random Christmas Wishes out of 10 each time, each a 3-stage national goal that scales to your size |
+| 🎄 **The Christmas Rivalry** | Climb past bigger economies one rival at a time, then defend the Star on Top of the Tree |
+| ❄️ **The Winter Economy** | A business cycle of booms, Tinsel Mania bubbles, Big Freeze panics and Long Winters |
+| 🔥 **The Winter of Discontent** | Political crises that grow out of your interest groups, laws and economy |
+| 📜 **Christmases That Changed History** | An alternate-history chain from 1840 to the 1930s that ends in your Austin Doctrine |
+| 🎁 **The Christmas season** | The original storylines, Baron Humbug, the Christmas Ledger, Christmas Cheer and Austin's legend |
 
 Built for **Victoria 3 1.15**. No DLC required. All art is Victoria 3's own built-in event videos, icons and character portraits.
 
@@ -16,6 +27,41 @@ Built for **Victoria 3 1.15**. No DLC required. All art is Victoria 3's own buil
 4. Start a new game or load a save. Mods disable achievements.
 
 ---
+
+## 🎅 Austin's Letter to Santa: Christmas Wishes
+Soon after the game starts, and every Christmas you have no wish running, Austin writes Santa a letter with **3 random wishes out of 10**. Each wish is a journal entry in three stages, **First Snow → Deep Winter → Christmas Miracle**, with goals set relative to your own country when each stage starts, so every wish works for a small country and a great power alike.
+
+| Wish | Goal |
+|---|---|
+| Santa's Workshop of the World | Grow your building levels |
+| The Great Christmas Market | Grow your trade with the world |
+| The Gift of Knowledge | Research technologies |
+| A Warm Hearth for Every Home | Raise your average standard of living |
+| Top of the Nice List | Raise legitimacy to 60, 75, then 90 |
+| More Stockings on the Mantel | Incorporate more states |
+| The Nutcracker Army | Grow your army |
+| The Icebreaker Fleet | Grow your navy |
+| Topple the Grinch | Close the gap with, then overtake, the world's largest economy |
+| Christmas Cards to the World | Win the friendship of more countries |
+
+Every stage ends with a choice of gifts, and the Christmas Miracle offers two permanent, alternate endings. Miss a deadline and you can hang the stocking up again or wish for something else. Grant 3 wishes to become **The Wish-Granter**; grant all 10 for **Every Wish Come True**.
+
+## 🎄 The Christmas Rivalry
+From your second Christmas, Austin draws a ladder of the world's economies and picks your **rival**: the next bigger economy, or, if you are bold, the biggest one of all. A journal entry tracks your GDP as a percent of theirs.
+- **Overtake your rival** and the nation hangs a new permanent decoration on its tree: Tinsel → Glass Bauble → Candy Cane → Silver Bell → Golden Angel. Then the next rival up is chosen.
+- **Reach number one** and you must keep **the Star on Top of the Tree** for 10 years against a challenger.
+- Every winter your rival pushes back: Coal in Our Stocking tariffs, poached toymakers, the Nutcracker arms race, their Christmas fair, a spy at the Christmas ball, a snub at the Winter Ball, frost on the border, a Christmas Truce offer in wartime, gifts from a rival and the winter price war.
+
+## ❄️ The Winter Economy
+Every New Year your economy may move between six phases, each with its own modifier and an event with choices:
+**The Thaw → A Mild Winter → The Christmas Rush → Tinsel Mania → The Big Freeze → The Long Winter.**
+What you choose changes next year's odds: cheap credit feeds a mania, saving the windfall cools it, bailouts and public works shorten a slump, letting banks fail deepens it. Some options need the right economic laws, and panics are more likely in the years real panics broke out (1837, 1857, 1873, 1893, 1907, 1929 and more). Winter events add frozen harbors, famines, toy-share speculation, a Boxing Day bank run, coal shortages, the Christmas hiring boom and Christmas savings clubs. Don't want it? Turn it off with the **Winter Economy: Turn Off** decision.
+
+## 🔥 The Winter of Discontent
+Each New Year one political crisis may break out, chosen from those your country's politics allow: the Christmas Bonus Strike (powerful trade unions), the Coal Ration Scandal, the Snowed-In Parliament and the Frost Fair Revolt (while a law is being enacted, and both can move it forward or back), the Christmas Pardon Petition (a radical population), the Officers' Winter Ball, Midnight Mass and the Marketplace, the Scrooge Cartoon, the Bread and Gingerbread Riots (during a Big Freeze or Long Winter), the Snowed-In Villages and Austin's Christmas Ultimatum.
+
+## 📜 Christmases That Changed History
+One turning point per era, met at Christmas: the Christmas Railway (1840s), the Winter of Revolutions (1848), a Crystal Christmas Exhibition (1850s), the Steel Christmas (1860s), the Long Winter of '73, the Electric Christmas City (1880s), Christmas Markets of the World (1890s), the Motor Sleigh (1900s), the Last Christmas of Peace (1910s) and Christmas on the Wireless (1920s). **Earlier choices change later ones**: private railways in the 1840s mean the crash of 1873 hits you, the exhibition hall unlocks an electrical exhibition, and an 1848 constitution strengthens the peace league. Every choice leans toward liberty, order, industry, trade or peace, and in the 1930s the strongest becomes your permanent **Austin Doctrine**.
 
 ## 🏛️ Austin's Grand Vision: three branching storylines
 Take the decision **Appoint Austin, Minister of Christmas**. **Austin Tang** joins the government as an interest group leader, and his portrait appears on every one of his story events. The faction he leads decides his path. Each path moves forward one stage per December and ends with a choice between two permanent endings.
@@ -60,17 +106,20 @@ Christmas changes as the world modernizes. Era events unlock by year: the Christ
 | 10 | **The Christmas Ledger** (from your second Christmas) |
 | 12 | Grand Vision stage |
 | 15 | Society, politics and the world (1 of 9): Christmas Petition, Church and Market, Christmas Debate, Christmas Summit, Blizzard, Something in the Sky, Home for Christmas, Christmas Mail, **A Christmas Hamper** for the biggest economy you deal with |
+| 16 | **A Rival for Christmas** (second Christmas, then whenever a rivalry ends) |
 | 18 | Austin's Birthday Cake |
+| 19 | **A Christmas That Changed History** (one per era) |
 | 20 | Christmas Through the Ages |
 | 21 | The Great Snowball Fight |
 | 22 | **The Underdog's Christmas**, only if you're at war with a stronger country |
 | 23 | **The Christmas Truce**, only if you're at war |
 | 24 | Christmas Morning |
+| 25 | **Austin's Letter to Santa**, if no wish is running |
 | 26 | Anniversaries: 5, 10, 25 and 50 Christmases with Austin |
 | 27 | **The Legend of Austin Tang** (capstone) |
 | 30 | New Year's Eve, which shows your Christmas Cheer total |
 
-Too many pop-ups? Take the decision **Christmas Season: Highlights Only** to keep just the story events. Switch back at any time.
+Too many pop-ups? Take the decision **Christmas Season: Highlights Only** to keep just the story events and the big systems. Switch back at any time. The Winter Economy and the Winter of Discontent run on New Year's Day instead.
 
 ## ✨ Christmas Cheer
 Most choices add Cheer, and Scrooge-ish ones take it away. At **25 / 75 / 150 / 300** Cheer you get a permanent, growing national bonus: Festive Spirit → A Jolly Nation → A Merry Nation → **A Christmas Miracle**. The higher levels raise output across the whole economy, and Cheer improves your odds against Baron Humbug.
@@ -93,6 +142,12 @@ Complete a Grand Vision, reach *A Christmas Miracle* and defeat Baron Humbug to 
 
 ## Troubleshooting
 If something doesn't appear, check `Documents/Paradox Interactive/Victoria 3/logs/error.log` for lines containing `mca_` or `merry_christmas_austin`.
+
+## For modders
+The five systems above are generated from readable Python files in `dev/` (`content_wishes.py`, `content_rivalry.py`, `content_cycle.py`, `content_politics.py`, `content_history.py`). Edit those, then run `python3 dev/generate.py` to rewrite the event, journal entry, modifier and localization files. The original Christmas season files are edited by hand.
+
+## What's new in 6.0
+- **New:** Austin's Letter to Santa (10 Christmas Wishes, 30 journal entries), the Christmas Rivalry, the Winter Economy, the Winter of Discontent and Christmases That Changed History.
 
 ## What's new in 5.0
 - **Fixed:** the middle chapter of every Grand Vision storyline (Industrial Exhibition, Christmas Assembly, Envoys) was being skipped. Each storyline now really takes three Decembers.

@@ -1,9 +1,9 @@
 {
   "name": "Merry Christmas, Austin!",
   "id": "merry.christmas.austin",
-  "version": "5.0",
+  "version": "6.0",
   "supported_game_version": "1.15.*",
-  "short_description": "A Christmas campaign dedicated to Austin Tang: 65 events, a branching Grand Vision with earned alternate endings, the yearly Christmas Ledger of your real economy, Giant-Slayer rewards for beating stronger powers, the Baron Humbug rivalry, Christmas Through the Ages, and 10 decisions.",
+  "short_description": "A winter grand-campaign expansion dedicated to Austin Tang, built to play differently every campaign: 10 random Christmas Wishes with 3 stages each, the Christmas Rivalry ladder of nations, a Winter Economy business cycle, winter political crises, an alternate-history chain from 1840 to the Austin Doctrine, plus the original Christmas storylines and Baron Humbug.",
   "tags": [
     "Events",
     "Gameplay"
