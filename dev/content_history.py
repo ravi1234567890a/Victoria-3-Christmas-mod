@@ -105,7 +105,7 @@ tp(14, 1873, 1880, "The Long Winter of '73",
    [dict(text="Rescue the railway companies.", trigger="has_variable = mca_hist_rail\nvar:mca_hist_rail = flag:private",
          effect="add_treasury = mca_hist_cost_big\nadd_modifier = { name = mca_hist_73_rescue months = 120 }\n" + ig("ig_industrialists") + "\n" + doc("order")),
     dict(text="Let them crash. The strong will survive.", trigger="has_variable = mca_hist_rail\nvar:mca_hist_rail = flag:private",
-         effect="add_modifier = { name = mca_hist_73_crash months = 60 }\nif = { limit = { NOT = { has_variable = mca_cycle_off } } mca_cycle_set_phase = { PHASE = 5 } }\n" + doc("trade")),
+         effect="add_modifier = { name = mca_hist_73_crash months = 60 }\nif = { limit = { NOT = { has_variable = mca_cycle_off } } mca_cycle_set_phase = { PHASE = 5 } trigger_event = { id = mca_cycle.15 days = 7 popup = yes } }\n" + doc("trade")),
     dict(text="Our state railways will carry us through.", trigger="has_variable = mca_hist_rail\nvar:mca_hist_rail = flag:state",
          effect="add_modifier = { name = mca_hist_73_state_steady months = 120 }\n" + doc("order")),
     dict(text="Lucky us.", trigger="NOT = { has_variable = mca_hist_rail }",
@@ -183,9 +183,9 @@ tp(19, 1920, 1930, "Christmas on the Wireless",
 
 # 1930s: the Austin Doctrine -----------------------------------------
 DOCNAME = {"liberty": ("The Austin Doctrine: Liberty", "Every great choice of the century was made for freedom.", dict(country_legitimacy_base_add=15, country_law_enactment_success_add=0.1, country_weekly_innovation_mult=0.1)),
-           "order": ("The Austin Doctrine: Order", "Every great choice of the century was made for a strong and steady state.", dict(country_authority_add=150, country_legitimacy_base_add=10, country_bureaucracy_add=100)),
-           "industry": ("The Austin Doctrine: Industry", "Every great choice of the century was made to build.", dict(building_throughput_add=0.06, country_construction_add=15)),
-           "trade": ("The Austin Doctrine: Trade", "Every great choice of the century was made to open the world's markets.", dict(building_throughput_add=0.03, country_influence_add=40, country_minting_mult=0.15)),
+           "order": ("The Austin Doctrine: Order", "Every great choice of the century was made for a strong and steady state.", dict(country_authority_add=100, country_legitimacy_base_add=10, country_bureaucracy_add=100)),
+           "industry": ("The Austin Doctrine: Industry", "Every great choice of the century was made to build.", dict(building_throughput_add=0.04, country_construction_add=15)),
+           "trade": ("The Austin Doctrine: Trade", "Every great choice of the century was made to open the world's markets.", dict(building_throughput_add=0.02, country_influence_add=40, country_minting_mult=0.15)),
            "peace": ("The Austin Doctrine: Peace", "Every great choice of the century was made to keep the peace.", dict(country_infamy_decay_mult=0.5, country_influence_add=40, country_prestige_add=20))}
 for d, (name, desc, t) in DOCNAME.items():
     mod(f"mca_hist_doctrine_{d}", name, desc, **t)

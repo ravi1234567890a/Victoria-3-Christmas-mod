@@ -146,6 +146,14 @@ If something doesn't appear, check `Documents/Paradox Interactive/Victoria 3/log
 ## For modders
 The five systems above are generated from readable Python files in `dev/` (`content_wishes.py`, `content_rivalry.py`, `content_cycle.py`, `content_politics.py`, `content_history.py`). Edit those, then run `python3 dev/generate.py` to rewrite the event, journal entry, modifier and localization files. The original Christmas season files are edited by hand.
 
+## What's new in 6.1
+- **Fixed:** Austin's name is now proper game text, so it shows correctly in every language and logs no errors.
+- **Fixed:** journal entries now have the progress text the game looks for.
+- **Fixed:** the railway crash of 1873 now opens the Big Freeze panic event, so you get to respond to it.
+- **Fixed:** Austin's letter to Santa no longer talks about Christmas candles when it arrives in January.
+- **Balance:** wish goals that compounded too steeply (trade, army, navy, standard of living, friendships, buildings) are gentler at stages 2 and 3, and permanent production bonuses from wishes, rival decorations, the Star and the Austin Doctrine are smaller, so they can't stack into an overpowered late game.
+- **Polish:** repeated flavor lines replaced.
+
 ## What's new in 6.0
 - **New:** Austin's Letter to Santa (10 Christmas Wishes, 30 journal entries), the Christmas Rivalry, the Winter Economy, the Winter of Discontent and Christmases That Changed History.
 

@@ -3,35 +3,35 @@
 mca_rung_1 = {
 	icon = "gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds"
 	country_prestige_add = 5
-	building_throughput_add = 0.01
+	building_throughput_add = 0.005
 	country_influence_add = 5
 }
 
 mca_rung_2 = {
 	icon = "gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds"
 	country_prestige_add = 10
-	building_throughput_add = 0.015
+	building_throughput_add = 0.01
 	country_influence_add = 10
 }
 
 mca_rung_3 = {
 	icon = "gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds"
 	country_prestige_add = 15
-	building_throughput_add = 0.02
+	building_throughput_add = 0.015
 	country_influence_add = 15
 }
 
 mca_rung_4 = {
 	icon = "gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds"
 	country_prestige_add = 20
-	building_throughput_add = 0.025
+	building_throughput_add = 0.02
 	country_influence_add = 20
 }
 
 mca_rung_5 = {
 	icon = "gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds"
 	country_prestige_add = 25
-	building_throughput_add = 0.03
+	building_throughput_add = 0.025
 	country_influence_add = 25
 }
 
@@ -44,7 +44,7 @@ mca_star_on_top = {
 mca_ten_christmases_on_top = {
 	icon = "gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds"
 	country_prestige_add = 40
-	building_throughput_add = 0.04
+	building_throughput_add = 0.03
 	country_influence_add = 30
 	country_legitimacy_base_add = 5
 }

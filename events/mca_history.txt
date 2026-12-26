@@ -216,7 +216,7 @@ mca_hist.14 = {
 			var:mca_hist_rail = flag:private
 		}
 		add_modifier = { name = mca_hist_73_crash months = 60 }
-		if = { limit = { NOT = { has_variable = mca_cycle_off } } mca_cycle_set_phase = { PHASE = 5 } }
+		if = { limit = { NOT = { has_variable = mca_cycle_off } } mca_cycle_set_phase = { PHASE = 5 } trigger_event = { id = mca_cycle.15 days = 7 popup = yes } }
 		custom_tooltip = mca_hist_tt_trade
 		mca_hist_add = { DOCTRINE = trade }
 	}

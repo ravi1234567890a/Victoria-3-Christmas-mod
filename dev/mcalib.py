@@ -121,6 +121,7 @@ class Module:
         self.L(key + "_reason", reason)
         self.L(key + "_goal", goal)
         self.L(key + "_status", goal)
+        self.L(key + "_progress", goal)
 
     def decision(self, key, name, desc, body):
         self.decisions.append(f"{key} = {{\n" + ind(body, 1) + "\n\tai_chance = {\n\t\tvalue = 0\n\t}\n}\n")

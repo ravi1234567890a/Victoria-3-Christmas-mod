@@ -36,8 +36,8 @@ mca_rival_big_cost = {
 """)
 
 # ------------------------------------------------------------ decorations (one per rival overtaken)
-DECOR = [("Tinsel on the Tree", 5, 0.01, 5), ("A Glass Bauble", 10, 0.015, 10), ("The Candy Cane", 15, 0.02, 15),
-         ("The Silver Bell", 20, 0.025, 20), ("The Golden Angel", 25, 0.03, 25)]
+DECOR = [("Tinsel on the Tree", 5, 0.005, 5), ("A Glass Bauble", 10, 0.01, 10), ("The Candy Cane", 15, 0.015, 15),
+         ("The Silver Bell", 20, 0.02, 20), ("The Golden Angel", 25, 0.025, 25)]
 for n, (name, pres, thr, inf) in enumerate(DECOR, 1):
     m.mod(f"mca_rung_{n}", f"Our Tree: {name}",
           f"We have overtaken {n} rival{'s' if n > 1 else ''} in the Christmas Rivalry. Every rival we pass hangs a new decoration on the nation's tree.",
@@ -56,7 +56,7 @@ mca_rival_update_decoration = {{
 m.mod("mca_star_on_top", "The Star on Top of the Tree", "Ours is the greatest economy in the world. Every rival wants to take the star from us.",
       "modifier_statue_positive.dds", country_prestige_add=25, country_influence_add=25)
 m.mod("mca_ten_christmases_on_top", "Ten Christmases on Top", "For ten Christmases running, no economy in the world was greater than ours. The star is ours for good.",
-      "modifier_statue_positive.dds", country_prestige_add=40, building_throughput_add=0.04, country_influence_add=30, country_legitimacy_base_add=5)
+      "modifier_statue_positive.dds", country_prestige_add=40, building_throughput_add=0.03, country_influence_add=30, country_legitimacy_base_add=5)
 m.mod("mca_rival_bold_victory", "The Boldest Christmas Wish", "We skipped every smaller rival and went straight for the giant, and won.",
       "modifier_rifle_positive.dds", country_prestige_add=30, country_war_support_battles_increase_mult=0.1)
 m.mod("mca_rival_gloat", "We Passed Them in the Snow", "The whole country is still talking about the day we overtook our rival.",
@@ -223,9 +223,9 @@ m.event(1, "A Rival for Christmas",
         trigger="is_player = yes\nNOT = { has_journal_entry = je_mca_rival_climb }\nNOT = { has_journal_entry = je_mca_rival_crown }",
         immediate="set_variable = mca_rival_started\n" + pick_next + pick_challenger,
         descs=[("exists = scope:mca_rival_next",
-                "Austin has spread the year's economic reports across the Christmas table and drawn a ladder of the world's great economies. Ours is not at the top.\n\nThe next country above us is [SCOPE.sCountry('mca_rival_next').GetName]. The biggest economy in the world is [SCOPE.sCountry('mca_rival_biggest').GetName]. Austin wants a rival to beat this winter, and he has asked which one it should be. Pass our rival, and the nation will hang a new decoration on its Christmas tree."),
+                "Austin has spread the latest economic reports beside the little Christmas tree he keeps on his desk all year, and drawn a ladder of the world's great economies. Ours is not at the top.\n\nThe next country above us is [SCOPE.sCountry('mca_rival_next').GetName]. The biggest economy in the world is [SCOPE.sCountry('mca_rival_biggest').GetName]. Austin wants a rival to beat this winter, and he has asked which one it should be. Pass our rival, and the nation will hang a new decoration on its Christmas tree."),
                (None,
-                "Austin has spread the year's economic reports across the Christmas table, and there is no country above us. Ours is the greatest economy in the world.\n\nThe nearest challenger is [SCOPE.sCountry('mca_rival_challenger').GetName], and it will try to take the star from the top of our tree. Keep it there for ten Christmases, and it is ours for good.")])
+                "Austin has spread the latest economic reports beside the little Christmas tree he keeps on his desk all year, and there is no country above us. Ours is the greatest economy in the world.\n\nThe nearest challenger is [SCOPE.sCountry('mca_rival_challenger').GetName], and it will try to take the star from the top of our tree. Keep it there for ten Christmases, and it is ours for good.")])
 
 # ------------------------------------------------------------ overtaking
 m.event(2, f"We Have Overtaken {R}!",
@@ -258,7 +258,7 @@ m.mod("mca_star_lost", "The Star Has Fallen", "Another country has taken the sta
       "modifier_statue_negative.dds", country_prestige_add=-10, building_throughput_add=0.02)
 m.event(4, "The Star Has Fallen",
         "It happened in the depths of winter: another economy has grown larger than ours. The star on top of the national Christmas tree has been taken down, and the crowds in the capital watched in silence.\n\nAustin does not seem upset. He has already started drawing a new ladder.",
-        "\"The bigger they are...\"",
+        "\"Every star can fall. Every star can be hung again.\"",
         [dict(text="We will take it back.", effect="add_modifier = { name = mca_star_lost months = 60 }")],
         "europenorthamerica_rich_and_poor", icon="event_scales.dds",
         after="remove_variable = mca_rival\ntrigger_event = { id = mca_rival.1 months = 6 popup = yes }")
@@ -356,7 +356,7 @@ rmod("mca_rival_truce", "A Christmas Truce with Our Rival", "For one night the w
 rmod("mca_rival_winter_offensive", "The Winter Offensive", "We attacked through the snow while our rival celebrated.", "modifier_rifle_positive.dds", unit_offense_mult=0.1)
 m.event(17, "The Christmas Truce Offer",
         f"A white flag has come across the frozen front line with a letter from the commanders of {R}. They propose a truce for Christmas Eve and Christmas Day: no shots fired, carols in no man's land, and an exchange of the wounded.",
-        "Inspired by the Christmas Truce of 1914.",
+        "Silent night on a frozen front.",
         [dict(text="Accept. It is Christmas.", effect="add_modifier = { name = mca_rival_truce months = 6 }\nchange_relations = { country = scope:mca_rival value = 15 }\nmca_cheer_10 = yes"),
          dict(text="Attack while they sing.", effect="add_modifier = { name = mca_rival_winter_offensive months = 6 }\nmca_cheer_minus_10 = yes")],
         "middleeast_battlefield_trenches", icon="event_military.dds", trigger=REQ + "\nhas_war_with = var:mca_rival", immediate=SAVE, extra="cooldown = { months = 12 }")

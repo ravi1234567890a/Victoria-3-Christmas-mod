@@ -76,7 +76,7 @@ je_mca_wish_workshop_2 = {
 	}
 	goal_add_value = {
 		value = root.building_levels
-		multiply = 0.5
+		multiply = 0.4
 		min = 20
 	}
 	weight = 50
@@ -118,8 +118,8 @@ je_mca_wish_workshop_3 = {
 	}
 	goal_add_value = {
 		value = root.building_levels
-		multiply = 1
-		min = 40
+		multiply = 0.6
+		min = 30
 	}
 	weight = 50
 	progressbar = yes
@@ -202,7 +202,7 @@ je_mca_wish_market_2 = {
 	}
 	goal_add_value = {
 		value = root.total_trade_value
-		multiply = 1
+		multiply = 0.75
 		min = 100
 	}
 	weight = 50
@@ -244,7 +244,7 @@ je_mca_wish_market_3 = {
 	}
 	goal_add_value = {
 		value = root.total_trade_value
-		multiply = 2
+		multiply = 1
 		min = 200
 	}
 	weight = 50
@@ -405,7 +405,7 @@ je_mca_wish_hearth_1 = {
 		value = root.average_sol
 	}
 	goal_add_value = {
-		value = 1.5
+		value = 1
 	}
 	weight = 50
 	progressbar = yes
@@ -445,7 +445,7 @@ je_mca_wish_hearth_2 = {
 		value = root.average_sol
 	}
 	goal_add_value = {
-		value = 2.5
+		value = 1.5
 	}
 	weight = 50
 	progressbar = yes
@@ -485,7 +485,7 @@ je_mca_wish_hearth_3 = {
 		value = root.average_sol
 	}
 	goal_add_value = {
-		value = 3.5
+		value = 2
 	}
 	weight = 50
 	progressbar = yes
@@ -772,7 +772,7 @@ je_mca_wish_nutcracker_1 = {
 	}
 	goal_add_value = {
 		value = root.army_size
-		multiply = 0.4
+		multiply = 0.3
 		min = 5
 	}
 	weight = 50
@@ -814,7 +814,7 @@ je_mca_wish_nutcracker_2 = {
 	}
 	goal_add_value = {
 		value = root.army_size
-		multiply = 0.8
+		multiply = 0.5
 		min = 10
 	}
 	weight = 50
@@ -856,8 +856,8 @@ je_mca_wish_nutcracker_3 = {
 	}
 	goal_add_value = {
 		value = root.army_size
-		multiply = 1.5
-		min = 20
+		multiply = 0.75
+		min = 15
 	}
 	weight = 50
 	progressbar = yes
@@ -898,7 +898,7 @@ je_mca_wish_icebreaker_1 = {
 	}
 	goal_add_value = {
 		value = root.num_ships
-		multiply = 0.4
+		multiply = 0.3
 		min = 3
 	}
 	weight = 50
@@ -940,8 +940,8 @@ je_mca_wish_icebreaker_2 = {
 	}
 	goal_add_value = {
 		value = root.num_ships
-		multiply = 0.8
-		min = 6
+		multiply = 0.5
+		min = 5
 	}
 	weight = 50
 	progressbar = yes
@@ -982,8 +982,8 @@ je_mca_wish_icebreaker_3 = {
 	}
 	goal_add_value = {
 		value = root.num_ships
-		multiply = 1.5
-		min = 12
+		multiply = 0.75
+		min = 8
 	}
 	weight = 50
 	progressbar = yes
@@ -1211,7 +1211,7 @@ je_mca_wish_cards_2 = {
 		value = root.num_positive_relations
 	}
 	goal_add_value = {
-		value = 6
+		value = 5
 	}
 	weight = 50
 	progressbar = yes
@@ -1251,7 +1251,7 @@ je_mca_wish_cards_3 = {
 		value = root.num_positive_relations
 	}
 	goal_add_value = {
-		value = 10
+		value = 7
 	}
 	weight = 50
 	progressbar = yes

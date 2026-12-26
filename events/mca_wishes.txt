@@ -6,7 +6,19 @@ mca_wish.1 = {
 	type = country_event
 	placement = root
 	title = mca_wish.1.t
-	desc = mca_wish.1.d
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					mca_is_christmas_month = yes
+				}
+				desc = mca_wish.1.d0
+			}
+			triggered_desc = {
+				desc = mca_wish.1.d1
+			}
+		}
+	}
 	flavor = mca_wish.1.f
 	event_image = { video = "unspecific_signed_contract" }
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"

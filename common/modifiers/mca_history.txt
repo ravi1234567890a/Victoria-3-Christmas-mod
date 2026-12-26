@@ -164,20 +164,20 @@ mca_hist_doctrine_liberty = {
 
 mca_hist_doctrine_order = {
 	icon = "gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds"
-	country_authority_add = 150
+	country_authority_add = 100
 	country_legitimacy_base_add = 10
 	country_bureaucracy_add = 100
 }
 
 mca_hist_doctrine_industry = {
 	icon = "gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds"
-	building_throughput_add = 0.06
+	building_throughput_add = 0.04
 	country_construction_add = 15
 }
 
 mca_hist_doctrine_trade = {
 	icon = "gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds"
-	building_throughput_add = 0.03
+	building_throughput_add = 0.02
 	country_influence_add = 40
 	country_minting_mult = 0.15
 }

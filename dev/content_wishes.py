@@ -30,24 +30,24 @@ def to_target(metric, target):
 
 wish(key="workshop", name="Santa's Workshop of the World", video="southamerica_factory_opening", icon="event_industry.dds",
      elig="", metric="root.building_levels",
-     goals={1: rel("root.building_levels", 0.25, 10), 2: rel("root.building_levels", 0.5, 20), 3: rel("root.building_levels", 1, 40)},
+     goals={1: rel("root.building_levels", 0.25, 10), 2: rel("root.building_levels", 0.4, 20), 3: rel("root.building_levels", 0.6, 30)},
      offer="Austin wishes for an economy so powerful that the whole world's Christmas presents are made here. Grow our industry and infrastructure.",
-     goal={1: "Expand our building levels by a quarter.", 2: "Expand our building levels by half again.", 3: "Double our building levels."},
+     goal={1: "Expand our building levels by a quarter.", 2: "Expand our building levels by 40 percent more.", 3: "Expand our building levels by 60 percent more."},
      rewards={
         1: [("Toy factories in every town.", dict(goods_output_furniture_mult=0.1, building_throughput_add=0.02)),
             ("Train a new generation of craftsmen.", dict(country_construction_add=10))],
         2: [("Run the workshops through the night.", dict(building_throughput_add=0.04)),
             ("Build the roads and railways the sleighs need.", dict(country_construction_add=15, state_infrastructure_add=3))],
         3: [("The Workshop of the World", "Our factories make the presents of half the world, and the industrialists toast Austin's name.",
-             dict(building_throughput_add=0.06, country_prestige_add=20), "ig_industrialists"),
+             dict(building_throughput_add=0.04, country_prestige_add=20), "ig_industrialists"),
             ("The Workers' Workshop", "The workshops belong to the nation, and every worker takes home a share of the Christmas profits.",
-             dict(building_throughput_add=0.03, state_standard_of_living_add=1.5), "ig_trade_unions")]})
+             dict(building_throughput_add=0.02, state_standard_of_living_add=1.5), "ig_trade_unions")]})
 
 wish(key="market", name="The Great Christmas Market", video="asia_farmers_market", icon="event_trade.dds",
      elig="", metric="root.total_trade_value",
-     goals={1: rel("root.total_trade_value", 0.5, 50), 2: rel("root.total_trade_value", 1, 100), 3: rel("root.total_trade_value", 2, 200)},
+     goals={1: rel("root.total_trade_value", 0.5, 50), 2: rel("root.total_trade_value", 0.75, 100), 3: rel("root.total_trade_value", 1, 200)},
      offer="Austin wishes for a nation at the center of the world's markets, its harbors full of ships even when the sea ices over. Grow our trade with the world.",
-     goal={1: "Increase our total trade by half.", 2: "Double our total trade.", 3: "Triple our total trade."},
+     goal={1: "Increase our total trade by half.", 2: "Increase our total trade by three quarters.", 3: "Double our total trade."},
      rewards={
         1: [("Fund the Christmas fairs.", dict(goods_output_groceries_mult=0.1, goods_output_liquor_mult=0.05)),
             ("Send merchants abroad with our wares.", dict(country_influence_add=15))],
@@ -56,7 +56,7 @@ wish(key="market", name="The Great Christmas Market", video="asia_farmers_market
         3: [("The Great Christmas Market of the World", "Every Christmas, buyers from every continent cross the snow to trade in our capital.",
              dict(country_influence_add=40, country_prestige_add=15), "ig_petty_bourgeoisie"),
             ("Merchant Kings of Winter", "Our banks and trading houses set the winter prices of the whole world.",
-             dict(building_throughput_add=0.04, country_minting_mult=0.15), "ig_industrialists")]})
+             dict(building_throughput_add=0.03, country_minting_mult=0.15), "ig_industrialists")]})
 
 wish(key="knowledge", name="The Gift of Knowledge", video="europenorthamerica_art_gallery", icon="event_default.dds",
      elig="", metric="root.techs_researched",
@@ -75,9 +75,9 @@ wish(key="knowledge", name="The Gift of Knowledge", video="europenorthamerica_ar
 
 wish(key="hearth", name="A Warm Hearth for Every Home", video="europenorthamerica_rich_and_poor", icon="event_default.dds",
      elig="", metric="root.average_sol",
-     goals={1: add(1.5), 2: add(2.5), 3: add(3.5)},
+     goals={1: add(1), 2: add(1.5), 3: add(2)},
      offer="Austin wishes that no family in the nation spends Christmas cold or hungry. Raise our average standard of living.",
-     goal={1: "Raise our average standard of living by 1.5.", 2: "Raise our average standard of living by 2.5.", 3: "Raise our average standard of living by 3.5."},
+     goal={1: "Raise our average standard of living by 1.", 2: "Raise our average standard of living by 1.5 more.", 3: "Raise our average standard of living by 2 more."},
      rewards={
         1: [("Coal for every hearth.", dict(state_standard_of_living_add=1)),
             ("Winter doctors for the poor quarters.", dict(state_mortality_mult=-0.1))],
@@ -120,9 +120,9 @@ wish(key="stockings", name="More Stockings on the Mantel", video="europenorthame
 
 wish(key="nutcracker", name="The Nutcracker Army", video="unspecific_military_parade", icon="event_military.dds",
      elig="", metric="root.army_size",
-     goals={1: rel("root.army_size", 0.4, 5), 2: rel("root.army_size", 0.8, 10), 3: rel("root.army_size", 1.5, 20)},
+     goals={1: rel("root.army_size", 0.3, 5), 2: rel("root.army_size", 0.5, 10), 3: rel("root.army_size", 0.75, 15)},
      offer="Austin wishes for an army as smart and steadfast as the Nutcracker's, ready for a winter campaign. Grow our army.",
-     goal={1: "Grow our army by 40 percent.", 2: "Grow our army by 80 percent.", 3: "Grow our army to two and a half times its size."},
+     goal={1: "Grow our army by 30 percent.", 2: "Grow our army by half again.", 3: "Grow our army by three quarters again."},
      rewards={
         1: [("Drill the troops in the snow.", dict(unit_defense_mult=0.05)),
             ("Winter manoeuvres.", dict(unit_offense_mult=0.05))],
@@ -135,9 +135,9 @@ wish(key="nutcracker", name="The Nutcracker Army", video="unspecific_military_pa
 
 wish(key="icebreaker", name="The Icebreaker Fleet", video="unspecific_steam_ship", icon="event_military.dds",
      elig="num_ships >= 3", metric="root.num_ships",
-     goals={1: rel("root.num_ships", 0.4, 3), 2: rel("root.num_ships", 0.8, 6), 3: rel("root.num_ships", 1.5, 12)},
+     goals={1: rel("root.num_ships", 0.3, 3), 2: rel("root.num_ships", 0.5, 5), 3: rel("root.num_ships", 0.75, 8)},
      offer="Austin wishes for a navy that can sail when the harbors freeze and every other fleet stays home. Grow our navy.",
-     goal={1: "Grow our navy by 40 percent.", 2: "Grow our navy by 80 percent.", 3: "Grow our navy to two and a half times its size."},
+     goal={1: "Grow our navy by 30 percent.", 2: "Grow our navy by half again.", 3: "Grow our navy by three quarters again."},
      rewards={
         1: [("Steel bows for the winter seas.", dict(ship_armor_mult=0.05)),
             ("Keep the shipyards open all winter.", dict(country_ship_construction_efficiency_add=0.05))],
@@ -159,22 +159,22 @@ wish(key="giant", name="Topple the Grinch", video="europenorthamerica_capitalist
         2: [("Prepare for a winter war, just in case.", dict(country_war_support_battles_increase_mult=0.1, unit_offense_mult=0.05)),
             ("Out-invent them.", dict(country_tech_research_speed_mult=0.05, building_throughput_add=0.02))],
         3: [("The Grinch Toppled", "We were the smaller power, and now we are the greater. Austin says this was always the plan.",
-             dict(country_prestige_add=40, building_throughput_add=0.04), "ig_industrialists"),
+             dict(country_prestige_add=40, building_throughput_add=0.03), "ig_industrialists"),
             ("Gracious Victors", "We overtook the Grinch and then invited it to Christmas dinner. The world admires us for both.",
              dict(country_influence_add=40, country_infamy_decay_mult=0.3), "ig_intelligentsia")]})
 
 wish(key="cards", name="Christmas Cards to the World", video="africa_diplomats_negotiating", icon="event_newspaper.dds",
      elig="", metric="root.num_positive_relations",
-     goals={1: add(3), 2: add(6), 3: add(10)},
+     goals={1: add(3), 2: add(5), 3: add(7)},
      offer="Austin wishes for a Christmas card from every capital in the world. Win the friendship of more countries.",
-     goal={1: "Have positive relations with 3 more countries.", 2: "Have positive relations with 6 more countries.", 3: "Have positive relations with 10 more countries."},
+     goal={1: "Have positive relations with 3 more countries.", 2: "Have positive relations with 5 more countries.", 3: "Have positive relations with 7 more countries."},
      rewards={
         1: [("A Christmas ball for the ambassadors.", dict(country_influence_add=15)),
             ("Hand-written cards to every court.", dict(country_improve_relations_speed_mult=0.25))],
         2: [("Forgive old quarrels at Christmas.", dict(country_infamy_decay_mult=0.25)),
             ("Open new embassies.", dict(country_influence_add=25))],
         3: [("Christmas Cards to the World", "Every capital in the world sends us a card, and every one of them means it.",
-             dict(country_influence_add=50, country_improve_relations_speed_mult=0.5), "ig_petty_bourgeoisie"),
+             dict(country_influence_add=40, country_improve_relations_speed_mult=0.5), "ig_petty_bourgeoisie"),
             ("The Christmas Concert of Nations", "Our capital hosts the world's diplomats every December, and the great disputes are settled over mulled wine.",
              dict(country_prestige_add=25, country_infamy_decay_mult=0.4), "ig_intelligentsia")]})
 
@@ -283,9 +283,13 @@ opts.append(dict(key="z", default=True, text="Not this year. We will write to Sa
                  effect="custom_tooltip = mca_wish_later_tt"))
 m.L("mca_wish_later_tt", "Austin will write a new wishlist next Christmas.")
 m.event(1, "Austin's Letter to Santa",
-        "By the light of the Christmas candles, Austin has written his letter to Santa. It is not a list of toys. It is a list of what he wants for the whole nation, and the government has been asked to choose one wish to make come true.\n\nEach wish is a long road with three stages. Choose carefully: when one wish is granted, Austin will write a new letter, but some wishes may not be offered again for many Christmases.",
+        "",
         "\"Dear Santa, this year I would like...\"",
         opts, "unspecific_signed_contract", icon="event_default.dds",
+        descs=[("mca_is_christmas_month = yes",
+                "By the light of the Christmas candles, Austin has written his letter to Santa. It is not a list of toys. It is a list of what he wants for the whole nation, and the government has been asked to choose one wish to make come true.\n\nEach wish is a long road with three stages. When one is granted, Austin will write a new letter next Christmas. A granted wish is never offered again."),
+               (None,
+                "Austin could not wait for December. With snow still on the ground from the winter, he has written his very first letter to Santa. It is not a list of toys. It is a list of what he wants for the whole nation, and the government has been asked to choose one wish to make come true.\n\nEach wish is a long road with three stages. When one is granted, Austin will write a new letter next Christmas. A granted wish is never offered again.")],
         trigger="is_player = yes\nNOT = { has_variable = mca_wish_active }",
         immediate=clear + roll + roll + roll, after=clear)
 
@@ -370,7 +374,7 @@ m.event(3, "The Wish-Granter",
         [dict(text="Let us see what Austin wishes for next.", effect="add_modifier = { name = mca_wish_granter }\nmca_cheer_20 = yes")],
         "unspecific_world_fair", portrait=True)
 m.mod("mca_wish_everything", "Every Wish Come True", "All ten of Austin's Christmas wishes have come true. There is nothing left to ask Santa for.",
-      "modifier_statue_positive.dds", country_prestige_add=50, building_throughput_add=0.05, country_legitimacy_base_add=10, country_influence_add=30)
+      "modifier_statue_positive.dds", country_prestige_add=50, building_throughput_add=0.03, country_legitimacy_base_add=10, country_influence_add=30)
 m.event(4, "Every Wish Come True",
         "It has never happened before and may never happen again: every one of Austin's Christmas wishes has come true. Santa, it is said, has written back for the first time, and his letter has only four words: MERRY CHRISTMAS, AUSTIN. WELL DONE.",
         "There is nothing left to wish for.",
