@@ -1,4 +1,4 @@
-mca_throw_christmas_party = {
+﻿mca_throw_christmas_party = {
 	is_shown = {
 		is_player = yes
 	}
@@ -10,6 +10,9 @@ mca_throw_christmas_party = {
 		add_modifier = { name = mca_christmas_party months = 6 }
 		add_modifier = { name = mca_party_hangover months = 18 }
 		mca_cheer_10 = yes
+	}
+	ai_chance = {
+		value = 0
 	}
 }
 
@@ -25,6 +28,9 @@ mca_appoint_austin = {
 		set_variable = mca_austin_appointed
 		trigger_event = { id = merry_christmas_austin.5 days = 1 popup = yes }
 		mca_cheer_15 = yes
+	}
+	ai_chance = {
+		value = 0
 	}
 }
 
@@ -44,6 +50,9 @@ mca_declare_national_holiday = {
 		add_modifier = { name = mca_national_holiday }
 		mca_cheer_20 = yes
 	}
+	ai_chance = {
+		value = 0
+	}
 }
 
 mca_fund_santas_workshops = {
@@ -56,6 +65,9 @@ mca_fund_santas_workshops = {
 	when_taken = {
 		add_modifier = { name = mca_santas_workshops months = 24 }
 		mca_cheer_5 = yes
+	}
+	ai_chance = {
+		value = 0
 	}
 }
 
@@ -71,6 +83,9 @@ mca_send_christmas_greetings = {
 		add_modifier = { name = mca_christmas_greetings months = 11 }
 		mca_cheer_5 = yes
 	}
+	ai_chance = {
+		value = 0
+	}
 }
 
 mca_light_national_tree = {
@@ -85,6 +100,9 @@ mca_light_national_tree = {
 		add_modifier = { name = mca_national_tree months = 2 }
 		mca_cheer_5 = yes
 	}
+	ai_chance = {
+		value = 0
+	}
 }
 
 mca_underdog_spirit_decision = {
@@ -92,13 +110,19 @@ mca_underdog_spirit_decision = {
 		is_player = yes
 	}
 	possible = {
-		is_at_war = yes
+		custom_tooltip = {
+			text = mca_stronger_foe_tt
+			mca_at_war_with_stronger_foe = yes
+		}
 		NOT = { has_modifier = mca_underdog_rest }
 	}
 	when_taken = {
 		add_modifier = { name = mca_underdog_spirit months = 6 }
 		add_modifier = { name = mca_underdog_rest months = 24 }
 		mca_cheer_5 = yes
+	}
+	ai_chance = {
+		value = 0
 	}
 }
 
@@ -113,6 +137,9 @@ mca_lite_mode_on = {
 	when_taken = {
 		set_variable = mca_lite_mode
 	}
+	ai_chance = {
+		value = 0
+	}
 }
 
 mca_lite_mode_off = {
@@ -125,5 +152,30 @@ mca_lite_mode_off = {
 	}
 	when_taken = {
 		remove_variable = mca_lite_mode
+	}
+	ai_chance = {
+		value = 0
+	}
+}
+
+mca_christmas_reform_goodwill = {
+	is_shown = {
+		is_player = yes
+		mca_is_christmas_month = yes
+	}
+	possible = {
+		NOT = { has_modifier = mca_reform_goodwill }
+		custom_tooltip = {
+			text = mca_reform_cooldown_tt
+			NOT = { has_variable = mca_reform_goodwill_cooldown }
+		}
+	}
+	when_taken = {
+		add_modifier = { name = mca_reform_goodwill months = 12 }
+		set_variable = { name = mca_reform_goodwill_cooldown value = yes days = 1095 }
+		mca_cheer_5 = yes
+	}
+	ai_chance = {
+		value = 0
 	}
 }

@@ -1,0 +1,25 @@
+﻿# Share by which our yearly predicted GDP changed since the last Christmas Ledger (0.05 = +5%).
+# Evaluated in country scope. Needs var:mca_last_gdp to be set.
+mca_gdp_growth_value = {
+	value = gdp
+	subtract = var:mca_last_gdp
+	divide = { value = var:mca_last_gdp min = 1 }
+}
+
+# What a Christmas stimulus or relief package costs: 1% of yearly GDP
+mca_one_percent_of_gdp = {
+	value = gdp
+	multiply = 0.01
+}
+
+# What buying out Baron Humbug costs: 2% of yearly GDP
+mca_two_percent_of_gdp = {
+	value = gdp
+	multiply = 0.02
+}
+
+# What a lean Christmas saves: half a percent of yearly GDP
+mca_half_percent_of_gdp = {
+	value = gdp
+	multiply = 0.005
+}

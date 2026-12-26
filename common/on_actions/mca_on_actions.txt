@@ -1,7 +1,31 @@
-# Checked once a month for every country; event triggers limit these to human players
+﻿# Hooks into the game's own on-actions with list entries only (they merge with vanilla),
+# and does the work in on-actions of our own, as the game's on-action format doc asks.
+
 on_monthly_pulse_country = {
+	on_actions = { mca_monthly_pulse }
+}
+
+on_wargoal_enforced = {
+	on_actions = { mca_wargoal_enforced }
+}
+
+# Checked once a month for every country; human players only
+mca_monthly_pulse = {
+	trigger = {
+		is_player = yes
+	}
 	events = {
 		merry_christmas_austin.1   # welcome letter (once)
 		merry_christmas_austin.2   # Merry Christmas, Austin! (every December, starts the season)
+	}
+}
+
+# A war goal was enforced. Root is a country; scope:actor enforced it on scope:target.
+mca_wargoal_enforced = {
+	trigger = {
+		is_player = yes
+	}
+	events = {
+		merry_christmas_austin.120   # Giant-Slayer: we beat a stronger country
 	}
 }
