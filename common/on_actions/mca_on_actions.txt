@@ -5,6 +5,10 @@ on_monthly_pulse_country = {
 	on_actions = { mca_monthly_pulse }
 }
 
+on_yearly_pulse_country = {
+	on_actions = { mca_yearly_pulse }
+}
+
 on_wargoal_enforced = {
 	on_actions = { mca_wargoal_enforced }
 }
@@ -27,5 +31,15 @@ mca_wargoal_enforced = {
 	}
 	events = {
 		merry_christmas_austin.120   # Giant-Slayer: we beat a stronger country
+	}
+}
+
+# New Year's Day, human players only: the Winter Economy and the other yearly systems
+mca_yearly_pulse = {
+	trigger = {
+		is_player = yes
+	}
+	on_actions = {
+		mca_cycle_yearly
 	}
 }
