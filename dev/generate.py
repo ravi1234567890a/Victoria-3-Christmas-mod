@@ -1,0 +1,11 @@
+"""Regenerates every generated file of the mod from dev/content_*.py."""
+import importlib, os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from mcalib import write_module
+
+MODULES = ["content_wishes"]
+
+for name in MODULES:
+    mod = importlib.import_module(name)
+    write_module(mod.m)
+    print("wrote", mod.m.name, len(mod.m.events), "events", len(mod.m.jes), "journal entries", len(mod.m.mods), "modifiers")
