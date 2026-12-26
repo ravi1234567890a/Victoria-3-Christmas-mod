@@ -138,6 +138,7 @@ merry_christmas_austin.2 = {
 		trigger_event = { id = merry_christmas_austin.23 days = 24 popup = yes }
 		if = { limit = { NOT = { has_variable = mca_wish_active } } trigger_event = { id = mca_wish.1 days = 25 popup = yes } }
 		if = { limit = { NOT = { has_variable = mca_rival_started } var:mca_christmases >= 2 } trigger_event = { id = mca_rival.1 days = 16 popup = yes } }
+		trigger_event = { id = mca_hist.1 }
 		if = { limit = { has_variable = mca_path_done has_variable = mca_tier_4 has_variable = mca_humbug_done NOT = { has_variable = mca_legacy } } trigger_event = { id = merry_christmas_austin.110 days = 27 popup = yes } }
 		if = { limit = { var:mca_christmases >= 50 NOT = { has_variable = mca_anniv_50 } } set_variable = mca_anniv_50 trigger_event = { id = merry_christmas_austin.43 days = 26 popup = yes } }
 		else_if = { limit = { var:mca_christmases >= 25 NOT = { has_variable = mca_anniv_25 } } set_variable = mca_anniv_25 trigger_event = { id = merry_christmas_austin.42 days = 26 popup = yes } }

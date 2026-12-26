@@ -41,5 +41,6 @@ mca_yearly_pulse = {
 	}
 	on_actions = {
 		mca_cycle_yearly
+		mca_politics_yearly
 	}
 }

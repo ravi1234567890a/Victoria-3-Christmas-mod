@@ -66,7 +66,7 @@ class Module:
                     dk = f"{k}.d{n}"
                     self.L(dk, text)
                     if trig:
-                        lines.append(f"\t\t\ttriggered_desc = {{\n\t\t\t\ttrigger = {{ {trig} }}\n\t\t\t\tdesc = {dk}\n\t\t\t}}")
+                        lines.append(f"\t\t\ttriggered_desc = {{\n\t\t\t\ttrigger = {{\n" + ind(trig, 5) + f"\n\t\t\t\t}}\n\t\t\t\tdesc = {dk}\n\t\t\t}}")
                     else:
                         lines.append(f"\t\t\ttriggered_desc = {{\n\t\t\t\tdesc = {dk}\n\t\t\t}}")
                 lines.append("\t\t}\n\t}")
@@ -92,7 +92,7 @@ class Module:
             imm = "mca_save_austin_scope = yes\n" + textwrap.dedent(imm)
         if imm.strip():
             lines.append("\timmediate = {\n" + ind(imm, 2) + "\n\t}")
-        letters = "abcdefghijklmnopqrstuvwxyz"
+        letters = "abceghijklmnopqrsuvwxyz"  # no d, f or t: those are the desc, flavor and title keys
         if not hidden:
             if not any(o.get("default") for o in options):
                 options[0]["default"] = True
