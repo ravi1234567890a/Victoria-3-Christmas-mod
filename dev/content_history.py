@@ -185,8 +185,8 @@ tp(19, 1920, 1930, "Christmas on the Wireless",
 DOCNAME = {"liberty": ("The Austin Doctrine: Liberty", "Every great choice of the century was made for freedom.", dict(country_legitimacy_base_add=15, country_law_enactment_success_add=0.1, country_weekly_innovation_mult=0.1)),
            "order": ("The Austin Doctrine: Order", "Every great choice of the century was made for a strong and steady state.", dict(country_authority_add=100, country_legitimacy_base_add=10, country_bureaucracy_add=100)),
            "industry": ("The Austin Doctrine: Industry", "Every great choice of the century was made to build.", dict(building_throughput_add=0.04, country_construction_add=15)),
-           "trade": ("The Austin Doctrine: Trade", "Every great choice of the century was made to open the world's markets.", dict(building_throughput_add=0.02, country_influence_add=40, country_minting_mult=0.15)),
-           "peace": ("The Austin Doctrine: Peace", "Every great choice of the century was made to keep the peace.", dict(country_infamy_decay_mult=0.5, country_influence_add=40, country_prestige_add=20))}
+           "trade": ("The Austin Doctrine: Trade", "Every great choice of the century was made to open the world's markets.", dict(building_throughput_add=0.02, country_influence_add=25, country_minting_mult=0.15)),
+           "peace": ("The Austin Doctrine: Peace", "Every great choice of the century was made to keep the peace.", dict(country_infamy_decay_mult=0.5, country_influence_add=25, country_prestige_add=20))}
 for d, (name, desc, t) in DOCNAME.items():
     mod(f"mca_hist_doctrine_{d}", name, desc, **t)
 def best(d):

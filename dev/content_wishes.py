@@ -39,7 +39,7 @@ wish(key="workshop", name="Santa's Workshop of the World", video="southamerica_f
         2: [("Run the workshops through the night.", dict(building_throughput_add=0.04)),
             ("Build the roads and railways the sleighs need.", dict(country_construction_add=15, state_infrastructure_add=3))],
         3: [("The Workshop of the World", "Our factories make the presents of half the world, and the industrialists toast Austin's name.",
-             dict(building_throughput_add=0.04, country_prestige_add=20), "ig_industrialists"),
+             dict(building_throughput_add=0.03, country_prestige_add=20), "ig_industrialists"),
             ("The Workers' Workshop", "The workshops belong to the nation, and every worker takes home a share of the Christmas profits.",
              dict(building_throughput_add=0.02, state_standard_of_living_add=1.5), "ig_trade_unions")]})
 
@@ -56,7 +56,7 @@ wish(key="market", name="The Great Christmas Market", video="asia_farmers_market
         3: [("The Great Christmas Market of the World", "Every Christmas, buyers from every continent cross the snow to trade in our capital.",
              dict(country_influence_add=40, country_prestige_add=15), "ig_petty_bourgeoisie"),
             ("Merchant Kings of Winter", "Our banks and trading houses set the winter prices of the whole world.",
-             dict(building_throughput_add=0.03, country_minting_mult=0.15), "ig_industrialists")]})
+             dict(building_throughput_add=0.02, country_minting_mult=0.15), "ig_industrialists")]})
 
 wish(key="knowledge", name="The Gift of Knowledge", video="europenorthamerica_art_gallery", icon="event_default.dds",
      elig="", metric="root.techs_researched",
@@ -159,7 +159,7 @@ wish(key="giant", name="Topple the Grinch", video="europenorthamerica_capitalist
         2: [("Prepare for a winter war, just in case.", dict(country_war_support_battles_increase_mult=0.1, unit_offense_mult=0.05)),
             ("Out-invent them.", dict(country_tech_research_speed_mult=0.05, building_throughput_add=0.02))],
         3: [("The Grinch Toppled", "We were the smaller power, and now we are the greater. Austin says this was always the plan.",
-             dict(country_prestige_add=40, building_throughput_add=0.03), "ig_industrialists"),
+             dict(country_prestige_add=40, building_throughput_add=0.02), "ig_industrialists"),
             ("Gracious Victors", "We overtook the Grinch and then invited it to Christmas dinner. The world admires us for both.",
              dict(country_influence_add=40, country_infamy_decay_mult=0.3), "ig_intelligentsia")]})
 
@@ -389,14 +389,14 @@ m.event(2, "A Wish Left Under the Tree",
 
 # ---------------------------------------------------------------- milestones
 m.mod("mca_wish_granter", "The Wish-Granter", "Three of Austin's Christmas wishes have come true. The nation has learned that its wishes are really plans.",
-      "modifier_statue_positive.dds", country_prestige_add=20, building_throughput_add=0.02, country_legitimacy_base_add=5)
+      "modifier_statue_positive.dds", country_prestige_add=20, country_legitimacy_base_add=5)
 m.event(3, "The Wish-Granter",
         "Three of Austin's wishes have come true. Foreign visitors have started to call [ROOT.GetCountry.GetName] the nation where wishes are granted, and Austin has started to write longer letters to Santa.",
         "\"Three down. Austin has a long list.\"",
         [dict(text="Let us see what Austin wishes for next.", effect="add_modifier = { name = mca_wish_granter }\nmca_cheer_20 = yes")],
         "unspecific_world_fair", portrait=True)
 m.mod("mca_wish_everything", "Every Wish Come True", "All ten of Austin's Christmas wishes have come true. There is nothing left to ask Santa for.",
-      "modifier_statue_positive.dds", country_prestige_add=50, building_throughput_add=0.03, country_legitimacy_base_add=10, country_influence_add=30)
+      "modifier_statue_positive.dds", country_prestige_add=50, country_legitimacy_base_add=10, country_influence_add=15)
 m.event(4, "Every Wish Come True",
         "It has never happened before and may never happen again: every one of Austin's Christmas wishes has come true. Santa, it is said, has written back for the first time, and his letter has only four words: MERRY CHRISTMAS, AUSTIN. WELL DONE.",
         "There is nothing left to wish for.",

@@ -44,8 +44,8 @@ mca_star_on_top = {
 mca_ten_christmases_on_top = {
 	icon = "gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds"
 	country_prestige_add = 40
-	building_throughput_add = 0.03
-	country_influence_add = 30
+	building_throughput_add = 0.02
+	country_influence_add = 15
 	country_legitimacy_base_add = 5
 }
 

@@ -6,6 +6,14 @@ merry_christmas_austin.1 = {
 	title = merry_christmas_austin.1.t
 	desc = merry_christmas_austin.1.d
 	flavor = merry_christmas_austin.1.f
+	event_image = {
+		trigger = { mca_art_asia = yes }
+		video = "asia_politician_parliament_motion"
+	}
+	event_image = {
+		trigger = { mca_art_africa = yes }
+		video = "africa_diplomats_negotiating"
+	}
 	event_image = { video = "unspecific_signed_contract" }
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	icon = "gfx/interface/icons/event_icons/event_default.dds"
@@ -53,6 +61,22 @@ merry_christmas_austin.2 = {
 		}
 	}
 	flavor = merry_christmas_austin.2.f
+	event_image = {
+		trigger = { mca_art_asia = yes }
+		video = "asia_farmers_market"
+	}
+	event_image = {
+		trigger = { mca_art_middle_east = yes }
+		video = "middleeast_middleclass_cafe"
+	}
+	event_image = {
+		trigger = { mca_art_africa = yes }
+		video = "africa_city_center"
+	}
+	event_image = {
+		trigger = { mca_art_latin_america = yes }
+		video = "southamerica_aristocrats"
+	}
 	event_image = { video = "europenorthamerica_london_center" }
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	icon = "gfx/interface/icons/event_icons/event_default.dds"
@@ -164,6 +188,7 @@ merry_christmas_austin.2 = {
 		if = { limit = { NOT = { has_variable = mca_rival_started } var:mca_christmases >= 2 } trigger_event = { id = mca_rival.1 days = 16 popup = yes } }
 		trigger_event = mca_hist.1
 		if = { limit = { has_variable = mca_path_done has_variable = mca_tier_4 has_variable = mca_humbug_done NOT = { has_variable = mca_legacy } } trigger_event = { id = merry_christmas_austin.110 days = 27 popup = yes } }
+		if = { limit = { NOT = { has_variable = mca_legacy } NOT = { has_journal_entry = je_mca_legend } } add_journal_entry = { type = je_mca_legend } }
 		if = { limit = { var:mca_christmases >= 50 NOT = { has_variable = mca_anniv_50 } } set_variable = mca_anniv_50 trigger_event = { id = merry_christmas_austin.43 days = 26 popup = yes } }
 		else_if = { limit = { var:mca_christmases >= 25 NOT = { has_variable = mca_anniv_25 } } set_variable = mca_anniv_25 trigger_event = { id = merry_christmas_austin.42 days = 26 popup = yes } }
 		else_if = { limit = { var:mca_christmases >= 10 NOT = { has_variable = mca_anniv_10 } } set_variable = mca_anniv_10 trigger_event = { id = merry_christmas_austin.41 days = 26 popup = yes } }
@@ -231,6 +256,18 @@ merry_christmas_austin.4 = {
 	title = merry_christmas_austin.4.t
 	desc = merry_christmas_austin.4.d
 	flavor = merry_christmas_austin.4.f
+	event_image = {
+		trigger = { mca_art_asia = yes }
+		video = "asia_union_leader"
+	}
+	event_image = {
+		trigger = { mca_art_africa = yes }
+		video = "africa_leader_arguing"
+	}
+	event_image = {
+		trigger = { mca_art_latin_america = yes }
+		video = "southamerica_election"
+	}
 	event_image = { video = "unspecific_ruler_speaking_to_people" }
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	icon = "gfx/interface/icons/event_icons/event_default.dds"
@@ -434,6 +471,14 @@ merry_christmas_austin.13 = {
 	title = merry_christmas_austin.13.t
 	desc = merry_christmas_austin.13.d
 	flavor = merry_christmas_austin.13.f
+	event_image = {
+		trigger = { mca_art_asia = yes }
+		video = "asia_politician_parliament_motion"
+	}
+	event_image = {
+		trigger = { mca_art_africa = yes }
+		video = "africa_diplomats_negotiating"
+	}
 	event_image = { video = "unspecific_signed_contract" }
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
@@ -463,6 +508,22 @@ merry_christmas_austin.14 = {
 	title = merry_christmas_austin.14.t
 	desc = merry_christmas_austin.14.d
 	flavor = merry_christmas_austin.14.f
+	event_image = {
+		trigger = { mca_art_asia = yes }
+		video = "asia_poor_people_moving"
+	}
+	event_image = {
+		trigger = { mca_art_middle_east = yes }
+		video = "middleeast_middleclass_cafe"
+	}
+	event_image = {
+		trigger = { mca_art_africa = yes }
+		video = "africa_city_center"
+	}
+	event_image = {
+		trigger = { mca_art_latin_america = yes }
+		video = "southamerica_aristocrats"
+	}
 	event_image = { video = "europenorthamerica_rich_and_poor" }
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	icon = "gfx/interface/icons/event_icons/event_industry.dds"
@@ -552,6 +613,10 @@ merry_christmas_austin.17 = {
 	title = merry_christmas_austin.17.t
 	desc = merry_christmas_austin.17.d
 	flavor = merry_christmas_austin.17.f
+	event_image = {
+		trigger = { game_date >= 1900.1.1 }
+		video = "europenorthamerica_before_the_battle"
+	}
 	event_image = { video = "unspecific_military_parade" }
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	icon = "gfx/interface/icons/event_icons/event_military.dds"
@@ -701,6 +766,10 @@ merry_christmas_austin.22 = {
 	title = merry_christmas_austin.22.t
 	desc = merry_christmas_austin.22.d
 	flavor = merry_christmas_austin.22.f
+	event_image = {
+		trigger = { game_date < 1880.1.1 }
+		video = "europenorthamerica_before_the_battle"
+	}
 	event_image = { video = "middleeast_battlefield_trenches" }
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	icon = "gfx/interface/icons/event_icons/event_military.dds"
@@ -792,6 +861,18 @@ merry_christmas_austin.30 = {
 	title = merry_christmas_austin.30.t
 	desc = merry_christmas_austin.30.d
 	flavor = merry_christmas_austin.30.f
+	event_image = {
+		trigger = { mca_art_asia = yes }
+		video = "asia_union_leader"
+	}
+	event_image = {
+		trigger = { mca_art_africa = yes }
+		video = "africa_leader_arguing"
+	}
+	event_image = {
+		trigger = { mca_art_latin_america = yes }
+		video = "southamerica_election"
+	}
 	event_image = { video = "unspecific_ruler_speaking_to_people" }
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	icon = "gfx/interface/icons/event_icons/event_default.dds"
@@ -815,6 +896,22 @@ merry_christmas_austin.31 = {
 	title = merry_christmas_austin.31.t
 	desc = merry_christmas_austin.31.d
 	flavor = merry_christmas_austin.31.f
+	event_image = {
+		trigger = { mca_art_asia = yes }
+		video = "asia_farmers_market"
+	}
+	event_image = {
+		trigger = { mca_art_middle_east = yes }
+		video = "middleeast_middleclass_cafe"
+	}
+	event_image = {
+		trigger = { mca_art_africa = yes }
+		video = "africa_city_center"
+	}
+	event_image = {
+		trigger = { mca_art_latin_america = yes }
+		video = "southamerica_aristocrats"
+	}
 	event_image = { video = "europenorthamerica_london_center" }
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	icon = "gfx/interface/icons/event_icons/event_default.dds"
@@ -838,6 +935,22 @@ merry_christmas_austin.32 = {
 	title = merry_christmas_austin.32.t
 	desc = merry_christmas_austin.32.d
 	flavor = merry_christmas_austin.32.f
+	event_image = {
+		trigger = { mca_art_asia = yes }
+		video = "asia_farmers_market"
+	}
+	event_image = {
+		trigger = { mca_art_middle_east = yes }
+		video = "middleeast_upperclass_party"
+	}
+	event_image = {
+		trigger = { mca_art_africa = yes }
+		video = "africa_city_center"
+	}
+	event_image = {
+		trigger = { mca_art_latin_america = yes }
+		video = "southamerica_aristocrats"
+	}
 	event_image = { video = "unspecific_world_fair" }
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	icon = "gfx/interface/icons/event_icons/event_default.dds"
@@ -861,6 +974,22 @@ merry_christmas_austin.33 = {
 	title = merry_christmas_austin.33.t
 	desc = merry_christmas_austin.33.d
 	flavor = merry_christmas_austin.33.f
+	event_image = {
+		trigger = { mca_art_asia = yes }
+		video = "asia_farmers_market"
+	}
+	event_image = {
+		trigger = { mca_art_middle_east = yes }
+		video = "middleeast_upperclass_party"
+	}
+	event_image = {
+		trigger = { mca_art_africa = yes }
+		video = "africa_city_center"
+	}
+	event_image = {
+		trigger = { mca_art_latin_america = yes }
+		video = "southamerica_aristocrats"
+	}
 	event_image = { video = "unspecific_world_fair" }
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	icon = "gfx/interface/icons/event_icons/event_default.dds"
@@ -884,6 +1013,10 @@ merry_christmas_austin.40 = {
 	title = merry_christmas_austin.40.t
 	desc = merry_christmas_austin.40.d
 	flavor = merry_christmas_austin.40.f
+	event_image = {
+		trigger = { game_date >= 1900.1.1 }
+		video = "europenorthamerica_before_the_battle"
+	}
 	event_image = { video = "unspecific_military_parade" }
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	icon = "gfx/interface/icons/event_icons/event_default.dds"
@@ -908,6 +1041,10 @@ merry_christmas_austin.41 = {
 	title = merry_christmas_austin.41.t
 	desc = merry_christmas_austin.41.d
 	flavor = merry_christmas_austin.41.f
+	event_image = {
+		trigger = { game_date >= 1900.1.1 }
+		video = "europenorthamerica_before_the_battle"
+	}
 	event_image = { video = "unspecific_military_parade" }
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	icon = "gfx/interface/icons/event_icons/event_default.dds"
@@ -932,6 +1069,22 @@ merry_christmas_austin.42 = {
 	title = merry_christmas_austin.42.t
 	desc = merry_christmas_austin.42.d
 	flavor = merry_christmas_austin.42.f
+	event_image = {
+		trigger = { mca_art_asia = yes }
+		video = "asia_farmers_market"
+	}
+	event_image = {
+		trigger = { mca_art_middle_east = yes }
+		video = "middleeast_upperclass_party"
+	}
+	event_image = {
+		trigger = { mca_art_africa = yes }
+		video = "africa_city_center"
+	}
+	event_image = {
+		trigger = { mca_art_latin_america = yes }
+		video = "southamerica_aristocrats"
+	}
 	event_image = { video = "unspecific_world_fair" }
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	icon = "gfx/interface/icons/event_icons/event_default.dds"
@@ -956,6 +1109,22 @@ merry_christmas_austin.43 = {
 	title = merry_christmas_austin.43.t
 	desc = merry_christmas_austin.43.d
 	flavor = merry_christmas_austin.43.f
+	event_image = {
+		trigger = { mca_art_asia = yes }
+		video = "asia_farmers_market"
+	}
+	event_image = {
+		trigger = { mca_art_middle_east = yes }
+		video = "middleeast_upperclass_party"
+	}
+	event_image = {
+		trigger = { mca_art_africa = yes }
+		video = "africa_city_center"
+	}
+	event_image = {
+		trigger = { mca_art_latin_america = yes }
+		video = "southamerica_aristocrats"
+	}
 	event_image = { video = "unspecific_world_fair" }
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	icon = "gfx/interface/icons/event_icons/event_default.dds"
@@ -1012,6 +1181,10 @@ merry_christmas_austin.26 = {
 	title = merry_christmas_austin.26.t
 	desc = merry_christmas_austin.26.d
 	flavor = merry_christmas_austin.26.f
+	event_image = {
+		trigger = { game_date >= 1885.1.1 }
+		video = "unspecific_gears_pistons"
+	}
 	event_image = { video = "southamerica_factory_opening" }
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	icon = "gfx/interface/icons/event_icons/event_trade.dds"
@@ -1045,6 +1218,22 @@ merry_christmas_austin.27 = {
 	title = merry_christmas_austin.27.t
 	desc = merry_christmas_austin.27.d
 	flavor = merry_christmas_austin.27.f
+	event_image = {
+		trigger = { mca_art_asia = yes }
+		video = "asia_farmers_market"
+	}
+	event_image = {
+		trigger = { mca_art_middle_east = yes }
+		video = "middleeast_upperclass_party"
+	}
+	event_image = {
+		trigger = { mca_art_africa = yes }
+		video = "africa_diplomats_negotiating"
+	}
+	event_image = {
+		trigger = { mca_art_latin_america = yes }
+		video = "southamerica_aristocrats"
+	}
 	event_image = { video = "europenorthamerica_capitalists_meeting" }
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	icon = "gfx/interface/icons/event_icons/event_trade.dds"
@@ -1079,6 +1268,22 @@ merry_christmas_austin.28 = {
 	title = merry_christmas_austin.28.t
 	desc = merry_christmas_austin.28.d
 	flavor = merry_christmas_austin.28.f
+	event_image = {
+		trigger = { mca_art_asia = yes }
+		video = "asia_farmers_market"
+	}
+	event_image = {
+		trigger = { mca_art_middle_east = yes }
+		video = "middleeast_middleclass_cafe"
+	}
+	event_image = {
+		trigger = { mca_art_africa = yes }
+		video = "africa_city_center"
+	}
+	event_image = {
+		trigger = { mca_art_latin_america = yes }
+		video = "southamerica_aristocrats"
+	}
 	event_image = { video = "europenorthamerica_london_center" }
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	icon = "gfx/interface/icons/event_icons/event_trade.dds"
@@ -1241,6 +1446,10 @@ merry_christmas_austin.70 = {
 	title = merry_christmas_austin.70.t
 	desc = merry_christmas_austin.70.d
 	flavor = merry_christmas_austin.70.f
+	event_image = {
+		trigger = { game_date >= 1885.1.1 }
+		video = "unspecific_gears_pistons"
+	}
 	event_image = { video = "southamerica_factory_opening" }
 	gui_window = event_window_1char_tabloid
 	left_icon = scope:austin
@@ -1274,6 +1483,22 @@ merry_christmas_austin.71 = {
 	title = merry_christmas_austin.71.t
 	desc = merry_christmas_austin.71.d
 	flavor = merry_christmas_austin.71.f
+	event_image = {
+		trigger = { mca_art_asia = yes }
+		video = "asia_farmers_market"
+	}
+	event_image = {
+		trigger = { mca_art_middle_east = yes }
+		video = "middleeast_upperclass_party"
+	}
+	event_image = {
+		trigger = { mca_art_africa = yes }
+		video = "africa_city_center"
+	}
+	event_image = {
+		trigger = { mca_art_latin_america = yes }
+		video = "southamerica_aristocrats"
+	}
 	event_image = { video = "unspecific_world_fair" }
 	gui_window = event_window_1char_tabloid
 	left_icon = scope:austin
@@ -1431,6 +1656,14 @@ merry_christmas_austin.75 = {
 	title = merry_christmas_austin.75.t
 	desc = merry_christmas_austin.75.d
 	flavor = merry_christmas_austin.75.f
+	event_image = {
+		trigger = { mca_art_asia = yes }
+		video = "asia_sepoy_mutiny"
+	}
+	event_image = {
+		trigger = { mca_art_africa = yes }
+		video = "africa_public_protest"
+	}
 	event_image = { video = "europenorthamerica_springtime_of_nations" }
 	gui_window = event_window_1char_tabloid
 	left_icon = scope:austin
@@ -1546,6 +1779,14 @@ merry_christmas_austin.78 = {
 	title = merry_christmas_austin.78.t
 	desc = merry_christmas_austin.78.d
 	flavor = merry_christmas_austin.78.f
+	event_image = {
+		trigger = { mca_art_asia = yes }
+		video = "asia_politician_parliament_motion"
+	}
+	event_image = {
+		trigger = { mca_art_africa = yes }
+		video = "africa_diplomats_negotiating"
+	}
 	event_image = { video = "unspecific_signed_contract" }
 	gui_window = event_window_1char_tabloid
 	left_icon = scope:austin
@@ -1619,6 +1860,22 @@ merry_christmas_austin.100 = {
 	title = merry_christmas_austin.100.t
 	desc = merry_christmas_austin.100.d
 	flavor = merry_christmas_austin.100.f
+	event_image = {
+		trigger = { mca_art_asia = yes }
+		video = "asia_farmers_market"
+	}
+	event_image = {
+		trigger = { mca_art_middle_east = yes }
+		video = "middleeast_upperclass_party"
+	}
+	event_image = {
+		trigger = { mca_art_africa = yes }
+		video = "africa_diplomats_negotiating"
+	}
+	event_image = {
+		trigger = { mca_art_latin_america = yes }
+		video = "southamerica_aristocrats"
+	}
 	event_image = { video = "europenorthamerica_capitalists_meeting" }
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	icon = "gfx/interface/icons/event_icons/event_default.dds"
@@ -1651,6 +1908,22 @@ merry_christmas_austin.101 = {
 	title = merry_christmas_austin.101.t
 	desc = merry_christmas_austin.101.d
 	flavor = merry_christmas_austin.101.f
+	event_image = {
+		trigger = { mca_art_asia = yes }
+		video = "asia_poor_people_moving"
+	}
+	event_image = {
+		trigger = { mca_art_middle_east = yes }
+		video = "middleeast_middleclass_cafe"
+	}
+	event_image = {
+		trigger = { mca_art_africa = yes }
+		video = "africa_city_center"
+	}
+	event_image = {
+		trigger = { mca_art_latin_america = yes }
+		video = "southamerica_aristocrats"
+	}
 	event_image = { video = "europenorthamerica_rich_and_poor" }
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
@@ -1814,6 +2087,14 @@ merry_christmas_austin.91 = {
 	title = merry_christmas_austin.91.t
 	desc = merry_christmas_austin.91.d
 	flavor = merry_christmas_austin.91.f
+	event_image = {
+		trigger = { mca_art_asia = yes }
+		video = "asia_politician_parliament_motion"
+	}
+	event_image = {
+		trigger = { mca_art_africa = yes }
+		video = "africa_diplomats_negotiating"
+	}
 	event_image = { video = "unspecific_signed_contract" }
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	icon = "gfx/interface/icons/event_icons/event_default.dds"
@@ -1872,6 +2153,22 @@ merry_christmas_austin.93 = {
 	title = merry_christmas_austin.93.t
 	desc = merry_christmas_austin.93.d
 	flavor = merry_christmas_austin.93.f
+	event_image = {
+		trigger = { mca_art_asia = yes }
+		video = "asia_farmers_market"
+	}
+	event_image = {
+		trigger = { mca_art_middle_east = yes }
+		video = "middleeast_middleclass_cafe"
+	}
+	event_image = {
+		trigger = { mca_art_africa = yes }
+		video = "africa_city_center"
+	}
+	event_image = {
+		trigger = { mca_art_latin_america = yes }
+		video = "southamerica_aristocrats"
+	}
 	event_image = { video = "europenorthamerica_london_center" }
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	icon = "gfx/interface/icons/event_icons/event_industry.dds"
@@ -1901,6 +2198,14 @@ merry_christmas_austin.94 = {
 	title = merry_christmas_austin.94.t
 	desc = merry_christmas_austin.94.d
 	flavor = merry_christmas_austin.94.f
+	event_image = {
+		trigger = { mca_art_asia = yes }
+		video = "asia_politician_parliament_motion"
+	}
+	event_image = {
+		trigger = { mca_art_africa = yes }
+		video = "africa_diplomats_negotiating"
+	}
 	event_image = { video = "unspecific_signed_contract" }
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	icon = "gfx/interface/icons/event_icons/event_default.dds"
@@ -1988,6 +2293,18 @@ merry_christmas_austin.97 = {
 	title = merry_christmas_austin.97.t
 	desc = merry_christmas_austin.97.d
 	flavor = merry_christmas_austin.97.f
+	event_image = {
+		trigger = { mca_art_asia = yes }
+		video = "asia_union_leader"
+	}
+	event_image = {
+		trigger = { mca_art_africa = yes }
+		video = "africa_leader_arguing"
+	}
+	event_image = {
+		trigger = { mca_art_latin_america = yes }
+		video = "southamerica_election"
+	}
 	event_image = { video = "unspecific_ruler_speaking_to_people" }
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	icon = "gfx/interface/icons/event_icons/event_default.dds"
@@ -2075,6 +2392,22 @@ merry_christmas_austin.110 = {
 	title = merry_christmas_austin.110.t
 	desc = merry_christmas_austin.110.d
 	flavor = merry_christmas_austin.110.f
+	event_image = {
+		trigger = { mca_art_asia = yes }
+		video = "asia_farmers_market"
+	}
+	event_image = {
+		trigger = { mca_art_middle_east = yes }
+		video = "middleeast_upperclass_party"
+	}
+	event_image = {
+		trigger = { mca_art_africa = yes }
+		video = "africa_city_center"
+	}
+	event_image = {
+		trigger = { mca_art_latin_america = yes }
+		video = "southamerica_aristocrats"
+	}
 	event_image = { video = "unspecific_world_fair" }
 	gui_window = event_window_1char_tabloid
 	left_icon = scope:austin
@@ -2103,6 +2436,10 @@ merry_christmas_austin.120 = {
 	title = merry_christmas_austin.120.t
 	desc = merry_christmas_austin.120.d
 	flavor = merry_christmas_austin.120.f
+	event_image = {
+		trigger = { game_date >= 1900.1.1 }
+		video = "europenorthamerica_before_the_battle"
+	}
 	event_image = { video = "unspecific_military_parade" }
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	icon = "gfx/interface/icons/event_icons/event_military.dds"
@@ -2163,6 +2500,22 @@ merry_christmas_austin.121 = {
 		}
 	}
 	flavor = merry_christmas_austin.121.f
+	event_image = {
+		trigger = { mca_art_asia = yes }
+		video = "asia_farmers_market"
+	}
+	event_image = {
+		trigger = { mca_art_middle_east = yes }
+		video = "middleeast_upperclass_party"
+	}
+	event_image = {
+		trigger = { mca_art_africa = yes }
+		video = "africa_diplomats_negotiating"
+	}
+	event_image = {
+		trigger = { mca_art_latin_america = yes }
+		video = "southamerica_aristocrats"
+	}
 	event_image = { video = "europenorthamerica_capitalists_meeting" }
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	icon = "gfx/interface/icons/event_icons/event_industry.dds"
@@ -2259,6 +2612,22 @@ merry_christmas_austin.122 = {
 	title = merry_christmas_austin.122.t
 	desc = merry_christmas_austin.122.d
 	flavor = merry_christmas_austin.122.f
+	event_image = {
+		trigger = { mca_art_asia = yes }
+		video = "asia_farmers_market"
+	}
+	event_image = {
+		trigger = { mca_art_middle_east = yes }
+		video = "middleeast_upperclass_party"
+	}
+	event_image = {
+		trigger = { mca_art_africa = yes }
+		video = "africa_city_center"
+	}
+	event_image = {
+		trigger = { mca_art_latin_america = yes }
+		video = "southamerica_aristocrats"
+	}
 	event_image = { video = "unspecific_world_fair" }
 	gui_window = event_window_1char_tabloid
 	left_icon = scope:austin
@@ -2324,6 +2693,10 @@ merry_christmas_austin.124 = {
 	title = merry_christmas_austin.124.t
 	desc = merry_christmas_austin.124.d
 	flavor = merry_christmas_austin.124.f
+	event_image = {
+		trigger = { game_date < 1880.1.1 }
+		video = "europenorthamerica_before_the_battle"
+	}
 	event_image = { video = "middleeast_battlefield_trenches" }
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	icon = "gfx/interface/icons/event_icons/event_military.dds"

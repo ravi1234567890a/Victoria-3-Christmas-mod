@@ -20,6 +20,14 @@ mca_wish.1 = {
 		}
 	}
 	flavor = mca_wish.1.f
+	event_image = {
+		trigger = { mca_art_asia = yes }
+		video = "asia_politician_parliament_motion"
+	}
+	event_image = {
+		trigger = { mca_art_africa = yes }
+		video = "africa_diplomats_negotiating"
+	}
 	event_image = { video = "unspecific_signed_contract" }
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	icon = "gfx/interface/icons/event_icons/event_default.dds"
@@ -236,6 +244,10 @@ mca_wish.11 = {
 	title = mca_wish.11.t
 	desc = mca_wish.11.d
 	flavor = mca_wish.11.f
+	event_image = {
+		trigger = { game_date >= 1885.1.1 }
+		video = "unspecific_gears_pistons"
+	}
 	event_image = { video = "southamerica_factory_opening" }
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	icon = "gfx/interface/icons/event_icons/event_industry.dds"
@@ -267,6 +279,10 @@ mca_wish.12 = {
 	title = mca_wish.12.t
 	desc = mca_wish.12.d
 	flavor = mca_wish.12.f
+	event_image = {
+		trigger = { game_date >= 1885.1.1 }
+		video = "unspecific_gears_pistons"
+	}
 	event_image = { video = "southamerica_factory_opening" }
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	icon = "gfx/interface/icons/event_icons/event_industry.dds"
@@ -298,6 +314,10 @@ mca_wish.13 = {
 	title = mca_wish.13.t
 	desc = mca_wish.13.d
 	flavor = mca_wish.13.f
+	event_image = {
+		trigger = { game_date >= 1885.1.1 }
+		video = "unspecific_gears_pistons"
+	}
 	event_image = { video = "southamerica_factory_opening" }
 	gui_window = event_window_1char_tabloid
 	left_icon = scope:austin
@@ -581,6 +601,22 @@ mca_wish.41 = {
 	title = mca_wish.41.t
 	desc = mca_wish.41.d
 	flavor = mca_wish.41.f
+	event_image = {
+		trigger = { mca_art_asia = yes }
+		video = "asia_poor_people_moving"
+	}
+	event_image = {
+		trigger = { mca_art_middle_east = yes }
+		video = "middleeast_middleclass_cafe"
+	}
+	event_image = {
+		trigger = { mca_art_africa = yes }
+		video = "africa_city_center"
+	}
+	event_image = {
+		trigger = { mca_art_latin_america = yes }
+		video = "southamerica_aristocrats"
+	}
 	event_image = { video = "europenorthamerica_rich_and_poor" }
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	icon = "gfx/interface/icons/event_icons/event_default.dds"
@@ -612,6 +648,22 @@ mca_wish.42 = {
 	title = mca_wish.42.t
 	desc = mca_wish.42.d
 	flavor = mca_wish.42.f
+	event_image = {
+		trigger = { mca_art_asia = yes }
+		video = "asia_poor_people_moving"
+	}
+	event_image = {
+		trigger = { mca_art_middle_east = yes }
+		video = "middleeast_middleclass_cafe"
+	}
+	event_image = {
+		trigger = { mca_art_africa = yes }
+		video = "africa_city_center"
+	}
+	event_image = {
+		trigger = { mca_art_latin_america = yes }
+		video = "southamerica_aristocrats"
+	}
 	event_image = { video = "europenorthamerica_rich_and_poor" }
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	icon = "gfx/interface/icons/event_icons/event_default.dds"
@@ -643,6 +695,22 @@ mca_wish.43 = {
 	title = mca_wish.43.t
 	desc = mca_wish.43.d
 	flavor = mca_wish.43.f
+	event_image = {
+		trigger = { mca_art_asia = yes }
+		video = "asia_poor_people_moving"
+	}
+	event_image = {
+		trigger = { mca_art_middle_east = yes }
+		video = "middleeast_middleclass_cafe"
+	}
+	event_image = {
+		trigger = { mca_art_africa = yes }
+		video = "africa_city_center"
+	}
+	event_image = {
+		trigger = { mca_art_latin_america = yes }
+		video = "southamerica_aristocrats"
+	}
 	event_image = { video = "europenorthamerica_rich_and_poor" }
 	gui_window = event_window_1char_tabloid
 	left_icon = scope:austin
@@ -696,6 +764,18 @@ mca_wish.51 = {
 	title = mca_wish.51.t
 	desc = mca_wish.51.d
 	flavor = mca_wish.51.f
+	event_image = {
+		trigger = { mca_art_asia = yes }
+		video = "asia_union_leader"
+	}
+	event_image = {
+		trigger = { mca_art_africa = yes }
+		video = "africa_leader_arguing"
+	}
+	event_image = {
+		trigger = { mca_art_latin_america = yes }
+		video = "southamerica_election"
+	}
 	event_image = { video = "unspecific_ruler_speaking_to_people" }
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	icon = "gfx/interface/icons/event_icons/event_election.dds"
@@ -727,6 +807,18 @@ mca_wish.52 = {
 	title = mca_wish.52.t
 	desc = mca_wish.52.d
 	flavor = mca_wish.52.f
+	event_image = {
+		trigger = { mca_art_asia = yes }
+		video = "asia_union_leader"
+	}
+	event_image = {
+		trigger = { mca_art_africa = yes }
+		video = "africa_leader_arguing"
+	}
+	event_image = {
+		trigger = { mca_art_latin_america = yes }
+		video = "southamerica_election"
+	}
 	event_image = { video = "unspecific_ruler_speaking_to_people" }
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	icon = "gfx/interface/icons/event_icons/event_election.dds"
@@ -758,6 +850,18 @@ mca_wish.53 = {
 	title = mca_wish.53.t
 	desc = mca_wish.53.d
 	flavor = mca_wish.53.f
+	event_image = {
+		trigger = { mca_art_asia = yes }
+		video = "asia_union_leader"
+	}
+	event_image = {
+		trigger = { mca_art_africa = yes }
+		video = "africa_leader_arguing"
+	}
+	event_image = {
+		trigger = { mca_art_latin_america = yes }
+		video = "southamerica_election"
+	}
 	event_image = { video = "unspecific_ruler_speaking_to_people" }
 	gui_window = event_window_1char_tabloid
 	left_icon = scope:austin
@@ -811,6 +915,14 @@ mca_wish.61 = {
 	title = mca_wish.61.t
 	desc = mca_wish.61.d
 	flavor = mca_wish.61.f
+	event_image = {
+		trigger = { mca_art_asia = yes }
+		video = "asia_sepoy_mutiny"
+	}
+	event_image = {
+		trigger = { mca_art_africa = yes }
+		video = "africa_public_protest"
+	}
 	event_image = { video = "europenorthamerica_springtime_of_nations" }
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	icon = "gfx/interface/icons/event_icons/event_map.dds"
@@ -842,6 +954,14 @@ mca_wish.62 = {
 	title = mca_wish.62.t
 	desc = mca_wish.62.d
 	flavor = mca_wish.62.f
+	event_image = {
+		trigger = { mca_art_asia = yes }
+		video = "asia_sepoy_mutiny"
+	}
+	event_image = {
+		trigger = { mca_art_africa = yes }
+		video = "africa_public_protest"
+	}
 	event_image = { video = "europenorthamerica_springtime_of_nations" }
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	icon = "gfx/interface/icons/event_icons/event_map.dds"
@@ -873,6 +993,14 @@ mca_wish.63 = {
 	title = mca_wish.63.t
 	desc = mca_wish.63.d
 	flavor = mca_wish.63.f
+	event_image = {
+		trigger = { mca_art_asia = yes }
+		video = "asia_sepoy_mutiny"
+	}
+	event_image = {
+		trigger = { mca_art_africa = yes }
+		video = "africa_public_protest"
+	}
 	event_image = { video = "europenorthamerica_springtime_of_nations" }
 	gui_window = event_window_1char_tabloid
 	left_icon = scope:austin
@@ -926,6 +1054,10 @@ mca_wish.71 = {
 	title = mca_wish.71.t
 	desc = mca_wish.71.d
 	flavor = mca_wish.71.f
+	event_image = {
+		trigger = { game_date >= 1900.1.1 }
+		video = "europenorthamerica_before_the_battle"
+	}
 	event_image = { video = "unspecific_military_parade" }
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	icon = "gfx/interface/icons/event_icons/event_military.dds"
@@ -957,6 +1089,10 @@ mca_wish.72 = {
 	title = mca_wish.72.t
 	desc = mca_wish.72.d
 	flavor = mca_wish.72.f
+	event_image = {
+		trigger = { game_date >= 1900.1.1 }
+		video = "europenorthamerica_before_the_battle"
+	}
 	event_image = { video = "unspecific_military_parade" }
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	icon = "gfx/interface/icons/event_icons/event_military.dds"
@@ -988,6 +1124,10 @@ mca_wish.73 = {
 	title = mca_wish.73.t
 	desc = mca_wish.73.d
 	flavor = mca_wish.73.f
+	event_image = {
+		trigger = { game_date >= 1900.1.1 }
+		video = "europenorthamerica_before_the_battle"
+	}
 	event_image = { video = "unspecific_military_parade" }
 	gui_window = event_window_1char_tabloid
 	left_icon = scope:austin
@@ -1156,6 +1296,22 @@ mca_wish.91 = {
 	title = mca_wish.91.t
 	desc = mca_wish.91.d
 	flavor = mca_wish.91.f
+	event_image = {
+		trigger = { mca_art_asia = yes }
+		video = "asia_farmers_market"
+	}
+	event_image = {
+		trigger = { mca_art_middle_east = yes }
+		video = "middleeast_upperclass_party"
+	}
+	event_image = {
+		trigger = { mca_art_africa = yes }
+		video = "africa_diplomats_negotiating"
+	}
+	event_image = {
+		trigger = { mca_art_latin_america = yes }
+		video = "southamerica_aristocrats"
+	}
 	event_image = { video = "europenorthamerica_capitalists_meeting" }
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	icon = "gfx/interface/icons/event_icons/event_scales.dds"
@@ -1187,6 +1343,22 @@ mca_wish.92 = {
 	title = mca_wish.92.t
 	desc = mca_wish.92.d
 	flavor = mca_wish.92.f
+	event_image = {
+		trigger = { mca_art_asia = yes }
+		video = "asia_farmers_market"
+	}
+	event_image = {
+		trigger = { mca_art_middle_east = yes }
+		video = "middleeast_upperclass_party"
+	}
+	event_image = {
+		trigger = { mca_art_africa = yes }
+		video = "africa_diplomats_negotiating"
+	}
+	event_image = {
+		trigger = { mca_art_latin_america = yes }
+		video = "southamerica_aristocrats"
+	}
 	event_image = { video = "europenorthamerica_capitalists_meeting" }
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	icon = "gfx/interface/icons/event_icons/event_scales.dds"
@@ -1218,6 +1390,22 @@ mca_wish.93 = {
 	title = mca_wish.93.t
 	desc = mca_wish.93.d
 	flavor = mca_wish.93.f
+	event_image = {
+		trigger = { mca_art_asia = yes }
+		video = "asia_farmers_market"
+	}
+	event_image = {
+		trigger = { mca_art_middle_east = yes }
+		video = "middleeast_upperclass_party"
+	}
+	event_image = {
+		trigger = { mca_art_africa = yes }
+		video = "africa_diplomats_negotiating"
+	}
+	event_image = {
+		trigger = { mca_art_latin_america = yes }
+		video = "southamerica_aristocrats"
+	}
 	event_image = { video = "europenorthamerica_capitalists_meeting" }
 	gui_window = event_window_1char_tabloid
 	left_icon = scope:austin
@@ -1387,6 +1575,22 @@ mca_wish.2 = {
 	title = mca_wish.2.t
 	desc = mca_wish.2.d
 	flavor = mca_wish.2.f
+	event_image = {
+		trigger = { mca_art_asia = yes }
+		video = "asia_poor_people_moving"
+	}
+	event_image = {
+		trigger = { mca_art_middle_east = yes }
+		video = "middleeast_middleclass_cafe"
+	}
+	event_image = {
+		trigger = { mca_art_africa = yes }
+		video = "africa_city_center"
+	}
+	event_image = {
+		trigger = { mca_art_latin_america = yes }
+		video = "southamerica_aristocrats"
+	}
 	event_image = { video = "europenorthamerica_rich_and_poor" }
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	icon = "gfx/interface/icons/event_icons/event_default.dds"
@@ -1448,6 +1652,22 @@ mca_wish.3 = {
 	title = mca_wish.3.t
 	desc = mca_wish.3.d
 	flavor = mca_wish.3.f
+	event_image = {
+		trigger = { mca_art_asia = yes }
+		video = "asia_farmers_market"
+	}
+	event_image = {
+		trigger = { mca_art_middle_east = yes }
+		video = "middleeast_upperclass_party"
+	}
+	event_image = {
+		trigger = { mca_art_africa = yes }
+		video = "africa_city_center"
+	}
+	event_image = {
+		trigger = { mca_art_latin_america = yes }
+		video = "southamerica_aristocrats"
+	}
 	event_image = { video = "unspecific_world_fair" }
 	gui_window = event_window_1char_tabloid
 	left_icon = scope:austin
@@ -1475,6 +1695,22 @@ mca_wish.4 = {
 	title = mca_wish.4.t
 	desc = mca_wish.4.d
 	flavor = mca_wish.4.f
+	event_image = {
+		trigger = { mca_art_asia = yes }
+		video = "asia_farmers_market"
+	}
+	event_image = {
+		trigger = { mca_art_middle_east = yes }
+		video = "middleeast_upperclass_party"
+	}
+	event_image = {
+		trigger = { mca_art_africa = yes }
+		video = "africa_city_center"
+	}
+	event_image = {
+		trigger = { mca_art_latin_america = yes }
+		video = "southamerica_aristocrats"
+	}
 	event_image = { video = "unspecific_world_fair" }
 	gui_window = event_window_1char_tabloid
 	left_icon = scope:austin
@@ -1502,6 +1738,22 @@ mca_wish.5 = {
 	title = mca_wish.5.t
 	desc = mca_wish.5.d
 	flavor = mca_wish.5.f
+	event_image = {
+		trigger = { mca_art_asia = yes }
+		video = "asia_farmers_market"
+	}
+	event_image = {
+		trigger = { mca_art_middle_east = yes }
+		video = "middleeast_upperclass_party"
+	}
+	event_image = {
+		trigger = { mca_art_africa = yes }
+		video = "africa_diplomats_negotiating"
+	}
+	event_image = {
+		trigger = { mca_art_latin_america = yes }
+		video = "southamerica_aristocrats"
+	}
 	event_image = { video = "europenorthamerica_capitalists_meeting" }
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	icon = "gfx/interface/icons/event_icons/event_scales.dds"

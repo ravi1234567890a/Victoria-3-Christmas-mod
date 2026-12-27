@@ -23,7 +23,7 @@ mca_cheer_tier_4 = {
 	country_legitimacy_base_add = 10
 	state_standard_of_living_add = 1
 	country_authority_add = 50
-	building_throughput_add = 0.05
+	building_throughput_add = 0.03
 }
 
 mca_christmas_spirit = {
@@ -631,8 +631,8 @@ mca_austins_legacy = {
 	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
 	country_prestige_add = 25
 	country_legitimacy_base_add = 10
-	building_throughput_add = 0.05
-	country_influence_add = 25
+	building_throughput_add = 0.03
+	country_influence_add = 15
 }
 
 mca_christmas_party = {

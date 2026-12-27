@@ -6,7 +6,19 @@ mca_world.1 = {
 	type = country_event
 	placement = root
 	title = mca_world.1.t
-	desc = mca_world.1.d
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					has_variable = mca_fest_alt
+				}
+				desc = mca_world.1.d0
+			}
+			triggered_desc = {
+				desc = mca_world.1.d1
+			}
+		}
+	}
 	flavor = mca_world.1.f
 	event_image = { video = "middleeast_islam" }
 	gui_window = event_window_1char_tabloid
@@ -44,7 +56,19 @@ mca_world.2 = {
 	type = country_event
 	placement = root
 	title = mca_world.2.t
-	desc = mca_world.2.d
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					has_variable = mca_fest_alt
+				}
+				desc = mca_world.2.d0
+			}
+			triggered_desc = {
+				desc = mca_world.2.d1
+			}
+		}
+	}
 	flavor = mca_world.2.f
 	event_image = { video = "europenorthamerica_judaism" }
 	gui_window = event_window_1char_tabloid
@@ -82,7 +106,19 @@ mca_world.3 = {
 	type = country_event
 	placement = root
 	title = mca_world.3.t
-	desc = mca_world.3.d
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					has_variable = mca_fest_alt
+				}
+				desc = mca_world.3.d0
+			}
+			triggered_desc = {
+				desc = mca_world.3.d1
+			}
+		}
+	}
 	flavor = mca_world.3.f
 	event_image = { video = "asia_hinduism_sikhism" }
 	gui_window = event_window_1char_tabloid
@@ -120,7 +156,19 @@ mca_world.4 = {
 	type = country_event
 	placement = root
 	title = mca_world.4.t
-	desc = mca_world.4.d
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					has_variable = mca_fest_alt
+				}
+				desc = mca_world.4.d0
+			}
+			triggered_desc = {
+				desc = mca_world.4.d1
+			}
+		}
+	}
 	flavor = mca_world.4.f
 	event_image = { video = "asia_confucianism_shinto" }
 	gui_window = event_window_1char_tabloid
@@ -158,7 +206,19 @@ mca_world.5 = {
 	type = country_event
 	placement = root
 	title = mca_world.5.t
-	desc = mca_world.5.d
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					has_variable = mca_fest_alt
+				}
+				desc = mca_world.5.d0
+			}
+			triggered_desc = {
+				desc = mca_world.5.d1
+			}
+		}
+	}
 	flavor = mca_world.5.f
 	event_image = { video = "asia_confucianism_shinto" }
 	gui_window = event_window_1char_tabloid
@@ -196,7 +256,19 @@ mca_world.6 = {
 	type = country_event
 	placement = root
 	title = mca_world.6.t
-	desc = mca_world.6.d
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					has_variable = mca_fest_alt
+				}
+				desc = mca_world.6.d0
+			}
+			triggered_desc = {
+				desc = mca_world.6.d1
+			}
+		}
+	}
 	flavor = mca_world.6.f
 	event_image = { video = "asia_buddhism" }
 	gui_window = event_window_1char_tabloid
@@ -234,7 +306,19 @@ mca_world.7 = {
 	type = country_event
 	placement = root
 	title = mca_world.7.t
-	desc = mca_world.7.d
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					has_variable = mca_fest_alt
+				}
+				desc = mca_world.7.d0
+			}
+			triggered_desc = {
+				desc = mca_world.7.d1
+			}
+		}
+	}
 	flavor = mca_world.7.f
 	event_image = { video = "africa_animism" }
 	gui_window = event_window_1char_tabloid
@@ -272,8 +356,36 @@ mca_world.8 = {
 	type = country_event
 	placement = root
 	title = mca_world.8.t
-	desc = mca_world.8.d
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					has_variable = mca_fest_alt
+				}
+				desc = mca_world.8.d0
+			}
+			triggered_desc = {
+				desc = mca_world.8.d1
+			}
+		}
+	}
 	flavor = mca_world.8.f
+	event_image = {
+		trigger = { mca_art_asia = yes }
+		video = "asia_farmers_market"
+	}
+	event_image = {
+		trigger = { mca_art_middle_east = yes }
+		video = "middleeast_middleclass_cafe"
+	}
+	event_image = {
+		trigger = { mca_art_africa = yes }
+		video = "africa_city_center"
+	}
+	event_image = {
+		trigger = { mca_art_latin_america = yes }
+		video = "southamerica_aristocrats"
+	}
 	event_image = { video = "europenorthamerica_london_center" }
 	gui_window = event_window_1char_tabloid
 	left_icon = scope:austin
@@ -315,6 +427,8 @@ mca_world.9 = {
 		NOT = { mca_faith_christian = yes }
 	}
 	immediate = {
+		if = { limit = { has_variable = mca_fest_alt } remove_variable = mca_fest_alt }
+		else = { set_variable = mca_fest_alt }
 		if = { limit = { mca_faith_islamic = yes } trigger_event = { id = mca_world.1 days = 5 popup = yes } }
 		else_if = { limit = { mca_faith_jewish = yes } trigger_event = { id = mca_world.2 days = 5 popup = yes } }
 		else_if = { limit = { mca_faith_dharmic = yes } trigger_event = { id = mca_world.3 days = 5 popup = yes } }
@@ -332,6 +446,18 @@ mca_world.20 = {
 	title = mca_world.20.t
 	desc = mca_world.20.d
 	flavor = mca_world.20.f
+	event_image = {
+		trigger = { mca_art_asia = yes }
+		video = "asia_union_leader"
+	}
+	event_image = {
+		trigger = { mca_art_africa = yes }
+		video = "africa_leader_arguing"
+	}
+	event_image = {
+		trigger = { mca_art_latin_america = yes }
+		video = "southamerica_election"
+	}
 	event_image = { video = "unspecific_ruler_speaking_to_people" }
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	icon = "gfx/interface/icons/event_icons/event_default.dds"
@@ -359,6 +485,10 @@ mca_world.21 = {
 	title = mca_world.21.t
 	desc = mca_world.21.d
 	flavor = mca_world.21.f
+	event_image = {
+		trigger = { game_date >= 1900.1.1 }
+		video = "europenorthamerica_before_the_battle"
+	}
 	event_image = { video = "unspecific_military_parade" }
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	icon = "gfx/interface/icons/event_icons/event_default.dds"
@@ -446,6 +576,18 @@ mca_world.30 = {
 		}
 	}
 	flavor = mca_world.30.f
+	event_image = {
+		trigger = { mca_art_asia = yes }
+		video = "asia_union_leader"
+	}
+	event_image = {
+		trigger = { mca_art_africa = yes }
+		video = "africa_leader_arguing"
+	}
+	event_image = {
+		trigger = { mca_art_latin_america = yes }
+		video = "southamerica_election"
+	}
 	event_image = { video = "unspecific_ruler_speaking_to_people" }
 	gui_window = event_window_1char_tabloid
 	left_icon = scope:austin
@@ -493,50 +635,113 @@ mca_world.31 = {
 			triggered_desc = {
 				trigger = {
 					is_at_war = yes
+					has_variable = mca_toast_alt
 				}
 				desc = mca_world.31.d1
 			}
 			triggered_desc = {
 				trigger = {
-					has_variable = mca_lost_war_recently
+					is_at_war = yes
 				}
 				desc = mca_world.31.d2
+			}
+			triggered_desc = {
+				trigger = {
+					has_variable = mca_lost_war_recently
+				}
+				desc = mca_world.31.d3
 			}
 			triggered_desc = {
 				trigger = {
 					has_variable = mca_giants_slain
 					var:mca_giants_slain >= 3
 				}
-				desc = mca_world.31.d3
+				desc = mca_world.31.d4
+			}
+			triggered_desc = {
+				trigger = {
+					gdp_ranking = 1
+					has_variable = mca_toast_alt
+				}
+				desc = mca_world.31.d5
 			}
 			triggered_desc = {
 				trigger = {
 					gdp_ranking = 1
 				}
-				desc = mca_world.31.d4
+				desc = mca_world.31.d6
+			}
+			triggered_desc = {
+				trigger = {
+					has_variable = mca_gdp_growth
+					var:mca_gdp_growth < 0
+					has_variable = mca_toast_alt
+				}
+				desc = mca_world.31.d7
 			}
 			triggered_desc = {
 				trigger = {
 					has_variable = mca_gdp_growth
 					var:mca_gdp_growth < 0
 				}
-				desc = mca_world.31.d5
+				desc = mca_world.31.d8
+			}
+			triggered_desc = {
+				trigger = {
+					gdp_ranking <= 5
+					has_variable = mca_toast_alt
+				}
+				desc = mca_world.31.d9
 			}
 			triggered_desc = {
 				trigger = {
 					gdp_ranking <= 5
 				}
-				desc = mca_world.31.d6
+				desc = mca_world.31.d10
+			}
+			triggered_desc = {
+				trigger = {
+					has_variable = mca_growth_streak
+					var:mca_growth_streak >= 3
+					has_variable = mca_toast_alt
+				}
+				desc = mca_world.31.d11
 			}
 			triggered_desc = {
 				trigger = {
 					has_variable = mca_growth_streak
 					var:mca_growth_streak >= 3
 				}
-				desc = mca_world.31.d7
+				desc = mca_world.31.d12
 			}
 			triggered_desc = {
-				desc = mca_world.31.d8
+				trigger = {
+					has_variable = mca_tier_4
+					has_variable = mca_toast_alt
+				}
+				desc = mca_world.31.d13
+			}
+			triggered_desc = {
+				trigger = {
+					var:mca_christmases >= 20
+				}
+				desc = mca_world.31.d14
+			}
+			triggered_desc = {
+				trigger = {
+					mca_warm_christmas = yes
+					has_variable = mca_toast_alt
+				}
+				desc = mca_world.31.d15
+			}
+			triggered_desc = {
+				trigger = {
+					has_variable = mca_toast_alt
+				}
+				desc = mca_world.31.d16
+			}
+			triggered_desc = {
+				desc = mca_world.31.d17
 			}
 		}
 	}
@@ -553,6 +758,8 @@ mca_world.31 = {
 	}
 	immediate = {
 		mca_save_austin_scope = yes
+		if = { limit = { has_variable = mca_toast_alt } remove_variable = mca_toast_alt }
+		else = { set_variable = mca_toast_alt }
 	}
 	option = {
 		name = mca_world.31.a
@@ -607,6 +814,10 @@ mca_world.32 = {
 	title = mca_world.32.t
 	desc = mca_world.32.d
 	flavor = mca_world.32.f
+	event_image = {
+		trigger = { game_date < 1880.1.1 }
+		video = "europenorthamerica_before_the_battle"
+	}
 	event_image = { video = "middleeast_battlefield_trenches" }
 	gui_window = event_window_1char_tabloid
 	left_icon = scope:austin

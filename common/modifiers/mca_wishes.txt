@@ -24,7 +24,7 @@ mca_wish_workshop_2_b = {
 
 mca_wish_workshop_end_a = {
 	icon = "gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds"
-	building_throughput_add = 0.04
+	building_throughput_add = 0.03
 	country_prestige_add = 20
 }
 
@@ -64,7 +64,7 @@ mca_wish_market_end_a = {
 
 mca_wish_market_end_b = {
 	icon = "gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds"
-	building_throughput_add = 0.03
+	building_throughput_add = 0.02
 	country_minting_mult = 0.15
 }
 
@@ -288,7 +288,7 @@ mca_wish_giant_2_b = {
 mca_wish_giant_end_a = {
 	icon = "gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds"
 	country_prestige_add = 40
-	building_throughput_add = 0.03
+	building_throughput_add = 0.02
 }
 
 mca_wish_giant_end_b = {
@@ -337,14 +337,12 @@ mca_wish_delayed = {
 mca_wish_granter = {
 	icon = "gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds"
 	country_prestige_add = 20
-	building_throughput_add = 0.02
 	country_legitimacy_base_add = 5
 }
 
 mca_wish_everything = {
 	icon = "gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds"
 	country_prestige_add = 50
-	building_throughput_add = 0.03
 	country_legitimacy_base_add = 10
-	country_influence_add = 30
+	country_influence_add = 15
 }

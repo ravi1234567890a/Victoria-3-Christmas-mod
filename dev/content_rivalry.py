@@ -73,7 +73,7 @@ mca_rival_update_decoration = {{
 m.mod("mca_star_on_top", "The Star on Top of the Tree", "Ours is the greatest economy in the world. Every rival wants to take the star from us.",
       "modifier_statue_positive.dds", country_prestige_add=25, country_influence_add=25)
 m.mod("mca_ten_christmases_on_top", "Ten Christmases on Top", "For ten Christmases running, no economy in the world was greater than ours. The star is ours for good.",
-      "modifier_statue_positive.dds", country_prestige_add=40, building_throughput_add=0.03, country_influence_add=30, country_legitimacy_base_add=5)
+      "modifier_statue_positive.dds", country_prestige_add=40, building_throughput_add=0.02, country_influence_add=15, country_legitimacy_base_add=5)
 m.mod("mca_rival_bold_victory", "The Boldest Christmas Wish", "We skipped every smaller rival and went straight for the giant, and won.",
       "modifier_rifle_positive.dds", country_prestige_add=30, country_war_support_battles_increase_mult=0.1)
 m.mod("mca_rival_gloat", "We Passed Them in the Snow", "The whole country is still talking about the day we overtook our rival.",

@@ -1,0 +1,66 @@
+﻿# The Legend of Austin Tang: shows how far the nation is from its three conditions.
+# Added the first December the mod runs; it completes when the Legend event has fired.
+je_mca_legend = {
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+	group = je_group_objectives
+	activation_description = {
+		always = yes
+	}
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		color = "gold_positive"
+		conclusion_desc = je_standard_completion_conclusion_desc
+		trigger = {
+			root = { has_variable = mca_legacy }
+		}
+	}
+	status_desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { root = { has_variable = mca_path_done has_variable = mca_tier_4 has_variable = mca_humbug_done } }
+				desc = je_mca_legend_status_0
+			}
+			triggered_desc = {
+				trigger = { root = { has_variable = mca_path_done has_variable = mca_tier_4 NOT = { has_variable = mca_humbug_done } } }
+				desc = je_mca_legend_status_1
+			}
+			triggered_desc = {
+				trigger = { root = { has_variable = mca_path_done NOT = { has_variable = mca_tier_4 } has_variable = mca_humbug_done } }
+				desc = je_mca_legend_status_2
+			}
+			triggered_desc = {
+				trigger = { root = { has_variable = mca_path_done NOT = { has_variable = mca_tier_4 } NOT = { has_variable = mca_humbug_done } } }
+				desc = je_mca_legend_status_3
+			}
+			triggered_desc = {
+				trigger = { root = { NOT = { has_variable = mca_path_done } has_variable = mca_tier_4 has_variable = mca_humbug_done } }
+				desc = je_mca_legend_status_4
+			}
+			triggered_desc = {
+				trigger = { root = { NOT = { has_variable = mca_path_done } has_variable = mca_tier_4 NOT = { has_variable = mca_humbug_done } } }
+				desc = je_mca_legend_status_5
+			}
+			triggered_desc = {
+				trigger = { root = { NOT = { has_variable = mca_path_done } NOT = { has_variable = mca_tier_4 } has_variable = mca_humbug_done } }
+				desc = je_mca_legend_status_6
+			}
+			triggered_desc = {
+				trigger = { root = { NOT = { has_variable = mca_path_done } NOT = { has_variable = mca_tier_4 } NOT = { has_variable = mca_humbug_done } } }
+				desc = je_mca_legend_status_7
+			}
+		}
+	}
+	current_value = {
+		value = 0
+		if = { limit = { root = { has_variable = mca_path_done } } add = 1 }
+		if = { limit = { root = { has_variable = mca_tier_4 } } add = 1 }
+		if = { limit = { root = { has_variable = mca_humbug_done } } add = 1 }
+	}
+	goal_add_value = {
+		value = 3
+	}
+	weight = 50
+	progressbar = yes
+	should_be_pinned_by_default = yes
+}

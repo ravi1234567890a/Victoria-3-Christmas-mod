@@ -21,14 +21,18 @@ mca_tropical_christmas = {
 		OR = {
 			region = sr:region_indochina
 			region = sr:region_indonesia
-			region = sr:region_south_india
+			region = sr:region_madras
+			region = sr:region_bombay
+			region = sr:region_bengal
+			region = sr:region_central_india
 			region = sr:region_central_america
 			region = sr:region_gran_colombia
-			region = sr:region_west_africa
-			region = sr:region_equatorial_africa
-			region = sr:region_east_africa
-			region = sr:region_horn_of_africa
-			region = sr:region_arabia
+			region = sr:region_senegal
+			region = sr:region_niger
+			region = sr:region_congo
+			region = sr:region_zanj
+			region = sr:region_ethiopia
+			region = sr:region_nile_basin
 		}
 	}
 }
@@ -38,6 +42,71 @@ mca_warm_christmas = {
 	OR = {
 		mca_summer_christmas = yes
 		mca_tropical_christmas = yes
+	}
+}
+
+# Capital in asia: used to pick event art that fits the country.
+mca_art_asia = {
+	exists = capital
+	capital = {
+		OR = {
+			region = sr:region_madras
+			region = sr:region_bombay
+			region = sr:region_bengal
+			region = sr:region_central_india
+			region = sr:region_punjab
+			region = sr:region_himalayas
+			region = sr:region_japan
+			region = sr:region_north_china
+			region = sr:region_south_china
+			region = sr:region_manchuria
+			region = sr:region_indochina
+			region = sr:region_indonesia
+		}
+	}
+}
+
+# Capital in middle east: used to pick event art that fits the country.
+mca_art_middle_east = {
+	exists = capital
+	capital = {
+		OR = {
+			region = sr:region_persia
+			region = sr:region_anatolia
+			region = sr:region_north_africa
+			region = sr:region_central_asia
+		}
+	}
+}
+
+# Capital in africa: used to pick event art that fits the country.
+mca_art_africa = {
+	exists = capital
+	capital = {
+		OR = {
+			region = sr:region_senegal
+			region = sr:region_niger
+			region = sr:region_congo
+			region = sr:region_zanj
+			region = sr:region_ethiopia
+			region = sr:region_nile_basin
+			region = sr:region_southern_africa
+		}
+	}
+}
+
+# Capital in latin america: used to pick event art that fits the country.
+mca_art_latin_america = {
+	exists = capital
+	capital = {
+		OR = {
+			region = sr:region_mexico
+			region = sr:region_central_america
+			region = sr:region_gran_colombia
+			region = sr:region_andes
+			region = sr:region_brazil
+			region = sr:region_la_plata
+		}
 	}
 }
 
@@ -54,7 +123,6 @@ mca_faith_islamic = {
 	OR = {
 		country_has_state_religion = rel:sunni
 		country_has_state_religion = rel:shiite
-		country_has_state_religion = rel:ibadi
 	}
 }
 

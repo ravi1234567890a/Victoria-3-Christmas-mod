@@ -16,6 +16,50 @@ LANGS = ["braz_por", "english", "french", "german", "japanese", "korean",
          "polish", "russian", "simp_chinese", "spanish", "turkish"]
 
 
+# Event art that fits the country: for the videos the mod uses most, a country
+# whose capital is in Asia, the Middle East, Africa or Latin America (or a later
+# era) gets a matching Victoria 3 video instead. The first block whose trigger
+# holds is shown; the last block has no trigger. Every video here is one of the
+# game's own.
+ROTATE = {
+    "unspecific_world_fair": [("mca_art_asia = yes", "asia_farmers_market"),
+                              ("mca_art_middle_east = yes", "middleeast_upperclass_party"),
+                              ("mca_art_africa = yes", "africa_city_center"),
+                              ("mca_art_latin_america = yes", "southamerica_aristocrats")],
+    "europenorthamerica_rich_and_poor": [("mca_art_asia = yes", "asia_poor_people_moving"),
+                                         ("mca_art_middle_east = yes", "middleeast_middleclass_cafe"),
+                                         ("mca_art_africa = yes", "africa_city_center"),
+                                         ("mca_art_latin_america = yes", "southamerica_aristocrats")],
+    "europenorthamerica_capitalists_meeting": [("mca_art_asia = yes", "asia_farmers_market"),
+                                               ("mca_art_middle_east = yes", "middleeast_upperclass_party"),
+                                               ("mca_art_africa = yes", "africa_diplomats_negotiating"),
+                                               ("mca_art_latin_america = yes", "southamerica_aristocrats")],
+    "europenorthamerica_london_center": [("mca_art_asia = yes", "asia_farmers_market"),
+                                         ("mca_art_middle_east = yes", "middleeast_middleclass_cafe"),
+                                         ("mca_art_africa = yes", "africa_city_center"),
+                                         ("mca_art_latin_america = yes", "southamerica_aristocrats")],
+    "unspecific_ruler_speaking_to_people": [("mca_art_asia = yes", "asia_union_leader"),
+                                            ("mca_art_africa = yes", "africa_leader_arguing"),
+                                            ("mca_art_latin_america = yes", "southamerica_election")],
+    "unspecific_signed_contract": [("mca_art_asia = yes", "asia_politician_parliament_motion"),
+                                   ("mca_art_africa = yes", "africa_diplomats_negotiating")],
+    "europenorthamerica_springtime_of_nations": [("mca_art_asia = yes", "asia_sepoy_mutiny"),
+                                                 ("mca_art_africa = yes", "africa_public_protest")],
+    "unspecific_military_parade": [("game_date >= 1900.1.1", "europenorthamerica_before_the_battle")],
+    "southamerica_factory_opening": [("game_date >= 1885.1.1", "unspecific_gears_pistons")],
+    "middleeast_battlefield_trenches": [("game_date < 1880.1.1", "europenorthamerica_before_the_battle")],
+}
+
+
+def event_images(video, tabs=1):
+    """The event_image lines for a video, with the regional and era variants first."""
+    t = "\t" * tabs
+    lines = [f'{t}event_image = {{\n{t}\ttrigger = {{ {trig} }}\n{t}\tvideo = "{alt}"\n{t}}}'
+             for trig, alt in ROTATE.get(video, [])]
+    lines.append(f'{t}event_image = {{ video = "{video}" }}')
+    return "\n".join(lines)
+
+
 def ind(text, n):
     text = textwrap.dedent(text).strip("\n")
     return "\n".join(("\t" * n + l) if l.strip() else "" for l in text.split("\n"))
@@ -77,7 +121,7 @@ class Module:
                 lines.append(f"\tdesc = {k}.d")
                 self.L(f"{k}.d", desc)
             lines.append(f"\tflavor = {k}.f")
-            lines.append(f'\tevent_image = {{ video = "{video}" }}')
+            lines.append(event_images(video))
             if portrait:
                 lines.append("\tgui_window = event_window_1char_tabloid")
                 lines.append("\tleft_icon = scope:austin")

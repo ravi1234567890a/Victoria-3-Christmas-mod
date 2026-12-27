@@ -16,9 +16,21 @@ m = Module("mca_world", "mca_world")
 
 # ------------------------------------------------------------------ where and what we celebrate
 SUMMER = ["region_brazil", "region_la_plata", "region_andes", "region_southern_africa", "region_oceania"]
-TROPICAL = ["region_indochina", "region_indonesia", "region_south_india", "region_central_america",
-            "region_gran_colombia", "region_west_africa", "region_equatorial_africa", "region_east_africa",
-            "region_horn_of_africa", "region_arabia"]
+# Strategic region names as Victoria 3 1.15 spells them (checked against the game files).
+TROPICAL = ["region_indochina", "region_indonesia", "region_madras", "region_bombay", "region_bengal",
+            "region_central_india", "region_central_america", "region_gran_colombia", "region_senegal",
+            "region_niger", "region_congo", "region_zanj", "region_ethiopia", "region_nile_basin"]
+# Where the capital is, for choosing event art that fits the country.
+ART_REGIONS = {
+    "asia": ["region_madras", "region_bombay", "region_bengal", "region_central_india", "region_punjab",
+             "region_himalayas", "region_japan", "region_north_china", "region_south_china", "region_manchuria",
+             "region_indochina", "region_indonesia"],
+    "middle_east": ["region_persia", "region_anatolia", "region_north_africa", "region_central_asia"],
+    "africa": ["region_senegal", "region_niger", "region_congo", "region_zanj", "region_ethiopia",
+               "region_nile_basin", "region_southern_africa"],
+    "latin_america": ["region_mexico", "region_central_america", "region_gran_colombia", "region_andes",
+                      "region_brazil", "region_la_plata"],
+}
 
 
 def in_regions(regions):
@@ -38,9 +50,13 @@ mca_warm_christmas = {
 }
 """)
 
+for key, regions in ART_REGIONS.items():
+    m.triggers.append(f"# Capital in {key.replace('_', ' ')}: used to pick event art that fits the country.\nmca_art_{key} = {{\n"
+                      + "\n".join("\t" + l for l in in_regions(regions).split("\n")) + "\n}\n")
+
 FAITHS = [
     ("christian", ["catholic", "protestant", "orthodox", "oriental_orthodox"]),
-    ("islamic", ["sunni", "shiite", "ibadi"]),
+    ("islamic", ["sunni", "shiite"]),
     ("jewish", ["jewish"]),
     ("dharmic", ["hindu", "sikh"]),
     ("lunar", ["confucian", "mahayana", "gelugpa"]),
@@ -188,18 +204,24 @@ FEST = [
                 "The New Year exhibition showed off the latest inventions to huge crowds.",
                 dict(country_weekly_innovation_mult=0.1))]),
 ]
+# A second description for each festival, with other customs of the same faith.
+# The two take turns from one December to the next, so the festival never reads
+# the same way twice running.
+FEST_ALT = {'islamic': 'The last nights of Ramadan have come to [ROOT.GetCountry.GetName]. On the Night of Power the mosques stay full until dawn, and every evening the streets fill with families breaking the fast together over dates and water before the iftar meal. Tailors are working through the night on new clothes for Eid morning, when the whole nation goes to prayer and then visits its neighbors.\n\nAustin, who has kept the fast with the palace staff for a week and is very hungry, has asked how the government should mark the end of the month.', 'jewish': 'Hanukkah has come again to [ROOT.GetCountry.GetName]. The menorahs are lit in the windows facing the street, so that every passer-by can see the miracle of the oil, and the kitchens smell of potato pancakes and doughnuts fried in oil for the same reason. In every house the children are spinning dreidels for chocolate coins.\n\nAustin lost eleven coins at the dreidel last night to a seven-year-old, and wants a rematch. In the meantime he has asked how the state should keep the festival.', 'dharmic': "Diwali has come to [ROOT.GetCountry.GetName]. The doorsteps are bright with rangoli patterns of colored powder and flowers, families pray to Lakshmi for a prosperous year, and on the night of the new moon every lamp in the country is lit at once. In Amritsar the Golden Temple glows with lights for Bandi Chhor Divas, when the Sikhs remember Guru Hargobind's release from prison with fifty-two princes.\n\nAustin has spent the afternoon learning to draw a rangoli and has asked how the government can add to the celebrations.", 'lunar': "The Lunar New Year is coming to [ROOT.GetCountry.GetName]. On New Year's Eve every family gathers for the reunion dinner, with dumplings shaped like silver ingots and a whole fish that is never finished, so that there will be plenty left over in the year to come. Lion dancers go from shop to shop, and the celebrations will not end until the lanterns are lit on the fifteenth day.\n\nAustin has been invited to three reunion dinners on the same night and intends to attend all of them. He has asked what the government should do.", 'shinto': "The year is ending in [ROOT.GetCountry.GetName]. Pine and bamboo kadomatsu stand at every gate to welcome the gods of the new year, families are filling lacquer boxes with osechi, the New Year's food that keeps for days, and on New Year's Eve everyone eats long noodles for a long life while the temple bells ring out the old year's troubles.\n\nAustin, who has been warned not to sweep the house on New Year's Day or he will sweep away the luck, has asked how the government should mark the festival.", 'theravada': "It is the season of Kathina in [ROOT.GetCountry.GetName]. The monks have finished the three months of the rains retreat, and every village is carrying new robes to its monastery in a procession of drums and banners. Soon the full moon will rise and the rivers will fill with floating lanterns, each one carrying away a year's bad luck.\n\nAustin walked in the procession to the capital's oldest monastery and was given a seat of honor. He has asked how the government should support the festival.", 'animist': 'The harvest is in, and across [ROOT.GetCountry.GetName] the villages are holding the festival of the new yams, when nobody may eat the new crop until the ancestors have been offered the first of it. Masked dancers come out of the forest, the drums play for three days, and the elders pour libations for everyone who came before.\n\nAustin was handed a mask and asked to dance, which he did, badly but with great enthusiasm. He wants the government to honor the festival.', 'secular': "New Year is coming to [ROOT.GetCountry.GetName]. Grandfather Frost is said to be on his way with his granddaughter the Snow Maiden, ice sculptures are rising in the capital's parks, and the factories have promised every worker a tangerine and a box of sweets for the holiday. At midnight the whole country will raise a glass as the clock strikes twelve.\n\nAustin has volunteered to play Grandfather Frost at the children's party and has asked how the state should mark the holiday."}
+
 for f in FEST:
     opts = []
     for text, mk, mname, mdesc, types in f["opts"]:
         m.mod(mk, mname, mdesc, "modifier_flag_positive.dds", **types)
         opts.append(dict(text=text, effect=f"add_modifier = {{ name = {mk} months = 12 }}\nmca_cheer_10 = yes"))
-    m.event(f["n"], f["title"], f["desc"], f["flavor"], opts, f["video"], icon="event_default.dds",
-            trigger=f"is_player = yes\nmca_faith_{f['key']} = yes", portrait=True)
+    m.event(f["n"], f["title"], "", f["flavor"], opts, f["video"], icon="event_default.dds",
+            trigger=f"is_player = yes\nmca_faith_{f['key']} = yes", portrait=True,
+            descs=[("has_variable = mca_fest_alt", FEST_ALT[f["key"]]), (None, f["desc"])])
 
 # Hidden: picks this December's festival for a country whose faith is not Christian.
 m.event(9, "", "", "", [], "", hidden=True,
         trigger="is_player = yes\nNOT = { mca_faith_christian = yes }",
-        immediate="\n".join(
+        immediate="if = { limit = { has_variable = mca_fest_alt } remove_variable = mca_fest_alt }\nelse = { set_variable = mca_fest_alt }\n" + "\n".join(
             f"{'if' if i == 0 else 'else_if'} = {{ limit = {{ mca_faith_{f['key']} = yes }} trigger_event = {{ id = mca_world.{f['n']} days = 5 popup = yes }} }}"
             for i, f in enumerate(FEST)))
 
@@ -292,23 +314,42 @@ m.event(31, "Austin's Christmas Toast",
          dict(text="Back to work, all of us.", trigger="has_variable = mca_gdp_growth\nvar:mca_gdp_growth < 0",
               effect="add_modifier = { name = mca_toast_rebuild months = 12 }")],
         "middleeast_upperclass_party", icon="event_default.dds", portrait=True,
+        immediate="if = { limit = { has_variable = mca_toast_alt } remove_variable = mca_toast_alt }\nelse = { set_variable = mca_toast_alt }",
         descs=[
             ("mca_at_war_with_stronger_foe = yes",
              "At the end of the Christmas dinner, Austin rises with his glass. \"This year we are at war with an enemy bigger and richer than we are,\" he says. \"Good. I have never liked fair fights. They are much less impressive when you win them.\"\n\nThe whole table stands to join him."),
+            ("is_at_war = yes\nhas_variable = mca_toast_alt",
+             "At the end of the Christmas dinner, Austin rises with his glass. \"I would like to drink to the people who are not at this table,\" he says. \"The ones in the trenches tonight, eating Christmas dinner out of a tin. Every one of them has a family who has set a place for them. Let us see that they come home to fill it.\""),
             ("is_at_war = yes",
              "At the end of the Christmas dinner, Austin rises with his glass, but he does not smile. \"There are empty chairs at a great many tables this Christmas,\" he says. \"We will drink to the soldiers, and then we will make sure they come home to a country worth coming home to.\""),
             ("has_variable = mca_lost_war_recently",
              "At the end of the Christmas dinner, Austin rises with his glass. \"We lost a war,\" he says. \"Every great nation in history has lost one. The great ones are the nations that learned something from it.\"\n\nHe sits down, takes out a notebook, and begins writing a list."),
             ("has_variable = mca_giants_slain\nvar:mca_giants_slain >= 3",
              "At the end of the Christmas dinner, Austin rises with his glass. \"[ROOT.GetCountry.MakeScope.Var('mca_giants_slain').GetValue|0] times now we have beaten a country that everyone said was stronger than us,\" he says. \"I would like to propose a toast to everyone who said so. Without them it would not have been half as much fun.\""),
+            ("gdp_ranking = 1\nhas_variable = mca_toast_alt",
+             "At the end of the Christmas dinner, Austin rises with his glass. \"Another year at the top,\" he says. \"The problem with being first is that there is nobody left to overtake, so this year I have decided to compete with last year's version of us. We are winning, but only just.\""),
             ("gdp_ranking = 1",
              "At the end of the Christmas dinner, Austin rises with his glass. \"Ours is the greatest economy in the world,\" he says, \"which means that every other country is now trying to catch us. I find that I prefer being chased to doing the chasing. Let us keep it that way.\""),
+            ("has_variable = mca_gdp_growth\nvar:mca_gdp_growth < 0\nhas_variable = mca_toast_alt",
+             "At the end of the Christmas dinner, Austin rises with his glass, but keeps it short. \"The ledgers are red this year,\" he says. \"So are my coat and the holly, and nobody has ever complained about those. We will turn the ledgers around by next Christmas. I have already started on the list.\""),
             ("has_variable = mca_gdp_growth\nvar:mca_gdp_growth < 0",
              "At the end of the Christmas dinner, Austin rises with his glass. \"It has been a hard year,\" he says. \"The economy shrank, and some of you lost money, and some of you lost your jobs. I have read every report. Next year will be better, and I am going to make sure of it.\""),
+            ("gdp_ranking <= 5\nhas_variable = mca_toast_alt",
+             "At the end of the Christmas dinner, Austin rises with his glass. \"I have been reading the newspapers of the four countries ahead of us,\" he says. \"They are all worried about something. I would like us to be the thing they are worried about.\""),
             ("gdp_ranking <= 5",
              "At the end of the Christmas dinner, Austin rises with his glass. \"We are one of the five great economies of the world,\" he says. \"Which means there are still four to catch. I have the list right here.\""),
+            ("has_variable = mca_growth_streak\nvar:mca_growth_streak >= 3\nhas_variable = mca_toast_alt",
+             "At the end of the Christmas dinner, Austin rises with his glass. \"Another good year,\" he says. \"I have stopped counting them, which my accountant tells me is a terrible idea. So he has counted them for me: [ROOT.GetCountry.MakeScope.Var('mca_growth_streak').GetValue|0]. To the accountant!\""),
             ("has_variable = mca_growth_streak\nvar:mca_growth_streak >= 3",
              "At the end of the Christmas dinner, Austin rises with his glass. \"[ROOT.GetCountry.MakeScope.Var('mca_growth_streak').GetValue|0] good years in a row,\" he says. \"I am told that this is called momentum. I would like a great deal more of it.\""),
+            ("has_variable = mca_tier_4\nhas_variable = mca_toast_alt",
+             "At the end of the Christmas dinner, Austin rises with his glass. \"They tell me that the Christmas Cheer in this country can now be measured from the North Pole,\" he says. \"I have written to Santa to ask whether that is true. He has not replied, which I take as a yes.\""),
+            ("var:mca_christmases >= 20",
+             "At the end of the Christmas dinner, Austin rises with his glass and looks around the table for a long moment. \"We have spent [ROOT.GetCountry.MakeScope.Var('mca_christmases').GetValue|0] Christmases together now,\" he says. \"Some of the faces have changed. The country has changed more. I would like to drink to everyone who was here at the first one, and to everyone who will be here at the next.\""),
+            ("mca_warm_christmas = yes\nhas_variable = mca_toast_alt",
+             "At the end of the Christmas dinner, Austin rises with his glass, which is sweating as badly as he is. \"To Christmas in the sunshine,\" he says. \"Somewhere in the north, a man in a fur coat is shoveling snow off his doorstep. Let us drink to him, and then let us go and sit in the shade.\""),
+            ("has_variable = mca_toast_alt",
+             "At the end of the Christmas dinner, Austin rises with his glass. \"I tried to write a speech this year,\" he says, \"and it came out as a list of things to do next year. So I will spare you the speech. Merry Christmas. The list will be on everyone's desk on the second of January.\""),
             (None,
              "At the end of the Christmas dinner, Austin rises with his glass. \"No great victories this year,\" he says, \"and no great disasters. Just a country getting a little stronger, a little richer and a little kinder. I will drink to that every Christmas for the rest of my life.\""),
         ])
