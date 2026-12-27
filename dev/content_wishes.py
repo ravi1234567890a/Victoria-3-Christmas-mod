@@ -265,8 +265,21 @@ progressbar = yes"""
              w["goal"][t], body, icon=w["icon"])
 
 # ---------------------------------------------------------------- the draw
-roll = "random_list = {\n" + "".join(
-    f"\t10 = {{\n\t\ttrigger = {{ mca_wish_{k}_available = yes }}\n\t\tset_variable = mca_offer_{k}\n\t}}\n" for k in KEYS) + "}\n"
+# Pick three different wishes without replacement: each pass of the loop can only
+# pick a wish that is still available (not granted and not already on this letter),
+# and the loop stops after three picks or when no wish is left.
+any_available = "OR = {\n" + "".join(f"\t\tmca_wish_{k}_available = yes\n" for k in KEYS) + "\t}"
+pick = "random_list = {\n" + "".join(
+    f"\t10 = {{\n\t\ttrigger = {{ mca_wish_{k}_available = yes }}\n\t\tset_variable = mca_offer_{k}\n\t}}\n" for k in KEYS) + "}"
+draw = ("set_local_variable = { name = mca_wish_offers value = 0 }\n"
+        "while = {\n"
+        "\tlimit = {\n"
+        "\t\tlocal_var:mca_wish_offers < 3\n"
+        "\t\t" + any_available.replace("\n", "\n\t") + "\n"
+        "\t}\n"
+        "\t" + pick.replace("\n", "\n\t") + "\n"
+        "\tchange_local_variable = { name = mca_wish_offers add = 1 }\n"
+        "}\n")
 clear = "".join(f"remove_variable = mca_offer_{k}\n" for k in KEYS)
 opts = []
 for i, w in enumerate(W, 1):
@@ -291,7 +304,7 @@ m.event(1, "Austin's Letter to Santa",
                (None,
                 "Austin could not wait for December. With snow still on the ground from the winter, he has written his very first letter to Santa. It is not a list of toys. It is a list of what he wants for the whole nation, and the government has been asked to choose one wish to make come true.\n\nEach wish is a long road with three stages. When one is granted, Austin will write a new letter next Christmas. A granted wish is never offered again.")],
         trigger="is_player = yes\nNOT = { has_variable = mca_wish_active }",
-        immediate=clear + roll + roll + roll, after=clear)
+        immediate=clear + draw, after=clear)
 
 # ---------------------------------------------------------------- reward events
 for i, w in enumerate(W, 1):

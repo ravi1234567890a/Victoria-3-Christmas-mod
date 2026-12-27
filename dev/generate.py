@@ -7,5 +7,6 @@ MODULES = ["content_wishes", "content_rivalry", "content_cycle", "content_politi
 
 for name in MODULES:
     mod = importlib.import_module(name)
-    write_module(mod.m)
+    write_module(mod.m, name)
     print("wrote", mod.m.name, len(mod.m.events), "events", len(mod.m.jes), "journal entries", len(mod.m.mods), "modifiers")
+print("done. Now run: python3 dev/validate.py")

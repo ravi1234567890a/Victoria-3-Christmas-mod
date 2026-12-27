@@ -18,6 +18,8 @@ Every system is themed around winter and Christmas, and every one is driven by t
 
 Built for **Victoria 3 1.15**. No DLC required. All art is Victoria 3's own built-in event videos, icons and character portraits.
 
+**Language: English only.** All of the mod's text is written in English. The other language folders hold copies of the English text, so if you play the game in French, German, Japanese or any other language you'll see this mod's events in English rather than raw text keys.
+
 ---
 
 ## Install
@@ -29,7 +31,7 @@ Built for **Victoria 3 1.15**. No DLC required. All art is Victoria 3's own buil
 ---
 
 ## 🎅 Austin's Letter to Santa: Christmas Wishes
-Soon after the game starts, and every Christmas you have no wish running, Austin writes Santa a letter with **3 random wishes out of 10**. Each wish is a journal entry in three stages, **First Snow → Deep Winter → Christmas Miracle**, with goals set relative to your own country when each stage starts, so every wish works for a small country and a great power alike.
+Soon after the game starts, and every Christmas you have no wish running, Austin writes Santa a letter with **3 different random wishes out of 10** (fewer only when fewer than 3 are left to grant or within your reach). Each wish is a journal entry in three stages, **First Snow → Deep Winter → Christmas Miracle**, with goals set relative to your own country when each stage starts, so every wish works for a small country and a great power alike.
 
 | Wish | Goal |
 |---|---|
@@ -145,6 +147,21 @@ If something doesn't appear, check `Documents/Paradox Interactive/Victoria 3/log
 
 ## For modders
 The five systems above are generated from readable Python files in `dev/` (`content_wishes.py`, `content_rivalry.py`, `content_cycle.py`, `content_politics.py`, `content_history.py`). Edit those, then run `python3 dev/generate.py` to rewrite the event, journal entry, modifier and localization files. The original Christmas season files are edited by hand.
+
+After any change, run the checks:
+
+```
+python3 dev/validate.py
+```
+
+It needs only Python 3 and finishes in a second or two. It checks for broken braces and missing file encodings, localization lines that are malformed, duplicated or missing in any language, events, modifiers, journal entries, decisions and scripted triggers or effects that are used but never defined, events whose window could open with no button, journal entries that can't end, a wish letter that could offer the same wish twice, and generated files that are out of date with `dev/`. It prints `OK, no errors.` and exits with 0 when everything passes. It doesn't replace a test in the game, so still check `error.log` after a session.
+
+To translate the mod, replace the English text in a language's files under `localization/<language>/`, keeping the keys. Run `python3 dev/generate.py` afterwards only if you also changed `dev/`, because it rewrites every language folder with the English text.
+
+## What's new in 6.2
+- **Fixed:** Austin's letter to Santa now draws its wishes one at a time from the wishes still left, so it always offers 3 different wishes, or every wish that is left when fewer than 3 are.
+- **New:** `dev/validate.py`, a check you can run on the mod's files (see For modders).
+- **Docs:** the README and mod description now say the mod is English-only.
 
 ## What's new in 6.1
 - **Fixed:** Austin's name is now proper game text, so it shows correctly in every language and logs no errors.
