@@ -215,7 +215,11 @@ m.event(15, "The Big Freeze",
          dict(text="Let the weak banks fail.", effect="set_variable = mca_cycle_let_fail\nif = { limit = { has_law = law_type:law_laissez_faire } " + IGP("ig_industrialists") + " }\n" + IGP("ig_trade_unions", "displeased")),
          dict(text="Take the frozen banks into state hands.", trigger="mca_cycle_state_economy = yes",
               effect="add_treasury = mca_cycle_cost_one\nset_variable = mca_cycle_bailout\nadd_modifier = { name = mca_ref_press months = 24 }\n" + IGP("ig_industrialists", "furious") + "\n" + IGP("ig_trade_unions"))],
-        "europenorthamerica_rich_and_poor", icon="event_protest.dds")
+        "europenorthamerica_rich_and_poor", icon="event_protest.dds",
+        descs=[("mca_warm_christmas = yes",
+                "It started with one bank in the capital refusing to open its doors on a sweltering Monday morning. By Friday, a dozen had failed. The streets are baking in the heat, but credit has frozen solid, factories cannot pay their workers, and long queues of depositors stand in the sun outside every bank still open.\n\nThis is a panic, and the government must decide how to meet it."),
+               (None,
+                "It started with one bank in the capital refusing to open its doors on a snowy Monday morning. By Friday, a dozen had failed. Credit has frozen solid, factories cannot pay their workers, and long queues of depositors stand in the snow outside every bank still open.\n\nThis is a panic, and the government must decide how to meet it.")])
 
 m.mod("mca_cycle_snow_works", "Clearing the Snow", "Public works programs are putting the unemployed to work on roads, railways and bridges.", "modifier_gear_positive.dds", country_construction_add=15)
 m.mod("mca_cycle_soup", "Christmas Soup Kitchens", "Nobody starves this winter, whatever the economy does.", "modifier_coins_positive.dds", state_standard_of_living_add=1, state_mortality_mult=-0.05)
@@ -236,7 +240,8 @@ m.event(20, "Frozen Harbors",
         "\"The sea has closed for the season.\"",
         [dict(text="Hire icebreakers to keep the harbors open.", effect="add_treasury = mca_cycle_cost_half\nadd_modifier = { name = mca_cycle_icebreakers months = 6 }"),
          dict(text="Wait for the thaw.", effect="add_modifier = { name = mca_cycle_frozen_harbors months = 6 }")],
-        "unspecific_steam_ship", icon="event_trade.dds", extra="cooldown = { months = 24 }")
+        "unspecific_steam_ship", icon="event_trade.dds", extra="cooldown = { months = 24 }",
+        trigger="is_player = yes\nNOT = { mca_warm_christmas = yes }")
 
 m.mod("mca_cycle_famine_relief", "Winter Famine Relief", "Government grain is keeping the hungry alive.", "modifier_coins_positive.dds", state_mortality_mult=-0.1)
 m.mod("mca_cycle_famine", "A Winter Famine", "Hunger has come with the snow.", "modifier_coins_negative.dds", state_mortality_mult=0.1, state_standard_of_living_add=-1)
@@ -245,7 +250,11 @@ m.event(21, "A Winter Famine",
         "Hard times and hard winters arrive together.",
         [dict(text="Open the state granaries.", effect="add_treasury = mca_cycle_cost_one\nadd_modifier = { name = mca_cycle_famine_relief months = 12 }\nmca_cheer_10 = yes"),
          dict(text="Leave relief to the churches and charities.", effect="add_modifier = { name = mca_cycle_famine months = 12 }\n" + IGP("ig_devout") + "\nmca_cheer_minus_10 = yes")],
-        "asia_dead_cattle_poor_harvest", icon="event_skull.dds", extra="cooldown = { months = 36 }")
+        "asia_dead_cattle_poor_harvest", icon="event_skull.dds", extra="cooldown = { months = 36 }",
+        descs=[("mca_warm_christmas = yes",
+                "With the economy frozen, a bad harvest has turned into a hungry season. In the poorest districts, families are selling their furniture to buy bread, and many are going without."),
+               (None,
+                "With the economy frozen, a bad harvest has turned into a hungry winter. In the poorest districts, families are burning their furniture for warmth and going without bread.")])
 
 m.mod("mca_cycle_toy_shares", "The Great Toy Speculation", "Everyone in the country seems to own shares in a toy company.", "modifier_coins_positive.dds", country_construction_add=5, country_prestige_add=5)
 m.event(22, "The Great Toy Speculation",

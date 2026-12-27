@@ -24,14 +24,31 @@ mca_rival_ratio = {
 	}
 }
 
-# Treasury costs and gains in rival events
+# How much stronger our rival is: 1 when it is close to our size, 1.5 when its
+# economy is half again bigger than ours, 2 when it is two and a half times bigger.
+# Rival pushbacks cost more, and hit harder, the stronger the rival is.
+mca_rival_strength = {
+	value = 1
+	if = {
+		limit = { exists = var:mca_rival mca_rival_ratio < 67 }
+		add = 0.5
+	}
+	if = {
+		limit = { exists = var:mca_rival mca_rival_ratio < 40 }
+		add = 0.5
+	}
+}
+
+# Treasury costs and gains in rival events, scaled by the rival's strength
 mca_rival_small_cost = {
 	value = gdp
 	multiply = -0.005
+	multiply = mca_rival_strength
 }
 mca_rival_big_cost = {
 	value = gdp
 	multiply = -0.01
+	multiply = mca_rival_strength
 }
 """)
 
@@ -110,6 +127,10 @@ on_yearly_pulse = {
 		100 = mca_rival.17
 		100 = mca_rival.18
 		100 = mca_rival.19
+		100 = mca_rival.20
+		100 = mca_rival.21
+		100 = mca_rival.22
+		100 = mca_rival.23
 	}
 }
 current_value = {
@@ -175,6 +196,8 @@ on_yearly_pulse = {
 		100 = mca_rival.15
 		100 = mca_rival.18
 		100 = mca_rival.19
+		100 = mca_rival.20
+		100 = mca_rival.22
 	}
 }
 current_value = {
@@ -350,13 +373,13 @@ m.event(16, "Frost on the Border",
         "\"The river freezes every winter. So does the diplomacy.\"",
         [dict(text="Reinforce the border.", effect="add_modifier = { name = mca_rival_border_guard months = 24 }\nchange_relations = { country = scope:mca_rival value = -15 }"),
          dict(text="Propose a joint commission to mark the border.", effect="change_relations = { country = scope:mca_rival value = 20 }")],
-        "middleeast_battlefield_trenches", icon="event_military.dds", trigger=REQ + "\nis_adjacent_to_country = var:mca_rival\nNOT = { has_war_with = var:mca_rival }", immediate=SAVE, extra="cooldown = { months = 48 }")
+        "middleeast_battlefield_trenches", icon="event_military.dds", trigger=REQ + "\nis_adjacent_to_country = var:mca_rival\nNOT = { has_war_with = var:mca_rival }\nNOT = { mca_warm_christmas = yes }", immediate=SAVE, extra="cooldown = { months = 48 }")
 
 rmod("mca_rival_truce", "A Christmas Truce with Our Rival", "For one night the war with our rival stopped, and both armies sang carols.", "modifier_flag_positive.dds", country_war_support_casualties_mult=-0.1, country_prestige_add=10)
 rmod("mca_rival_winter_offensive", "The Winter Offensive", "We attacked through the snow while our rival celebrated.", "modifier_rifle_positive.dds", unit_offense_mult=0.1)
 m.event(17, "The Christmas Truce Offer",
-        f"A white flag has come across the frozen front line with a letter from the commanders of {R}. They propose a truce for Christmas Eve and Christmas Day: no shots fired, carols in no man's land, and an exchange of the wounded.",
-        "Silent night on a frozen front.",
+        f"A white flag has come across the front line with a letter from the commanders of {R}. They propose a truce for Christmas Eve and Christmas Day: no shots fired, carols in no man's land, and an exchange of the wounded.",
+        "Silent night on the front line.",
         [dict(text="Accept. It is Christmas.", effect="add_modifier = { name = mca_rival_truce months = 6 }\nchange_relations = { country = scope:mca_rival value = 15 }\nmca_cheer_10 = yes"),
          dict(text="Attack while they sing.", effect="add_modifier = { name = mca_rival_winter_offensive months = 6 }\nmca_cheer_minus_10 = yes")],
         "middleeast_battlefield_trenches", icon="event_military.dds", trigger=REQ + "\nhas_war_with = var:mca_rival", immediate=SAVE, extra="cooldown = { months = 12 }")
@@ -378,3 +401,66 @@ m.event(19, "The Winter Price War",
         [dict(text="Protect our makers.", effect="add_modifier = { name = mca_rival_protected months = 24 }\nif = { limit = { exists = ig:ig_petty_bourgeoisie } ig:ig_petty_bourgeoisie = { add_modifier = { name = mca_ig_pleased months = 24 } } }\nchange_relations = { country = scope:mca_rival value = -10 }"),
          dict(text="Let families enjoy the bargains.", effect="add_modifier = { name = mca_rival_cheap_goods months = 12 }\nif = { limit = { exists = ig:ig_industrialists } ig:ig_industrialists = { add_modifier = { name = mca_ig_displeased months = 24 } } }")],
         "asia_farmers_market", icon="event_trade.dds", trigger=REQ, immediate=SAVE, extra="cooldown = { months = 36 }")
+
+# ------------------------------------------------------------ pushbacks that scale with the rival's strength
+# Each has a normal version and a harder one when the rival's economy is more than
+# half again the size of ours (mca_rival_ratio below 67).
+GIANT = "mca_rival_ratio < 67"
+IGL = lambda ig, kind="pleased", mo=24: f"if = {{ limit = {{ exists = ig:{ig} }} ig:{ig} = {{ add_modifier = {{ name = mca_ig_{kind} months = {mo} }} }} }}"
+def scaled(eid, title, normal, giant, flavor, opts, video, icon, cooldown, trig=""):
+    m.event(eid, title, "", flavor, opts, video, icon=icon, trigger=REQ + trig, immediate=SAVE,
+            extra=f"cooldown = {{ months = {cooldown} }}",
+            descs=[(GIANT, giant), (None, normal)])
+
+def tier(small, big):
+    """Adds the small modifier, or the big one against a much stronger rival."""
+    return (f"if = {{ limit = {{ {GIANT} }} add_modifier = {{ name = {big} months = 24 }} }}\n"
+            f"else = {{ add_modifier = {{ name = {small} months = 24 }} }}")
+
+rmod("mca_rival_bonds_small", "Our Bonds Under Pressure", "Our rival's banks sold off our government bonds, and borrowing has become dearer.", "modifier_coins_negative.dds", building_throughput_add=-0.01)
+rmod("mca_rival_bonds_big", "A Run on Our Bonds", "The great banks of our far richer rival dumped our bonds all at once.", "modifier_coins_negative.dds", building_throughput_add=-0.02, country_legitimacy_base_add=-3)
+rmod("mca_rival_bonds_defended", "The Christmas Bond Drive", "Our own people bought the bonds our rival dumped.", "modifier_flag_positive.dds", country_legitimacy_base_add=5)
+scaled(20, "The Christmas Bond Sale",
+       f"Just before Christmas, banks in {R} sold off our government bonds in a single morning. Interest rates have jumped, and our treasury is asking for help before the New Year's payments fall due.",
+       f"The great banks of {R} are many times larger than ours, and just before Christmas they dumped every one of our government bonds they held. The bond market has collapsed, interest rates have doubled, and the newspapers say our rival is trying to buy our economy cheaply.",
+       "\"Money has no Christmas spirit.\"",
+       [dict(text="Prop up the bond market with the treasury.", effect="add_treasury = mca_rival_big_cost"),
+        dict(text="Ask the people to buy Christmas bonds.", effect="add_modifier = { name = mca_rival_bonds_defended months = 24 }\n" + tier("mca_rival_bonds_small", "mca_rival_bonds_big").replace("months = 24", "months = 12")),
+        dict(text="Ride it out.", effect=tier("mca_rival_bonds_small", "mca_rival_bonds_big"))],
+       "europenorthamerica_capitalists_meeting", "event_trade.dds", 48)
+
+rmod("mca_rival_isolated_small", "A Cold Shoulder Abroad", "Our rival has turned some of our friends against us.", "modifier_documents_negative.dds", country_influence_add=-10)
+rmod("mca_rival_isolated_big", "Left Out in the Cold", "Our far greater rival has rallied half the world's diplomats against us.", "modifier_documents_negative.dds", country_influence_add=-25)
+rmod("mca_rival_counter_coalition", "Our Own Christmas Coalition", "We answered our rival's coalition with friends of our own.", "modifier_documents_positive.dds", country_influence_add=15)
+scaled(21, "The Christmas Coalition",
+       f"At a Christmas conference in its capital, {R} has been quietly asking other governments to keep their distance from us. A few have listened.",
+       f"{R} has used its enormous wealth to host a Christmas conference of the great powers, and we were not invited. Our ambassadors report that one government after another is cooling toward us.",
+       "\"Being left off a guest list is a message in itself.\"",
+       [dict(text="Build a coalition of our own.", effect="add_modifier = { name = mca_rival_counter_coalition months = 24 }\nadd_treasury = mca_rival_small_cost"),
+        dict(text="Send Austin to charm the doubters.", effect="mca_cheer_5 = yes\n" + tier("mca_rival_isolated_small", "mca_rival_isolated_big").replace("months = 24", "months = 12")),
+        dict(text="We do not need their friends.", effect=tier("mca_rival_isolated_small", "mca_rival_isolated_big"))],
+       "africa_diplomats_negotiating", "event_newspaper.dds", 48, "\nNOT = { has_war_with = var:mca_rival }")
+
+rmod("mca_rival_agitators_small", "Rival Agitators", "Agents paid by our rival are stirring up our workers.", "modifier_fist_negative.dds", country_legitimacy_base_add=-5)
+rmod("mca_rival_agitators_big", "A Rival-Funded Strike Wave", "Our much richer rival is paying for strikes across the country.", "modifier_fist_negative.dds", country_legitimacy_base_add=-10, building_throughput_add=-0.01)
+rmod("mca_rival_agitators_exposed", "The Agitators Exposed", "We proved our rival paid for the Christmas strikes, and the nation rallied.", "modifier_flag_positive.dds", country_legitimacy_base_add=5)
+scaled(22, "Strikes for Christmas",
+       f"A wave of Christmas strikes has broken out in our factories, and the police say the organizers have been paid with money from {R}.",
+       f"Strikes have spread through every industrial town in the country, and the money behind them comes from {R}, which can afford to pay for them far longer than we can afford to lose the output.",
+       "\"Somebody is paying for all these banners.\"",
+       [dict(text="Expose the money behind the strikes.", effect="add_modifier = { name = mca_rival_agitators_exposed months = 24 }\nchange_relations = { country = scope:mca_rival value = -20 }"),
+        dict(text="Meet the workers' demands and end the strikes.", effect="add_treasury = mca_rival_small_cost\n" + IGL("ig_trade_unions")),
+        dict(text="Ignore it. It will pass.", effect=tier("mca_rival_agitators_small", "mca_rival_agitators_big"))],
+       "asia_union_leader", "event_protest.dds", 48)
+
+rmod("mca_rival_brain_drain_small", "Emigration to Our Rival", "Families are leaving for our rival's cities, where the wages are higher.", "modifier_coins_negative.dds", state_migration_pull_mult=-0.1)
+rmod("mca_rival_brain_drain_big", "The Great Emigration", "Our far richer rival is drawing our people away by the thousand.", "modifier_coins_negative.dds", state_migration_pull_mult=-0.2, country_weekly_innovation_mult=-0.05)
+rmod("mca_rival_homecoming", "Home for Christmas", "Our homecoming campaign is bringing emigrants back.", "modifier_flag_positive.dds", state_migration_pull_mult=0.1)
+scaled(23, "The Lights of Their Cities",
+       f"Every Christmas, newspapers in {R} print pictures of their brightly lit cities and their high factory wages. This year, more of our young people than ever have packed their bags to follow.",
+       f"The cities of {R} are far richer than ours, and this Christmas the trains to the border are full. Shipping agents in every port are selling one-way tickets, and our best engineers are among the passengers.",
+       "\"The grass is always greener, and the tinsel is always brighter.\"",
+       [dict(text="Launch a Home for Christmas campaign.", effect="add_treasury = mca_rival_small_cost\nadd_modifier = { name = mca_rival_homecoming months = 36 }"),
+        dict(text="Let them go. They will send money home.", effect=tier("mca_rival_brain_drain_small", "mca_rival_brain_drain_big"))],
+       "asia_poor_people_moving", "event_default.dds", 48)
+

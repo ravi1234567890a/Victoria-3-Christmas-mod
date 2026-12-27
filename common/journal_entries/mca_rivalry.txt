@@ -45,6 +45,10 @@ je_mca_rival_climb = {
 			100 = mca_rival.17
 			100 = mca_rival.18
 			100 = mca_rival.19
+			100 = mca_rival.20
+			100 = mca_rival.21
+			100 = mca_rival.22
+			100 = mca_rival.23
 		}
 	}
 	current_value = {
@@ -112,6 +116,8 @@ je_mca_rival_crown = {
 			100 = mca_rival.15
 			100 = mca_rival.18
 			100 = mca_rival.19
+			100 = mca_rival.20
+			100 = mca_rival.22
 		}
 	}
 	current_value = {

@@ -66,6 +66,7 @@ merry_christmas_austin.2 = {
 		mca_init_vars = yes
 		change_variable = { name = mca_christmases add = 1 }
 		if = { limit = { NOT = { has_variable = mca_lite_mode } }
+			# One festive or economic event (these used to be two separate pop-ups)
 			random_list = {
 				10 = { trigger_event = { id = merry_christmas_austin.10 days = 3 popup = yes } }
 				10 = { trigger_event = { id = merry_christmas_austin.11 days = 3 popup = yes } }
@@ -73,17 +74,16 @@ merry_christmas_austin.2 = {
 				10 = { trigger_event = { id = merry_christmas_austin.13 days = 3 popup = yes } }
 				10 = { trigger_event = { id = merry_christmas_austin.15 days = 3 popup = yes } }
 				10 = { trigger_event = { id = merry_christmas_austin.17 days = 3 popup = yes } }
+				10 = { trigger_event = { id = merry_christmas_austin.14 days = 3 popup = yes } }
+				10 = { trigger_event = { id = merry_christmas_austin.16 days = 3 popup = yes } }
+				10 = { trigger_event = { id = merry_christmas_austin.25 days = 3 popup = yes } }
+				10 = { trigger_event = { id = merry_christmas_austin.26 days = 3 popup = yes } }
+				10 = { trigger_event = { id = merry_christmas_austin.27 days = 3 popup = yes } }
+				10 = { trigger_event = { id = merry_christmas_austin.28 days = 3 popup = yes } }
 			}
 			random_list = {
-				10 = { trigger_event = { id = merry_christmas_austin.14 days = 8 popup = yes } }
-				10 = { trigger_event = { id = merry_christmas_austin.16 days = 8 popup = yes } }
-				10 = { trigger_event = { id = merry_christmas_austin.25 days = 8 popup = yes } }
-				10 = { trigger_event = { id = merry_christmas_austin.26 days = 8 popup = yes } }
-				10 = { trigger_event = { id = merry_christmas_austin.27 days = 8 popup = yes } }
-				10 = { trigger_event = { id = merry_christmas_austin.28 days = 8 popup = yes } }
-			}
-			random_list = {
-				10 = { trigger_event = { id = merry_christmas_austin.18 days = 15 popup = yes } }
+				10 = { trigger = { NOT = { mca_warm_christmas = yes } } trigger_event = { id = merry_christmas_austin.18 days = 15 popup = yes } }
+				10 = { trigger = { mca_warm_christmas = yes } trigger_event = { id = mca_world.20 days = 15 popup = yes } }
 				10 = { trigger_event = { id = merry_christmas_austin.19 days = 15 popup = yes } }
 				10 = { trigger_event = { id = merry_christmas_austin.20 days = 15 popup = yes } }
 				10 = { trigger_event = { id = merry_christmas_austin.21 days = 15 popup = yes } }
@@ -93,22 +93,46 @@ merry_christmas_austin.2 = {
 				10 = { trigger_event = { id = merry_christmas_austin.83 days = 15 popup = yes } }
 				10 = { trigger_event = { id = merry_christmas_austin.123 days = 15 popup = yes } }
 			}
-			random_list = {
-				10 = { trigger = { game_date >= 1845.1.1 } trigger_event = { id = merry_christmas_austin.90 days = 20 popup = yes } }
-				10 = { trigger = { game_date >= 1852.1.1 } trigger_event = { id = merry_christmas_austin.91 days = 20 popup = yes } }
-				10 = { trigger = { game_date >= 1860.1.1 } trigger_event = { id = merry_christmas_austin.92 days = 20 popup = yes } }
-				10 = { trigger = { game_date >= 1882.1.1 } trigger_event = { id = merry_christmas_austin.93 days = 20 popup = yes } }
-				10 = { trigger = { game_date >= 1890.1.1 } trigger_event = { id = merry_christmas_austin.94 days = 20 popup = yes } }
-				10 = { trigger = { game_date >= 1905.1.1 } trigger_event = { id = merry_christmas_austin.95 days = 20 popup = yes } }
-				10 = { trigger = { game_date >= 1910.1.1 } trigger_event = { id = merry_christmas_austin.96 days = 20 popup = yes } }
-				10 = { trigger = { game_date >= 1924.1.1 } trigger_event = { id = merry_christmas_austin.97 days = 20 popup = yes } }
-				10 = { trigger = { game_date >= 1928.1.1 } trigger_event = { id = merry_christmas_austin.98 days = 20 popup = yes } }
-				10 = { trigger_event = { id = merry_christmas_austin.99 days = 20 popup = yes } }
+			# Christmas Through the Ages: most years, not every year
+			random = {
+				chance = 60
+				random_list = {
+					10 = { trigger = { game_date >= 1845.1.1 } trigger_event = { id = merry_christmas_austin.90 days = 20 popup = yes } }
+					10 = { trigger = { game_date >= 1852.1.1 } trigger_event = { id = merry_christmas_austin.91 days = 20 popup = yes } }
+					10 = { trigger = { game_date >= 1860.1.1 } trigger_event = { id = merry_christmas_austin.92 days = 20 popup = yes } }
+					10 = { trigger = { game_date >= 1882.1.1 } trigger_event = { id = merry_christmas_austin.93 days = 20 popup = yes } }
+					10 = { trigger = { game_date >= 1890.1.1 } trigger_event = { id = merry_christmas_austin.94 days = 20 popup = yes } }
+					10 = { trigger = { game_date >= 1905.1.1 } trigger_event = { id = merry_christmas_austin.95 days = 20 popup = yes } }
+					10 = { trigger = { game_date >= 1910.1.1 } trigger_event = { id = merry_christmas_austin.96 days = 20 popup = yes } }
+					10 = { trigger = { game_date >= 1924.1.1 } trigger_event = { id = merry_christmas_austin.97 days = 20 popup = yes } }
+					10 = { trigger = { game_date >= 1928.1.1 } trigger_event = { id = merry_christmas_austin.98 days = 20 popup = yes } }
+					10 = { trigger_event = { id = merry_christmas_austin.99 days = 20 popup = yes } }
+				}
 			}
-			trigger_event = { id = merry_christmas_austin.3 days = 18 popup = yes }
-			trigger_event = { id = merry_christmas_austin.4 days = 21 popup = yes }
+			# Austin's birthday cake or the snowball fight (a water fight where Christmas is warm), not both
+			random_list = {
+				10 = { trigger_event = { id = merry_christmas_austin.3 days = 18 popup = yes } }
+				10 = {
+					if = { limit = { mca_warm_christmas = yes } trigger_event = { id = mca_world.21 days = 21 popup = yes } }
+					else = { trigger_event = { id = merry_christmas_austin.4 days = 21 popup = yes } }
+				}
+			}
 			trigger_event = { id = merry_christmas_austin.24 days = 30 popup = yes }
 		}
+		# A festival of the nation's own faith, where it is not Christian
+		if = { limit = { NOT = { mca_faith_christian = yes } } trigger_event = { id = mca_world.9 days = 2 } }
+		# Austin meets a new ruler, and gives his Christmas toast
+		if = {
+			limit = {
+				exists = ruler
+				OR = {
+					NOT = { has_variable = mca_last_ruler }
+					NOT = { var:mca_last_ruler = ruler }
+				}
+			}
+			trigger_event = { id = mca_world.30 days = 9 popup = yes }
+		}
+		if = { limit = { var:mca_christmases >= 2 } trigger_event = { id = mca_world.31 days = 28 popup = yes } }
 		if = { limit = { NOT = { has_variable = mca_humbug_done } var:mca_christmases >= 3 }
 			if = { limit = { NOT = { has_variable = mca_humbug_stage } } trigger_event = { id = merry_christmas_austin.100 days = 6 popup = yes } }
 			else_if = { limit = { var:mca_humbug_stage >= 2 } trigger_event = { id = merry_christmas_austin.102 days = 6 popup = yes } }
@@ -1604,6 +1628,7 @@ merry_christmas_austin.100 = {
 	}
 	immediate = {
 		set_variable = { name = mca_humbug_stage value = 1 }
+		mca_set_humbug_odds = yes
 	}
 	option = {
 		name = merry_christmas_austin.100.a
@@ -1635,6 +1660,7 @@ merry_christmas_austin.101 = {
 	}
 	immediate = {
 		set_variable = { name = mca_humbug_stage value = 2 }
+		mca_set_humbug_odds = yes
 	}
 	option = {
 		name = merry_christmas_austin.101.a
@@ -1667,7 +1693,7 @@ merry_christmas_austin.102 = {
 		is_player = yes
 	}
 	immediate = {
-
+		mca_set_humbug_odds = yes
 	}
 	option = {
 		name = merry_christmas_austin.102.a

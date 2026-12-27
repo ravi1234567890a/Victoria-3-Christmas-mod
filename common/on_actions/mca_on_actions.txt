@@ -32,6 +32,9 @@ mca_wargoal_enforced = {
 	events = {
 		merry_christmas_austin.120   # Giant-Slayer: we beat a stronger country
 	}
+	on_actions = {
+		mca_world_wargoal_enforced   # Austin after a defeat (we were the target)
+	}
 }
 
 # New Year's Day, human players only: the Winter Economy and the other yearly systems

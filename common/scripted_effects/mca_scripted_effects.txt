@@ -117,3 +117,13 @@ mca_cheer_minus_5 = {
 		mca_update_cheer_tier = yes
 	}
 }
+
+# Our chance (in percent) of beating Baron Humbug in the showdown, from Christmas Cheer.
+# Stored so the events can show it.
+mca_set_humbug_odds = {
+	if = { limit = { has_variable = mca_tier_4 } set_variable = { name = mca_humbug_odds value = 90 } }
+	else_if = { limit = { has_variable = mca_tier_3 } set_variable = { name = mca_humbug_odds value = 75 } }
+	else_if = { limit = { has_variable = mca_tier_2 } set_variable = { name = mca_humbug_odds value = 60 } }
+	else_if = { limit = { has_variable = mca_tier_1 } set_variable = { name = mca_humbug_odds value = 45 } }
+	else = { set_variable = { name = mca_humbug_odds value = 30 } }
+}

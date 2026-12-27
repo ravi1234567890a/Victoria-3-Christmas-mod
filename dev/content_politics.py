@@ -54,7 +54,7 @@ crisis(11, "", "The Coal Ration Scandal",
 
 m.mod("mca_winter_snow_vote", "The Snowed-In Vote", "The government passed its bill while the opposition was stuck in the snow. Nobody thinks that was fair.", "modifier_documents_negative.dds", country_legitimacy_base_add=-5)
 m.mod("mca_winter_fair_vote", "Waiting for the Thaw", "The government postponed its vote until every member could reach the chamber.", "modifier_documents_positive.dds", country_legitimacy_base_add=5)
-crisis(12, "enacting_any_law = yes", "The Snowed-In Parliament",
+crisis(12, "enacting_any_law = yes\nNOT = { mca_warm_christmas = yes }", "The Snowed-In Parliament",
        "A blizzard has buried the roads to the capital, and half the opposition members are stuck in country inns. The government's whips point out that the members who did make it are mostly ours. The bill could pass tonight.",
        "\"Democracy is what happens when the roads are clear.\"",
        [dict(text="Hold the vote tonight.", effect="add_law_progress = 0.15\nadd_modifier = { name = mca_winter_snow_vote months = 12 }"),
@@ -117,7 +117,7 @@ crisis(18, "has_variable = mca_cycle_phase\nvar:mca_cycle_phase >= 5", "The Brea
        "asia_poor_people_moving", "event_protest.dds", 36)
 
 m.mod("mca_winter_rural_roads", "Snow Ploughs for the Villages", "The state now clears country roads as well as city streets.", "modifier_gear_positive.dds", state_infrastructure_add=2)
-crisis(19, powerful("ig_rural_folk"), "The Villages Are Snowed In",
+crisis(19, powerful("ig_rural_folk") + "\nNOT = { mca_warm_christmas = yes }", "The Villages Are Snowed In",
        "The cities have their streets cleared every morning, but the country roads have been buried for weeks. Farmers cannot reach market, doctors cannot reach the sick, and the villages are furious that their taxes pay for city snow ploughs.",
        "\"The snow falls on the village too.\"",
        [dict(text="Pay for snow ploughs in every district.", effect="add_treasury = mca_winter_cost_half\nadd_modifier = { name = mca_winter_rural_roads months = 60 }\n" + ig("ig_rural_folk")),

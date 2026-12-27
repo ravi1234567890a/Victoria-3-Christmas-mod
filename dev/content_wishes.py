@@ -180,6 +180,11 @@ wish(key="cards", name="Christmas Cards to the World", video="africa_diplomats_n
 
 SHORT = {'workshop': "an economy that makes the whole world's Christmas presents", 'market': "a nation at the center of the world's winter markets", 'knowledge': 'a nation of inventors with a new marvel every Christmas', 'hearth': 'a nation where no family spends Christmas cold or hungry', 'nicelist': 'a government so trusted that even Santa would vote for it', 'stockings': "more provinces fully part of the nation's Christmas family", 'nutcracker': "an army as steadfast as the Nutcracker's", 'icebreaker': 'a navy that sails when the harbors freeze', 'giant': 'overtaking the biggest economy in the world', 'cards': 'a Christmas card from every capital in the world'}
 KEYS = [w["key"] for w in W]
+# What each wish's target counts, and how many decimals to show it with.
+UNIT = {"workshop": ("building levels", 0), "market": ("total trade", 0), "knowledge": ("technologies researched", 0),
+        "hearth": ("average standard of living", 1), "nicelist": ("legitimacy", 0), "stockings": ("incorporated states", 0),
+        "nutcracker": ("army size", 0), "icebreaker": ("ships", 0), "giant": ("percent of the Grinch's GDP", 0),
+        "cards": ("countries with positive relations", 0)}
 
 # ---------------------------------------------------------------- script values and triggers
 m.values.append("""# Our GDP as a percent of the Grinch's (the economy chosen for Topple the Grinch). Country scope.
@@ -205,17 +210,20 @@ for w in W:
 for i, w in enumerate(W, 1):
     k = w["key"]
     for t in (1, 2, 3):
-        imm = ""
+        # Remember the concrete target when the stage starts, so the journal entry can show it.
+        goal_lines = "".join(chr(9) * 3 + l + chr(10) for l in w["goals"][t].split(chr(10)))
+        set_target = (f"set_variable = {{\n\tname = mca_wish_target_{k}\n\tvalue = {{\n\t\tvalue = {w['metric']}\n"
+                      f"\t\tadd = {{\n{goal_lines}\t\t}}\n\t}}\n}}\n")
+        giant = ""
         if k == "giant" and t == 1:
-            imm = """immediate = {
-	ordered_country = {
-		limit = { NOT = { this = root } }
-		order_by = gdp
-		save_scope_as = mca_wish_giant_scope
-	}
-	set_variable = { name = mca_wish_giant value = scope:mca_wish_giant_scope }
+            giant = """ordered_country = {
+	limit = { NOT = { this = root } }
+	order_by = gdp
+	save_scope_as = mca_wish_giant_scope
 }
+set_variable = { name = mca_wish_giant value = scope:mca_wish_giant_scope }
 """
+        imm = "immediate = {\n" + "".join(chr(9) + l + chr(10) for l in (giant + set_target).rstrip(chr(10)).split(chr(10))) + "}\n"
         invalid = ""
         if k == "giant":
             invalid = """outcome = {
@@ -260,9 +268,10 @@ goal_add_value = {{
 weight = 50
 progressbar = yes"""
         years = TIER_TIMEOUT[t] // 365
+        target = f"[GetPlayer.MakeScope.Var('mca_wish_target_{k}').GetValue|{UNIT[k][1]}]"
         m.je(f"je_mca_wish_{k}_{t}", f"{w['name']}: {TIER_NAME[t]}",
              f"{w['offer']} This is stage {t} of 3, and we have {years} years to make it happen.",
-             w["goal"][t], body, icon=w["icon"])
+             f"{w['goal'][t]} Target: {target} {UNIT[k][0]}.", body, icon=w["icon"])
 
 # ---------------------------------------------------------------- the draw
 # Pick three different wishes without replacement: each pass of the loop can only

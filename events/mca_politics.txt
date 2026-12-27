@@ -79,6 +79,7 @@ mca_winter.12 = {
 	trigger = {
 		is_player = yes
 		enacting_any_law = yes
+		NOT = { mca_warm_christmas = yes }
 	}
 	option = {
 		name = mca_winter.12.a
@@ -303,6 +304,7 @@ mca_winter.19 = {
 		is_player = yes
 		exists = ig:ig_rural_folk
 		ig:ig_rural_folk = { is_powerful = yes }
+		NOT = { mca_warm_christmas = yes }
 	}
 	option = {
 		name = mca_winter.19.a
@@ -372,6 +374,7 @@ mca_winter.1 = {
 			10 = {
 				trigger = {
 					enacting_any_law = yes
+					NOT = { mca_warm_christmas = yes }
 				}
 				trigger_event = { id = mca_winter.12 days = 45 popup = yes }
 			}
@@ -421,6 +424,7 @@ mca_winter.1 = {
 				trigger = {
 					exists = ig:ig_rural_folk
 					ig:ig_rural_folk = { is_powerful = yes }
+					NOT = { mca_warm_christmas = yes }
 				}
 				trigger_event = { id = mca_winter.19 days = 45 popup = yes }
 			}

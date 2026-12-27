@@ -6,6 +6,19 @@ je_mca_wish_workshop_1 = {
 	activation_description = {
 		always = yes
 	}
+	immediate = {
+		set_variable = {
+			name = mca_wish_target_workshop
+			value = {
+				value = root.building_levels
+				add = {
+					value = root.building_levels
+					multiply = 0.25
+					min = 10
+				}
+			}
+		}
+	}
 	outcome = {
 		header = je_standard_completion_header
 		effect_header = je_standard_on_completion_header
@@ -47,6 +60,19 @@ je_mca_wish_workshop_2 = {
 	group = je_group_objectives
 	activation_description = {
 		always = yes
+	}
+	immediate = {
+		set_variable = {
+			name = mca_wish_target_workshop
+			value = {
+				value = root.building_levels
+				add = {
+					value = root.building_levels
+					multiply = 0.4
+					min = 20
+				}
+			}
+		}
 	}
 	outcome = {
 		header = je_standard_completion_header
@@ -90,6 +116,19 @@ je_mca_wish_workshop_3 = {
 	activation_description = {
 		always = yes
 	}
+	immediate = {
+		set_variable = {
+			name = mca_wish_target_workshop
+			value = {
+				value = root.building_levels
+				add = {
+					value = root.building_levels
+					multiply = 0.6
+					min = 30
+				}
+			}
+		}
+	}
 	outcome = {
 		header = je_standard_completion_header
 		effect_header = je_standard_on_completion_header
@@ -131,6 +170,19 @@ je_mca_wish_market_1 = {
 	group = je_group_objectives
 	activation_description = {
 		always = yes
+	}
+	immediate = {
+		set_variable = {
+			name = mca_wish_target_market
+			value = {
+				value = root.total_trade_value
+				add = {
+					value = root.total_trade_value
+					multiply = 0.5
+					min = 50
+				}
+			}
+		}
 	}
 	outcome = {
 		header = je_standard_completion_header
@@ -174,6 +226,19 @@ je_mca_wish_market_2 = {
 	activation_description = {
 		always = yes
 	}
+	immediate = {
+		set_variable = {
+			name = mca_wish_target_market
+			value = {
+				value = root.total_trade_value
+				add = {
+					value = root.total_trade_value
+					multiply = 0.75
+					min = 100
+				}
+			}
+		}
+	}
 	outcome = {
 		header = je_standard_completion_header
 		effect_header = je_standard_on_completion_header
@@ -215,6 +280,19 @@ je_mca_wish_market_3 = {
 	group = je_group_objectives
 	activation_description = {
 		always = yes
+	}
+	immediate = {
+		set_variable = {
+			name = mca_wish_target_market
+			value = {
+				value = root.total_trade_value
+				add = {
+					value = root.total_trade_value
+					multiply = 1
+					min = 200
+				}
+			}
+		}
 	}
 	outcome = {
 		header = je_standard_completion_header
@@ -258,6 +336,17 @@ je_mca_wish_knowledge_1 = {
 	activation_description = {
 		always = yes
 	}
+	immediate = {
+		set_variable = {
+			name = mca_wish_target_knowledge
+			value = {
+				value = root.techs_researched
+				add = {
+					value = 4
+				}
+			}
+		}
+	}
 	outcome = {
 		header = je_standard_completion_header
 		effect_header = je_standard_on_completion_header
@@ -297,6 +386,17 @@ je_mca_wish_knowledge_2 = {
 	group = je_group_objectives
 	activation_description = {
 		always = yes
+	}
+	immediate = {
+		set_variable = {
+			name = mca_wish_target_knowledge
+			value = {
+				value = root.techs_researched
+				add = {
+					value = 7
+				}
+			}
+		}
 	}
 	outcome = {
 		header = je_standard_completion_header
@@ -338,6 +438,17 @@ je_mca_wish_knowledge_3 = {
 	activation_description = {
 		always = yes
 	}
+	immediate = {
+		set_variable = {
+			name = mca_wish_target_knowledge
+			value = {
+				value = root.techs_researched
+				add = {
+					value = 10
+				}
+			}
+		}
+	}
 	outcome = {
 		header = je_standard_completion_header
 		effect_header = je_standard_on_completion_header
@@ -377,6 +488,17 @@ je_mca_wish_hearth_1 = {
 	group = je_group_objectives
 	activation_description = {
 		always = yes
+	}
+	immediate = {
+		set_variable = {
+			name = mca_wish_target_hearth
+			value = {
+				value = root.average_sol
+				add = {
+					value = 1
+				}
+			}
+		}
 	}
 	outcome = {
 		header = je_standard_completion_header
@@ -418,6 +540,17 @@ je_mca_wish_hearth_2 = {
 	activation_description = {
 		always = yes
 	}
+	immediate = {
+		set_variable = {
+			name = mca_wish_target_hearth
+			value = {
+				value = root.average_sol
+				add = {
+					value = 1.5
+				}
+			}
+		}
+	}
 	outcome = {
 		header = je_standard_completion_header
 		effect_header = je_standard_on_completion_header
@@ -458,6 +591,17 @@ je_mca_wish_hearth_3 = {
 	activation_description = {
 		always = yes
 	}
+	immediate = {
+		set_variable = {
+			name = mca_wish_target_hearth
+			value = {
+				value = root.average_sol
+				add = {
+					value = 2
+				}
+			}
+		}
+	}
 	outcome = {
 		header = je_standard_completion_header
 		effect_header = je_standard_on_completion_header
@@ -497,6 +641,19 @@ je_mca_wish_nicelist_1 = {
 	group = je_group_objectives
 	activation_description = {
 		always = yes
+	}
+	immediate = {
+		set_variable = {
+			name = mca_wish_target_nicelist
+			value = {
+				value = root.legitimacy
+				add = {
+					value = 60
+					subtract = root.legitimacy
+					min = 1
+				}
+			}
+		}
 	}
 	outcome = {
 		header = je_standard_completion_header
@@ -540,6 +697,19 @@ je_mca_wish_nicelist_2 = {
 	activation_description = {
 		always = yes
 	}
+	immediate = {
+		set_variable = {
+			name = mca_wish_target_nicelist
+			value = {
+				value = root.legitimacy
+				add = {
+					value = 75
+					subtract = root.legitimacy
+					min = 1
+				}
+			}
+		}
+	}
 	outcome = {
 		header = je_standard_completion_header
 		effect_header = je_standard_on_completion_header
@@ -581,6 +751,19 @@ je_mca_wish_nicelist_3 = {
 	group = je_group_objectives
 	activation_description = {
 		always = yes
+	}
+	immediate = {
+		set_variable = {
+			name = mca_wish_target_nicelist
+			value = {
+				value = root.legitimacy
+				add = {
+					value = 90
+					subtract = root.legitimacy
+					min = 1
+				}
+			}
+		}
 	}
 	outcome = {
 		header = je_standard_completion_header
@@ -624,6 +807,17 @@ je_mca_wish_stockings_1 = {
 	activation_description = {
 		always = yes
 	}
+	immediate = {
+		set_variable = {
+			name = mca_wish_target_stockings
+			value = {
+				value = root.num_incorporated_states
+				add = {
+					value = 2
+				}
+			}
+		}
+	}
 	outcome = {
 		header = je_standard_completion_header
 		effect_header = je_standard_on_completion_header
@@ -663,6 +857,17 @@ je_mca_wish_stockings_2 = {
 	group = je_group_objectives
 	activation_description = {
 		always = yes
+	}
+	immediate = {
+		set_variable = {
+			name = mca_wish_target_stockings
+			value = {
+				value = root.num_incorporated_states
+				add = {
+					value = 4
+				}
+			}
+		}
 	}
 	outcome = {
 		header = je_standard_completion_header
@@ -704,6 +909,17 @@ je_mca_wish_stockings_3 = {
 	activation_description = {
 		always = yes
 	}
+	immediate = {
+		set_variable = {
+			name = mca_wish_target_stockings
+			value = {
+				value = root.num_incorporated_states
+				add = {
+					value = 7
+				}
+			}
+		}
+	}
 	outcome = {
 		header = je_standard_completion_header
 		effect_header = je_standard_on_completion_header
@@ -743,6 +959,19 @@ je_mca_wish_nutcracker_1 = {
 	group = je_group_objectives
 	activation_description = {
 		always = yes
+	}
+	immediate = {
+		set_variable = {
+			name = mca_wish_target_nutcracker
+			value = {
+				value = root.army_size
+				add = {
+					value = root.army_size
+					multiply = 0.3
+					min = 5
+				}
+			}
+		}
 	}
 	outcome = {
 		header = je_standard_completion_header
@@ -786,6 +1015,19 @@ je_mca_wish_nutcracker_2 = {
 	activation_description = {
 		always = yes
 	}
+	immediate = {
+		set_variable = {
+			name = mca_wish_target_nutcracker
+			value = {
+				value = root.army_size
+				add = {
+					value = root.army_size
+					multiply = 0.5
+					min = 10
+				}
+			}
+		}
+	}
 	outcome = {
 		header = je_standard_completion_header
 		effect_header = je_standard_on_completion_header
@@ -827,6 +1069,19 @@ je_mca_wish_nutcracker_3 = {
 	group = je_group_objectives
 	activation_description = {
 		always = yes
+	}
+	immediate = {
+		set_variable = {
+			name = mca_wish_target_nutcracker
+			value = {
+				value = root.army_size
+				add = {
+					value = root.army_size
+					multiply = 0.75
+					min = 15
+				}
+			}
+		}
 	}
 	outcome = {
 		header = je_standard_completion_header
@@ -870,6 +1125,19 @@ je_mca_wish_icebreaker_1 = {
 	activation_description = {
 		always = yes
 	}
+	immediate = {
+		set_variable = {
+			name = mca_wish_target_icebreaker
+			value = {
+				value = root.num_ships
+				add = {
+					value = root.num_ships
+					multiply = 0.3
+					min = 3
+				}
+			}
+		}
+	}
 	outcome = {
 		header = je_standard_completion_header
 		effect_header = je_standard_on_completion_header
@@ -912,6 +1180,19 @@ je_mca_wish_icebreaker_2 = {
 	activation_description = {
 		always = yes
 	}
+	immediate = {
+		set_variable = {
+			name = mca_wish_target_icebreaker
+			value = {
+				value = root.num_ships
+				add = {
+					value = root.num_ships
+					multiply = 0.5
+					min = 5
+				}
+			}
+		}
+	}
 	outcome = {
 		header = je_standard_completion_header
 		effect_header = je_standard_on_completion_header
@@ -953,6 +1234,19 @@ je_mca_wish_icebreaker_3 = {
 	group = je_group_objectives
 	activation_description = {
 		always = yes
+	}
+	immediate = {
+		set_variable = {
+			name = mca_wish_target_icebreaker
+			value = {
+				value = root.num_ships
+				add = {
+					value = root.num_ships
+					multiply = 0.75
+					min = 8
+				}
+			}
+		}
 	}
 	outcome = {
 		header = je_standard_completion_header
@@ -1003,6 +1297,15 @@ je_mca_wish_giant_1 = {
 			save_scope_as = mca_wish_giant_scope
 		}
 		set_variable = { name = mca_wish_giant value = scope:mca_wish_giant_scope }
+		set_variable = {
+			name = mca_wish_target_giant
+			value = {
+				value = root.mca_wish_giant_ratio
+				add = {
+					value = 10
+				}
+			}
+		}
 	}
 	outcome = {
 		header = je_standard_completion_header
@@ -1050,6 +1353,17 @@ je_mca_wish_giant_2 = {
 	activation_description = {
 		always = yes
 	}
+	immediate = {
+		set_variable = {
+			name = mca_wish_target_giant
+			value = {
+				value = root.mca_wish_giant_ratio
+				add = {
+					value = 25
+				}
+			}
+		}
+	}
 	outcome = {
 		header = je_standard_completion_header
 		effect_header = je_standard_on_completion_header
@@ -1095,6 +1409,19 @@ je_mca_wish_giant_3 = {
 	group = je_group_objectives
 	activation_description = {
 		always = yes
+	}
+	immediate = {
+		set_variable = {
+			name = mca_wish_target_giant
+			value = {
+				value = root.mca_wish_giant_ratio
+				add = {
+					value = 100
+					subtract = root.mca_wish_giant_ratio
+					min = 1
+				}
+			}
+		}
 	}
 	outcome = {
 		header = je_standard_completion_header
@@ -1144,6 +1471,17 @@ je_mca_wish_cards_1 = {
 	activation_description = {
 		always = yes
 	}
+	immediate = {
+		set_variable = {
+			name = mca_wish_target_cards
+			value = {
+				value = root.num_positive_relations
+				add = {
+					value = 3
+				}
+			}
+		}
+	}
 	outcome = {
 		header = je_standard_completion_header
 		effect_header = je_standard_on_completion_header
@@ -1184,6 +1522,17 @@ je_mca_wish_cards_2 = {
 	activation_description = {
 		always = yes
 	}
+	immediate = {
+		set_variable = {
+			name = mca_wish_target_cards
+			value = {
+				value = root.num_positive_relations
+				add = {
+					value = 5
+				}
+			}
+		}
+	}
 	outcome = {
 		header = je_standard_completion_header
 		effect_header = je_standard_on_completion_header
@@ -1223,6 +1572,17 @@ je_mca_wish_cards_3 = {
 	group = je_group_objectives
 	activation_description = {
 		always = yes
+	}
+	immediate = {
+		set_variable = {
+			name = mca_wish_target_cards
+			value = {
+				value = root.num_positive_relations
+				add = {
+					value = 7
+				}
+			}
+		}
 	}
 	outcome = {
 		header = je_standard_completion_header

@@ -463,6 +463,7 @@ mca_rival.16 = {
 		NOT = { var:mca_rival = root }
 		is_adjacent_to_country = var:mca_rival
 		NOT = { has_war_with = var:mca_rival }
+		NOT = { mca_warm_christmas = yes }
 	}
 	immediate = {
 		if = { limit = { exists = var:mca_rival } var:mca_rival = { save_scope_as = mca_rival } }
@@ -577,5 +578,198 @@ mca_rival.19 = {
 		name = mca_rival.19.b
 		add_modifier = { name = mca_rival_cheap_goods months = 12 }
 		if = { limit = { exists = ig:ig_industrialists } ig:ig_industrialists = { add_modifier = { name = mca_ig_displeased months = 24 } } }
+	}
+}
+
+mca_rival.20 = {
+	type = country_event
+	placement = root
+	title = mca_rival.20.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					mca_rival_ratio < 67
+				}
+				desc = mca_rival.20.d0
+			}
+			triggered_desc = {
+				desc = mca_rival.20.d1
+			}
+		}
+	}
+	flavor = mca_rival.20.f
+	event_image = { video = "europenorthamerica_capitalists_meeting" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_trade.dds"
+	duration = 3
+	cooldown = { months = 48 }
+	trigger = {
+		is_player = yes
+		exists = var:mca_rival
+		NOT = { var:mca_rival = root }
+	}
+	immediate = {
+		if = { limit = { exists = var:mca_rival } var:mca_rival = { save_scope_as = mca_rival } }
+	}
+	option = {
+		name = mca_rival.20.a
+		default_option = yes
+		add_treasury = mca_rival_big_cost
+	}
+	option = {
+		name = mca_rival.20.b
+		add_modifier = { name = mca_rival_bonds_defended months = 24 }
+		if = { limit = { mca_rival_ratio < 67 } add_modifier = { name = mca_rival_bonds_big months = 12 } }
+		else = { add_modifier = { name = mca_rival_bonds_small months = 12 } }
+	}
+	option = {
+		name = mca_rival.20.c
+		if = { limit = { mca_rival_ratio < 67 } add_modifier = { name = mca_rival_bonds_big months = 24 } }
+		else = { add_modifier = { name = mca_rival_bonds_small months = 24 } }
+	}
+}
+
+mca_rival.21 = {
+	type = country_event
+	placement = root
+	title = mca_rival.21.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					mca_rival_ratio < 67
+				}
+				desc = mca_rival.21.d0
+			}
+			triggered_desc = {
+				desc = mca_rival.21.d1
+			}
+		}
+	}
+	flavor = mca_rival.21.f
+	event_image = { video = "africa_diplomats_negotiating" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	duration = 3
+	cooldown = { months = 48 }
+	trigger = {
+		is_player = yes
+		exists = var:mca_rival
+		NOT = { var:mca_rival = root }
+		NOT = { has_war_with = var:mca_rival }
+	}
+	immediate = {
+		if = { limit = { exists = var:mca_rival } var:mca_rival = { save_scope_as = mca_rival } }
+	}
+	option = {
+		name = mca_rival.21.a
+		default_option = yes
+		add_modifier = { name = mca_rival_counter_coalition months = 24 }
+		add_treasury = mca_rival_small_cost
+	}
+	option = {
+		name = mca_rival.21.b
+		mca_cheer_5 = yes
+		if = { limit = { mca_rival_ratio < 67 } add_modifier = { name = mca_rival_isolated_big months = 12 } }
+		else = { add_modifier = { name = mca_rival_isolated_small months = 12 } }
+	}
+	option = {
+		name = mca_rival.21.c
+		if = { limit = { mca_rival_ratio < 67 } add_modifier = { name = mca_rival_isolated_big months = 24 } }
+		else = { add_modifier = { name = mca_rival_isolated_small months = 24 } }
+	}
+}
+
+mca_rival.22 = {
+	type = country_event
+	placement = root
+	title = mca_rival.22.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					mca_rival_ratio < 67
+				}
+				desc = mca_rival.22.d0
+			}
+			triggered_desc = {
+				desc = mca_rival.22.d1
+			}
+		}
+	}
+	flavor = mca_rival.22.f
+	event_image = { video = "asia_union_leader" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_protest.dds"
+	duration = 3
+	cooldown = { months = 48 }
+	trigger = {
+		is_player = yes
+		exists = var:mca_rival
+		NOT = { var:mca_rival = root }
+	}
+	immediate = {
+		if = { limit = { exists = var:mca_rival } var:mca_rival = { save_scope_as = mca_rival } }
+	}
+	option = {
+		name = mca_rival.22.a
+		default_option = yes
+		add_modifier = { name = mca_rival_agitators_exposed months = 24 }
+		change_relations = { country = scope:mca_rival value = -20 }
+	}
+	option = {
+		name = mca_rival.22.b
+		add_treasury = mca_rival_small_cost
+		if = { limit = { exists = ig:ig_trade_unions } ig:ig_trade_unions = { add_modifier = { name = mca_ig_pleased months = 24 } } }
+	}
+	option = {
+		name = mca_rival.22.c
+		if = { limit = { mca_rival_ratio < 67 } add_modifier = { name = mca_rival_agitators_big months = 24 } }
+		else = { add_modifier = { name = mca_rival_agitators_small months = 24 } }
+	}
+}
+
+mca_rival.23 = {
+	type = country_event
+	placement = root
+	title = mca_rival.23.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					mca_rival_ratio < 67
+				}
+				desc = mca_rival.23.d0
+			}
+			triggered_desc = {
+				desc = mca_rival.23.d1
+			}
+		}
+	}
+	flavor = mca_rival.23.f
+	event_image = { video = "asia_poor_people_moving" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+	duration = 3
+	cooldown = { months = 48 }
+	trigger = {
+		is_player = yes
+		exists = var:mca_rival
+		NOT = { var:mca_rival = root }
+	}
+	immediate = {
+		if = { limit = { exists = var:mca_rival } var:mca_rival = { save_scope_as = mca_rival } }
+	}
+	option = {
+		name = mca_rival.23.a
+		default_option = yes
+		add_treasury = mca_rival_small_cost
+		add_modifier = { name = mca_rival_homecoming months = 36 }
+	}
+	option = {
+		name = mca_rival.23.b
+		if = { limit = { mca_rival_ratio < 67 } add_modifier = { name = mca_rival_brain_drain_big months = 24 } }
+		else = { add_modifier = { name = mca_rival_brain_drain_small months = 24 } }
 	}
 }

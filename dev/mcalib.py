@@ -36,6 +36,7 @@ class Module:
         self.on_actions = []   # raw text
         self.triggers = []     # raw scripted triggers
         self.effects = []      # raw scripted effects
+        self.customloc = []    # raw customizable localization
 
     # ---------- localization
     def L(self, key, text):
@@ -160,13 +161,34 @@ def write_module(m, source):
         write_bom(f"{ROOT}/common/scripted_effects/{m.name}.txt", head + "\n".join(m.effects))
     if m.on_actions:
         write_bom(f"{ROOT}/common/on_actions/{m.name}.txt", head + "\n".join(m.on_actions))
+    if m.customloc:
+        write_bom(f"{ROOT}/common/customizable_localization/{m.name}.txt", head + "\n".join(m.customloc))
     seen = set()
-    out = []
     for k, t in m.loc:
         if k in seen:
             raise SystemExit(f"duplicate loc key {k}")
         seen.add(k)
-        out.append(f' {k}: "{esc(t)}"')
-    body = "\n".join(out) + "\n"
     for lang in LANGS:
-        write_bom(f"{ROOT}/localization/{lang}/{m.name}_l_{lang}.yml", f"l_{lang}:\n" + body)
+        # Translations live in dev/translations/<lang>/, keyed like the game files.
+        # A key with no translation falls back to the English text.
+        tr = {} if lang == "english" else load_translations(lang, m.name)
+        out = []
+        for k, t in m.loc:
+            out.append(f' {k}: "{tr[k]}"' if k in tr else f' {k}: "{esc(t)}"')
+        write_bom(f"{ROOT}/localization/{lang}/{m.name}_l_{lang}.yml", f"l_{lang}:\n" + "\n".join(out) + "\n")
+
+
+SRC = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+LOC_LINE = re.compile(r'^ ([A-Za-z0-9_.\-]+):\d* "(.*)"\s*$')
+
+
+def load_translations(lang, name):
+    """Reads dev/translations/<lang>/<name>_l_<lang>.yml (already escaped game text)."""
+    path = f"{SRC}/dev/translations/{lang}/{name}_l_{lang}.yml"
+    out = {}
+    if os.path.exists(path):
+        for line in open(path, encoding="utf-8-sig"):
+            mt = LOC_LINE.match(line)
+            if mt:
+                out[mt.group(1)] = mt.group(2)
+    return out

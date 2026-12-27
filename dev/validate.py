@@ -205,6 +205,25 @@ for lang in LANGS:
         err(f"localization/{lang}", f"key '{k}' is not in English")
     if loc[lang] and all(loc[lang].get(k) == t for k, t in eng.items()):
         same_as_english += 1
+# A translation must keep every game code of the English text: [data calls],
+# $values$ and line breaks, or the game shows broken text.
+CODES = re.compile(r"\[[^\]]*\]|\$[^$]*\$|\\n")
+for lang in LANGS:
+    if lang == "english":
+        continue
+    untranslated = 0
+    for k, t in loc[lang].items():
+        e = eng.get(k)
+        if e is None:
+            continue
+        if t == e:
+            untranslated += 1
+            continue
+        if sorted(CODES.findall(t)) != sorted(CODES.findall(e)):
+            err(f"localization/{lang}", f"key '{k}' does not keep the English text's game codes "
+                                        f"{sorted(set(CODES.findall(e)))}")
+    if untranslated and loc[lang]:
+        notes.append(f"{lang}: {untranslated} of {len(loc[lang])} lines are still in English.")
 if same_as_english:
     notes.append(f"{same_as_english} of {len(LANGS) - 1} non-English folders are copies of the English text "
                  "(expected: the mod is English-only, see README).")
@@ -214,6 +233,29 @@ def need_loc(key, where):
     if key and not key.startswith("[") and key not in eng:
         err(where, f"localization key '{key}' is used but not defined in English")
 
+
+# Custom text called with GetCustom('key') must be defined, and its lines must exist.
+custom = top("common/customizable_localization")
+for cl, (where, body) in custom.items():
+    if isinstance(body, list):
+        for k, o, v, l in walk(body):
+            if k == "localization_key":
+                need_loc(v, f"{where} line {l} ({cl})")
+# Variables shown in text with Var('name') must be set somewhere in the script.
+set_vars = set()
+for p, tree in script.items():
+    for k, o, v, l in walk(tree):
+        if k == "set_variable":
+            name = v if isinstance(v, str) else (get(v, "name") or [None])[0]
+            if name:
+                set_vars.add(name)
+for k, t in eng.items():
+    for c in re.findall(r"GetCustom\('([^']+)'\)", t):
+        if c not in custom:
+            err("localization/english", f"'{k}' uses GetCustom('{c}'), which is not defined")
+    for c in re.findall(r"Var\('([^']+)'\)", t):
+        if c not in set_vars:
+            err("localization/english", f"'{k}' shows variable '{c}', which no script ever sets")
 
 # ---------------------------------------------------------------- events
 

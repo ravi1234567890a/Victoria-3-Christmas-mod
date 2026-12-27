@@ -3,7 +3,7 @@ import importlib, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from mcalib import write_module
 
-MODULES = ["content_wishes", "content_rivalry", "content_cycle", "content_politics", "content_history"]
+MODULES = ["content_wishes", "content_rivalry", "content_cycle", "content_politics", "content_history", "content_world"]
 
 for name in MODULES:
     mod = importlib.import_module(name)

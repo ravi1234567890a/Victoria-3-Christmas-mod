@@ -11,12 +11,29 @@ mca_rival_ratio = {
 	}
 }
 
-# Treasury costs and gains in rival events
+# How much stronger our rival is: 1 when it is close to our size, 1.5 when its
+# economy is half again bigger than ours, 2 when it is two and a half times bigger.
+# Rival pushbacks cost more, and hit harder, the stronger the rival is.
+mca_rival_strength = {
+	value = 1
+	if = {
+		limit = { exists = var:mca_rival mca_rival_ratio < 67 }
+		add = 0.5
+	}
+	if = {
+		limit = { exists = var:mca_rival mca_rival_ratio < 40 }
+		add = 0.5
+	}
+}
+
+# Treasury costs and gains in rival events, scaled by the rival's strength
 mca_rival_small_cost = {
 	value = gdp
 	multiply = -0.005
+	multiply = mca_rival_strength
 }
 mca_rival_big_cost = {
 	value = gdp
 	multiply = -0.01
+	multiply = mca_rival_strength
 }

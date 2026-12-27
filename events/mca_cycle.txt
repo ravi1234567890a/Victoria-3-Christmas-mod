@@ -214,7 +214,19 @@ mca_cycle.15 = {
 	type = country_event
 	placement = root
 	title = mca_cycle.15.t
-	desc = mca_cycle.15.d
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					mca_warm_christmas = yes
+				}
+				desc = mca_cycle.15.d0
+			}
+			triggered_desc = {
+				desc = mca_cycle.15.d1
+			}
+		}
+	}
 	flavor = mca_cycle.15.f
 	event_image = { video = "europenorthamerica_rich_and_poor" }
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
@@ -299,6 +311,7 @@ mca_cycle.20 = {
 	cooldown = { months = 24 }
 	trigger = {
 		is_player = yes
+		NOT = { mca_warm_christmas = yes }
 	}
 	option = {
 		name = mca_cycle.20.a
@@ -316,7 +329,19 @@ mca_cycle.21 = {
 	type = country_event
 	placement = root
 	title = mca_cycle.21.t
-	desc = mca_cycle.21.d
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					mca_warm_christmas = yes
+				}
+				desc = mca_cycle.21.d0
+			}
+			triggered_desc = {
+				desc = mca_cycle.21.d1
+			}
+		}
+	}
 	flavor = mca_cycle.21.f
 	event_image = { video = "asia_dead_cattle_poor_harvest" }
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"

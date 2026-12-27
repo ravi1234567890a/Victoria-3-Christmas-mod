@@ -181,3 +181,66 @@ mca_rival_cheap_goods = {
 	icon = "gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds"
 	state_standard_of_living_add = 0.5
 }
+
+mca_rival_bonds_small = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds"
+	building_throughput_add = -0.01
+}
+
+mca_rival_bonds_big = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds"
+	building_throughput_add = -0.02
+	country_legitimacy_base_add = -3
+}
+
+mca_rival_bonds_defended = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	country_legitimacy_base_add = 5
+}
+
+mca_rival_isolated_small = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds"
+	country_influence_add = -10
+}
+
+mca_rival_isolated_big = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds"
+	country_influence_add = -25
+}
+
+mca_rival_counter_coalition = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds"
+	country_influence_add = 15
+}
+
+mca_rival_agitators_small = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_fist_negative.dds"
+	country_legitimacy_base_add = -5
+}
+
+mca_rival_agitators_big = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_fist_negative.dds"
+	country_legitimacy_base_add = -10
+	building_throughput_add = -0.01
+}
+
+mca_rival_agitators_exposed = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	country_legitimacy_base_add = 5
+}
+
+mca_rival_brain_drain_small = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds"
+	state_migration_pull_mult = -0.1
+}
+
+mca_rival_brain_drain_big = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds"
+	state_migration_pull_mult = -0.2
+	country_weekly_innovation_mult = -0.05
+}
+
+mca_rival_homecoming = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	state_migration_pull_mult = 0.1
+}
