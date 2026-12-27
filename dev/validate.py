@@ -226,7 +226,7 @@ for lang in LANGS:
         notes.append(f"{lang}: {untranslated} of {len(loc[lang])} lines are still in English.")
 if same_as_english:
     notes.append(f"{same_as_english} of {len(LANGS) - 1} non-English folders are copies of the English text "
-                 "(expected: the mod is English-only, see README).")
+                 "(each language should have its own translation, see README).")
 
 
 def need_loc(key, where):

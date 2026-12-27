@@ -19,7 +19,7 @@ Every system is themed around winter and Christmas, and every one is driven by t
 
 Built for **Victoria 3 1.15**. No DLC required. All art is Victoria 3's own built-in event videos, icons and character portraits.
 
-**Language: English only.** All of the mod's text is written in English. The other language folders hold copies of the English text, so if you play the game in French, German, Japanese or any other language you'll see this mod's events in English rather than raw text keys.
+**Languages:** the mod's text is translated into all 11 languages Victoria 3 supports: English, French, German, Spanish, Brazilian Portuguese, Polish, Russian, Turkish, Japanese, Korean and Simplified Chinese.
 
 ---
 
@@ -170,7 +170,12 @@ python3 dev/validate.py
 
 It needs only Python 3 and finishes in a second or two. It checks for broken braces and missing file encodings, localization lines that are malformed, duplicated or missing in any language, events, modifiers, journal entries, decisions and scripted triggers or effects that are used but never defined, events whose window could open with no button, journal entries that can't end, a wish letter that could offer the same wish twice, and generated files that are out of date with `dev/`. It prints `OK, no errors.` and exits with 0 when everything passes. It doesn't replace a test in the game, so still check `error.log` after a session.
 
-To translate the mod, replace the English text in a language's files under `localization/<language>/`, keeping the keys. Run `python3 dev/generate.py` afterwards only if you also changed `dev/`, because it rewrites every language folder with the English text.
+To change a translation, edit `dev/translations/<language>/<module>_l_<language>.yml` for the six generated systems (then run `python3 dev/generate.py`), or `localization/<language>/merry_christmas_austin_l_<language>.yml` for the original Christmas season. Keep every key, and copy every `[...]`, `$...$` and `\n` from the English line exactly; `dev/validate.py` reports any that differ. A line missing from `dev/translations/` falls back to English.
+
+## What's new in 6.4
+- **New:** every line of the mod is translated into French, German, Spanish, Brazilian Portuguese, Polish, Russian, Turkish, Japanese, Korean and Simplified Chinese, including the 6.3 content. Austin's and Baron Humbug's names are written in each language's own script where it has one.
+- **Checks:** `dev/validate.py` also checks that each translation keeps the English line's game codes.
+- **Text:** the Highlights Only description now lists Austin's reactions to your ruler and wars.
 
 ## What's new in 6.3
 - **New:** Christmas around the world: summer and warm Christmases for the Southern Hemisphere and the tropics, and a festival of your own faith every December for non-Christian nations.
