@@ -671,3 +671,6 @@
  je_mca_legend_status_5: "Offen: Austins große Vision bis zum Ende verwirklichen.\nErledigt: Die Weihnachtsfreude hat Ein Weihnachtswunder erreicht.\nOffen: Baron Humbug besiegen oder ihn auszahlen."
  je_mca_legend_status_6: "Offen: Austins große Vision bis zum Ende verwirklichen.\nOffen: die Weihnachtsfreude auf Ein Weihnachtswunder bringen (300 Punkte).\nErledigt: Baron Humbug ist besiegt."
  je_mca_legend_status_7: "Offen: Austins große Vision bis zum Ende verwirklichen.\nOffen: die Weihnachtsfreude auf Ein Weihnachtswunder bringen (300 Punkte).\nOffen: Baron Humbug besiegen oder ihn auszahlen."
+ mca_party_cooldown_tt: "In den letzten drei Jahren keine Weihnachtsfeier"
+ mca_workshops_cooldown_tt: "Die Werkstätten des Weihnachtsmanns wurden in den letzten fünf Jahren nicht gefördert"
+ mca_decision_cheer_spent_tt: "Austin hat das schon fünfmal genossen, daher gibt es keine Weihnachtsfreude mehr"

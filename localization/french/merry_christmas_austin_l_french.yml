@@ -671,3 +671,6 @@
  je_mca_legend_status_5: "À faire : mener la grande vision d'Austin jusqu'au bout.\nFait : l'esprit de Noël a atteint Un miracle de Noël.\nÀ faire : vaincre le baron Humbug, ou le racheter."
  je_mca_legend_status_6: "À faire : mener la grande vision d'Austin jusqu'au bout.\nÀ faire : porter l'esprit de Noël jusqu'à Un miracle de Noël (300 points).\nFait : le baron Humbug est vaincu."
  je_mca_legend_status_7: "À faire : mener la grande vision d'Austin jusqu'au bout.\nÀ faire : porter l'esprit de Noël jusqu'à Un miracle de Noël (300 points).\nÀ faire : vaincre le baron Humbug, ou le racheter."
+ mca_party_cooldown_tt: "Pas de fête de Noël ces trois dernières années"
+ mca_workshops_cooldown_tt: "Les ateliers du père Noël n'ont pas été financés ces cinq dernières années"
+ mca_decision_cheer_spent_tt: "Austin en a déjà profité cinq fois, cela ne donne donc plus d'esprit de Noël"

@@ -100,7 +100,7 @@ Five growth years in a row unlocks the permanent **Economic Powerhouse** bonus. 
 ## 🎩 The Humbug Rivalry: an underdog story
 From the third Christmas onward, **Baron Grimsby Humbug**, the richest man in the country, sets out to abolish Christmas. Across three Decembers he buys up the toy factories and the newspapers, then forces a final showdown in parliament.
 - **Rally the nation:** your odds depend on your Christmas Cheer (30% with none, up to 90% at *A Christmas Miracle*), and every Humbug event shows your current chance. Lose, and he's back next year for a rematch.
-- **Buy him out:** a guaranteed win, but it costs 2% of a year's GDP and hurts your construction for two years.
+- **Buy him out:** a guaranteed end to the rivalry, but it costs 2% of a year's GDP and hurts your construction for two years, and only a win by rallying the nation earns the permanent *Baron Humbug Defeated* bonus and the big Cheer boost.
 
 ## 📖 Christmas sagas
 - **The Long Road Back:** lose a war, and the next three Christmases tell what comes after: families from the lost provinces sleeping in the railway stations, the exiles' own Christmas market, and a homecoming. You choose to rebuild, remember or reconcile, and the ending depends on what you did since: grown the economy again, made peace with the old enemy, or won victories of your own.
@@ -149,7 +149,7 @@ Christmas changes as the world modernizes. Era events unlock by year: the Christ
 The full celebration now has fewer repeated pop-ups: the festive and economic events share one slot, the cake and the snowball fight take turns, and Christmas Through the Ages skips some years. Still too many? Take the decision **Christmas Season: Highlights Only** to keep just the story events and the big systems. Switch back at any time. The Winter Economy and the Winter of Discontent run on New Year's Day instead.
 
 ## ✨ Christmas Cheer
-Most choices add Cheer, and Scrooge-ish ones take it away. At **25 / 75 / 150 / 300** Cheer you get a permanent, growing national bonus: Festive Spirit → A Jolly Nation → A Merry Nation → **A Christmas Miracle**. The higher levels raise output across the whole economy, and Cheer improves your odds against Baron Humbug.
+Most choices add Cheer, and Scrooge-ish ones take it away. At **25 / 75 / 150 / 300** Cheer you get a permanent, growing national bonus: Festive Spirit → A Jolly Nation → A Merry Nation → **A Christmas Miracle**. The higher levels raise output across the whole economy, and Cheer improves your odds against Baron Humbug. Cheer is capped at **400**, and the levels you reach are kept even if Cheer falls later.
 
 ## 🏆 The Legend of Austin Tang
 Complete a Grand Vision, reach *A Christmas Miracle* and defeat Baron Humbug to unlock the capstone event: a permanent legacy bonus and a statue in the capital. The **Legend of Austin Tang** journal entry shows which of the three you have done.
@@ -160,10 +160,12 @@ Complete a Grand Vision, reach *A Christmas Miracle* and defeat Baron Humbug to 
 | Appoint Austin, Minister of Christmas | Creates Austin Tang and starts the Grand Vision (once) |
 | Declare Christmas a National Holiday | Permanent; needs *A Jolly Nation* Cheer |
 | Austin's Underdog Spirit | While at war with a stronger country: +10% offense and defense for 6 months |
-| Throw Austin a Christmas Party | Big boost, followed by an 18-month hangover |
-| Fund Santa's Workshops | Toy-industry boom |
+| Throw Austin a Christmas Party | Big boost, followed by an 18-month hangover; once every 3 years |
+| Fund Santa's Workshops | Toy-industry boom; once every 5 years |
 | Send Christmas Greetings to the World | December only |
 | Light the National Christmas Tree | December only |
+
+The party, the workshops, the greetings and the tree each give Christmas Cheer the first 5 times you take them. After that they still give their bonus, but no more Cheer.
 | Christmas Goodwill for Reform | December only: +10% law enactment success for a year, paid for with authority (every 3 years) |
 | Christmas Season: Highlights Only / Full Celebration | Choose how many December events you get |
 
@@ -174,7 +176,7 @@ The mod's scripts, text and tools are under the MIT License (see [LICENSE](LICEN
 If something doesn't appear, check `Documents/Paradox Interactive/Victoria 3/logs/error.log` for lines containing `mca_` or `merry_christmas_austin`.
 
 ## For modders
-The six systems above are generated from readable Python files in `dev/` (`content_wishes.py`, `content_rivalry.py`, `content_cycle.py`, `content_politics.py`, `content_history.py`, `content_world.py`). Edit those, then run `python3 dev/generate.py` to rewrite the event, journal entry, modifier and localization files. The original Christmas season files are edited by hand.
+The seven systems above are generated from readable Python files in `dev/` (`content_wishes.py`, `content_rivalry.py`, `content_cycle.py`, `content_politics.py`, `content_history.py`, `content_world.py`, `content_saga.py`). Translations of their text live in `dev/translations/<language>/`, one file per system. Edit those, then run `python3 dev/generate.py` to rewrite the event, journal entry, modifier and localization files. The original Christmas season files are edited by hand.
 
 After any change, run the checks:
 
@@ -182,19 +184,16 @@ After any change, run the checks:
 python3 dev/validate.py
 ```
 
-It needs only Python 3 and finishes in a second or two. It checks for broken braces and missing file encodings, localization lines that are malformed, duplicated or missing in any language, events, modifiers, journal entries, decisions and scripted triggers or effects that are used but never defined, events whose window could open with no button, journal entries that can't end, a wish letter that could offer the same wish twice, and generated files that are out of date with `dev/`. It prints `OK, no errors.` and exits with 0 when everything passes. It doesn't replace a test in the game, so still check `error.log` after a session.
+It needs only Python 3 and finishes in a second or two. It checks for broken braces and missing file encodings, localization lines that are malformed, duplicated or missing in any language, events, modifiers, journal entries, decisions and scripted triggers or effects that are used but never defined, events whose window could open with no button, journal entries that can't end, a wish letter that could offer the same wish twice, and generated files that are out of date with `dev/`. It prints `OK, no errors.` and exits with 0 when everything passes. It doesn't replace a test in the game, so still check `error.log` after a session. Run it before every release; it passes on this version.
 
 To change a translation, edit `dev/translations/<language>/<module>_l_<language>.yml` for the seven generated systems (then run `python3 dev/generate.py`), or `localization/<language>/merry_christmas_austin_l_<language>.yml` for the original Christmas season. Keep every key, and copy every `[...]`, `$...$` and `\n` from the English line exactly; `dev/validate.py` reports any that differ. A line missing from `dev/translations/` falls back to English.
 
-## What's new in 6.6
-- **New:** **The Long Road Back**, a three-Christmas story after a lost war, with exiles from the lost provinces and an ending that depends on what you did since.
-- **New:** a second villain, **Cornelius Frostwick, the Frost King**, in a four-Christmas arc for later campaigns, with four endings.
-- **New:** **The Chronicle of Austin's Christmases**, an epilogue to each of Austin's storylines that reads back your wars, laws, economy and Humbug, with dedications your campaign has to earn.
-- **New:** **The Lean Years**, the Christmas Ledger's band for three Christmases without real growth, and a reward when they end.
-- **New:** cotton, timber and wine winter events, with shortages in a boom and gluts in a slump.
-- **New:** four Winter of Discontent crises tied to specific laws: suffrage, labor and child-labor laws, censorship and serfdom.
-- **New:** Christmas in the far north (the Polar Night, the frozen rivers), Christmas under another flag for subject nations, and Christmas in the territories you rule.
-- **New:** an 11th wish, **A School in Every Village**, for literacy.
-- **New:** three rival pushbacks that depend on whether your rival is a military, trading or colonial power, and a description in the rivalry journal entry for each decoration on your tree.
+## What's new in 6.7
+- **Fixed:** Christmas Cheer is capped at 400. The levels at 25, 75, 150 and 300 work as before.
+- **Fixed:** the Cheer decisions can no longer be repeated for steady Cheer. The party can be thrown once every 3 years and the workshops funded once every 5, and the party, workshops, greetings and tree each give Cheer only the first 5 times.
+- **Fixed:** losing a war now reliably starts Austin's reaction and the Long Road Back. The game's war-goal hook runs for the winning country, so the mod now listens for every war goal and checks whether a player was on the losing side. The Giant-Slayer check was made safe in the same way.
+- **Fixed:** a storyline that ended in an older save now gets its Chronicle the next December.
+- **Balance:** buying out Baron Humbug still ends the rivalry and counts for the Legend, but it no longer gives the permanent *Baron Humbug Defeated* bonus and gives 5 Cheer instead of 20. Rallying the nation is the way to earn them.
+- **Checked:** every strategic region the mod names (35 of them) is defined in the game's own files.
 
 Older versions are in [CHANGELOG.md](CHANGELOG.md).

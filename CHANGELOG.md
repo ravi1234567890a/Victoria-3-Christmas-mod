@@ -2,6 +2,14 @@
 
 All notable changes to Merry Christmas, Austin!, newest first. The latest version is also in the README.
 
+## 6.7
+- **Fixed:** Christmas Cheer is capped at 400. The levels at 25, 75, 150 and 300 work as before.
+- **Fixed:** the Cheer decisions can no longer be repeated for steady Cheer. The party can be thrown once every 3 years and the workshops funded once every 5, and the party, workshops, greetings and tree each give Cheer only the first 5 times.
+- **Fixed:** losing a war now reliably starts Austin's reaction and the Long Road Back. The game's war-goal hook runs for the winning country, so the mod now listens for every war goal and checks whether a player was on the losing side. The Giant-Slayer check was made safe in the same way.
+- **Fixed:** a storyline that ended in an older save now gets its Chronicle the next December.
+- **Balance:** buying out Baron Humbug still ends the rivalry and counts for the Legend, but it no longer gives the permanent *Baron Humbug Defeated* bonus and gives 5 Cheer instead of 20. Rallying the nation is the way to earn them.
+- **Checked:** every strategic region the mod names (35 of them) is defined in the game's own files.
+
 ## 6.6
 - **New:** **The Long Road Back**, a three-Christmas story after a lost war, with exiles from the lost provinces and an ending that depends on what you did since.
 - **New:** a second villain, **Cornelius Frostwick, the Frost King**, in a four-Christmas arc for later campaigns, with four endings.

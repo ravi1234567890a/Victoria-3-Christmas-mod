@@ -671,3 +671,6 @@
  je_mca_legend_status_5: "A fazer: levar a grande visão de Austin até o fim.\nFeito: o espírito natalino chegou a Um milagre de Natal.\nA fazer: derrotar o barão Humbug, ou comprá-lo."
  je_mca_legend_status_6: "A fazer: levar a grande visão de Austin até o fim.\nA fazer: elevar o espírito natalino até Um milagre de Natal (300 pontos).\nFeito: o barão Humbug foi derrotado."
  je_mca_legend_status_7: "A fazer: levar a grande visão de Austin até o fim.\nA fazer: elevar o espírito natalino até Um milagre de Natal (300 pontos).\nA fazer: derrotar o barão Humbug, ou comprá-lo."
+ mca_party_cooldown_tt: "Nenhuma festa de Natal nos últimos três anos"
+ mca_workshops_cooldown_tt: "As oficinas do Papai Noel não foram financiadas nos últimos cinco anos"
+ mca_decision_cheer_spent_tt: "Austin já aproveitou isso cinco vezes, então não dá mais espírito natalino"

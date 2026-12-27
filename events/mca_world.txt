@@ -828,14 +828,11 @@ mca_world.32 = {
 	cooldown = { months = 24 }
 	trigger = {
 		is_player = yes
-		exists = scope:target
-		scope:target = root
-		exists = scope:actor
-		NOT = { scope:actor = root }
+		exists = var:mca_last_victor
 	}
 	immediate = {
 		mca_save_austin_scope = yes
-		scope:actor = { save_scope_as = mca_victor }
+		var:mca_last_victor = { save_scope_as = mca_victor }
 		set_variable = { name = mca_lost_war_recently days = 1825 }
 	}
 	option = {

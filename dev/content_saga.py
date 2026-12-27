@@ -60,26 +60,43 @@ mca_saga_reform_laws = {
 """)
 
 # ------------------------------------------------------------ hidden: war goals and the December dispatcher
+# Root is the country that enforced the war goal and scope:target the country it was
+# enforced on (the game's own on-action doc). Older mod code assumed a scope:actor too,
+# so it is used when present. This runs for every country, so a player who loses is seen.
 m.event(1, "", "", "", [], "", hidden=True,
-        trigger="is_player = yes\nexists = scope:actor\nexists = scope:target",
-        immediate="""if = {
-	limit = { scope:actor = root }
-	if = { limit = { NOT = { has_variable = mca_wars_won } } set_variable = { name = mca_wars_won value = 0 } }
-	change_variable = { name = mca_wars_won add = 1 }
+        trigger="exists = scope:target",
+        immediate="""if = { limit = { exists = scope:actor } scope:actor = { save_scope_as = mca_winner } }
+else = { save_scope_as = mca_winner }
+if = {
+	limit = { scope:mca_winner = { is_player = yes } }
+	scope:mca_winner = {
+		if = { limit = { NOT = { has_variable = mca_wars_won } } set_variable = { name = mca_wars_won value = 0 } }
+		change_variable = { name = mca_wars_won add = 1 }
+	}
 }
 if = {
-	limit = { scope:target = root NOT = { scope:actor = root } }
-	if = { limit = { NOT = { has_variable = mca_wars_lost } } set_variable = { name = mca_wars_lost value = 0 } }
-	change_variable = { name = mca_wars_lost add = 1 }
-	if = {
-		limit = { NOT = { has_variable = mca_road_stage } NOT = { has_variable = mca_road_cooldown } }
-		set_variable = { name = mca_road_stage value = 1 }
-		set_variable = { name = mca_road_victor value = scope:actor }
+	limit = {
+		scope:target = {
+			is_player = yes
+			NOT = { this = scope:mca_winner }
+		}
+	}
+	scope:target = {
+		if = { limit = { NOT = { has_variable = mca_wars_lost } } set_variable = { name = mca_wars_lost value = 0 } }
+		change_variable = { name = mca_wars_lost add = 1 }
 		if = { limit = { NOT = { has_variable = mca_wars_won } } set_variable = { name = mca_wars_won value = 0 } }
-		set_variable = { name = mca_road_wins value = var:mca_wars_won }
+		set_variable = { name = mca_last_victor value = scope:mca_winner }
+		if = {
+			limit = { NOT = { has_variable = mca_road_stage } NOT = { has_variable = mca_road_cooldown } }
+			set_variable = { name = mca_road_stage value = 1 }
+			set_variable = { name = mca_road_victor value = scope:mca_winner }
+			set_variable = { name = mca_road_wins value = var:mca_wars_won }
+		}
+		trigger_event = { id = mca_world.32 days = 2 popup = yes }
 	}
 }""")
-m.on_actions.append("""# A war goal was enforced: count wars won and lost, and start the Long Road Back after a defeat.
+m.on_actions.append("""# Any war goal enforced anywhere: counts the player's wins and losses, starts the Long
+# Road Back and Austin's reaction after a defeat. Hooked straight onto on_wargoal_enforced.
 mca_saga_wargoal_enforced = {
 	events = {
 		mca_saga.1
@@ -95,6 +112,8 @@ if = {
 	else_if = { limit = { var:mca_road_stage = 2 } trigger_event = { id = mca_saga.11 days = 8 popup = yes } }
 	else = { trigger_event = { id = mca_saga.12 days = 8 popup = yes } }
 }
+# The Chronicle, for a storyline that ended before the Chronicle existed (older saves)
+if = { limit = { has_variable = mca_path_done NOT = { has_variable = mca_chronicle_done } } trigger_event = { id = mca_saga.40 days = 20 popup = yes } }
 # The Frost King: for campaigns that have outlived Baron Humbug
 if = {
 	limit = {

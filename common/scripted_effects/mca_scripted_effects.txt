@@ -3,10 +3,13 @@
 	if = { limit = { NOT = { has_variable = mca_christmases } } set_variable = { name = mca_christmases value = 0 } }
 }
 
-# Moves the nation up to the highest Cheer tier it has reached. Tiers never go down.
+# Caps Christmas Cheer, then moves the nation up to the highest Cheer tier it has reached. Tiers never go down.
 # Reaching a tier also marks every lower tier as reached, so a big jump can never
 # be followed by a "promotion" back to a lower tier.
 mca_update_cheer_tier = {
+	# Christmas Cheer runs from 0 to 400. Tiers only use 25, 75, 150 and 300, so the cap
+	# leaves room above A Christmas Miracle but stops the number growing for ever.
+	clamp_variable = { name = mca_cheer min = 0 max = 400 }
 	if = {
 		limit = { var:mca_cheer >= 300 NOT = { has_variable = mca_tier_4 } }
 		set_variable = mca_tier_4

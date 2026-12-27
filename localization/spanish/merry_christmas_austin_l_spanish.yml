@@ -671,3 +671,6 @@
  je_mca_legend_status_5: "Pendiente: llevar la gran visión de Austin hasta el final.\nHecho: el espíritu navideño ha llegado a Un milagro de Navidad.\nPendiente: derrotar al barón Humbug, o comprar su retirada."
  je_mca_legend_status_6: "Pendiente: llevar la gran visión de Austin hasta el final.\nPendiente: subir el espíritu navideño hasta Un milagro de Navidad (300 puntos).\nHecho: el barón Humbug ha sido derrotado."
  je_mca_legend_status_7: "Pendiente: llevar la gran visión de Austin hasta el final.\nPendiente: subir el espíritu navideño hasta Un milagro de Navidad (300 puntos).\nPendiente: derrotar al barón Humbug, o comprar su retirada."
+ mca_party_cooldown_tt: "Ninguna fiesta de Navidad en los últimos tres años"
+ mca_workshops_cooldown_tt: "Los talleres de Papá Noel no se han financiado en los últimos cinco años"
+ mca_decision_cheer_spent_tt: "Austin ya lo ha disfrutado cinco veces, así que no da más espíritu navideño"

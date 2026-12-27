@@ -671,3 +671,6 @@
  je_mca_legend_status_5: "Do zrobienia: doprowadzić wielką wizję Austina do końca.\nZrobione: świąteczna radość osiągnęła Bożonarodzeniowy cud.\nDo zrobienia: pokonać barona Humbuga albo go wykupić."
  je_mca_legend_status_6: "Do zrobienia: doprowadzić wielką wizję Austina do końca.\nDo zrobienia: podnieść świąteczną radość do Bożonarodzeniowego cudu (300 punktów).\nZrobione: baron Humbug jest pokonany."
  je_mca_legend_status_7: "Do zrobienia: doprowadzić wielką wizję Austina do końca.\nDo zrobienia: podnieść świąteczną radość do Bożonarodzeniowego cudu (300 punktów).\nDo zrobienia: pokonać barona Humbuga albo go wykupić."
+ mca_party_cooldown_tt: "Brak przyjęcia świątecznego w ciągu ostatnich trzech lat"
+ mca_workshops_cooldown_tt: "Warsztaty Świętego Mikołaja nie były finansowane w ciągu ostatnich pięciu lat"
+ mca_decision_cheer_spent_tt: "Austin cieszył się tym już pięć razy, więc nie daje to już świątecznej radości"

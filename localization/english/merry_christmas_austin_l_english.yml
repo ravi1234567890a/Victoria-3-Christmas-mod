@@ -671,3 +671,6 @@
  je_mca_legend_status_5: "To do: see Austin's Grand Vision through to the end.\nDone: Christmas Cheer has reached A Christmas Miracle.\nTo do: beat Baron Humbug, or buy him off."
  je_mca_legend_status_6: "To do: see Austin's Grand Vision through to the end.\nTo do: raise Christmas Cheer to A Christmas Miracle (300 Cheer).\nDone: Baron Humbug is beaten."
  je_mca_legend_status_7: "To do: see Austin's Grand Vision through to the end.\nTo do: raise Christmas Cheer to A Christmas Miracle (300 Cheer).\nTo do: beat Baron Humbug, or buy him off."
+ mca_party_cooldown_tt: "No Christmas party in the last three years"
+ mca_workshops_cooldown_tt: "Santa's Workshops were not funded in the last five years"
+ mca_decision_cheer_spent_tt: "Austin has enjoyed this five times already, so it gives no more Christmas Cheer"

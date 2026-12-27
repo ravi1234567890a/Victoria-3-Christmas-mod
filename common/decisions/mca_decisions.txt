@@ -5,11 +5,22 @@
 	possible = {
 		NOT = { has_modifier = mca_party_hangover }
 		NOT = { has_modifier = mca_christmas_party }
+		custom_tooltip = {
+			text = mca_party_cooldown_tt
+			NOT = { has_variable = mca_party_cooldown }
+		}
 	}
 	when_taken = {
 		add_modifier = { name = mca_christmas_party months = 6 }
 		add_modifier = { name = mca_party_hangover months = 18 }
-		mca_cheer_10 = yes
+		set_variable = { name = mca_party_cooldown value = yes days = 1095 }
+		if = { limit = { NOT = { has_variable = mca_dc_party } } set_variable = { name = mca_dc_party value = 0 } }
+		if = {
+			limit = { var:mca_dc_party < 5 }
+			mca_cheer_10 = yes
+			change_variable = { name = mca_dc_party add = 1 }
+		}
+		else = { custom_tooltip = mca_decision_cheer_spent_tt }
 	}
 	ai_chance = {
 		value = 0
@@ -61,10 +72,21 @@ mca_fund_santas_workshops = {
 	}
 	possible = {
 		NOT = { has_modifier = mca_santas_workshops }
+		custom_tooltip = {
+			text = mca_workshops_cooldown_tt
+			NOT = { has_variable = mca_workshops_cooldown }
+		}
 	}
 	when_taken = {
 		add_modifier = { name = mca_santas_workshops months = 24 }
-		mca_cheer_5 = yes
+		set_variable = { name = mca_workshops_cooldown value = yes days = 1825 }
+		if = { limit = { NOT = { has_variable = mca_dc_workshops } } set_variable = { name = mca_dc_workshops value = 0 } }
+		if = {
+			limit = { var:mca_dc_workshops < 5 }
+			mca_cheer_5 = yes
+			change_variable = { name = mca_dc_workshops add = 1 }
+		}
+		else = { custom_tooltip = mca_decision_cheer_spent_tt }
 	}
 	ai_chance = {
 		value = 0
@@ -81,7 +103,13 @@ mca_send_christmas_greetings = {
 	}
 	when_taken = {
 		add_modifier = { name = mca_christmas_greetings months = 11 }
-		mca_cheer_5 = yes
+		if = { limit = { NOT = { has_variable = mca_dc_greetings } } set_variable = { name = mca_dc_greetings value = 0 } }
+		if = {
+			limit = { var:mca_dc_greetings < 5 }
+			mca_cheer_5 = yes
+			change_variable = { name = mca_dc_greetings add = 1 }
+		}
+		else = { custom_tooltip = mca_decision_cheer_spent_tt }
 	}
 	ai_chance = {
 		value = 0
@@ -98,7 +126,13 @@ mca_light_national_tree = {
 	}
 	when_taken = {
 		add_modifier = { name = mca_national_tree months = 2 }
-		mca_cheer_5 = yes
+		if = { limit = { NOT = { has_variable = mca_dc_tree } } set_variable = { name = mca_dc_tree value = 0 } }
+		if = {
+			limit = { var:mca_dc_tree < 5 }
+			mca_cheer_5 = yes
+			change_variable = { name = mca_dc_tree add = 1 }
+		}
+		else = { custom_tooltip = mca_decision_cheer_spent_tt }
 	}
 	ai_chance = {
 		value = 0

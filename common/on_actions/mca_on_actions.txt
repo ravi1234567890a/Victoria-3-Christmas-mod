@@ -10,7 +10,7 @@ on_yearly_pulse_country = {
 }
 
 on_wargoal_enforced = {
-	on_actions = { mca_wargoal_enforced }
+	on_actions = { mca_wargoal_enforced mca_saga_wargoal_enforced }
 }
 
 # Checked once a month for every country; human players only
@@ -24,17 +24,14 @@ mca_monthly_pulse = {
 	}
 }
 
-# A war goal was enforced. Root is a country; scope:actor enforced it on scope:target.
+# A war goal was enforced. Root is the country that enforced it, on scope:target.
+# (mca_saga_wargoal_enforced runs for every country, so a player who loses is seen too.)
 mca_wargoal_enforced = {
 	trigger = {
 		is_player = yes
 	}
 	events = {
 		merry_christmas_austin.120   # Giant-Slayer: we beat a stronger country
-	}
-	on_actions = {
-		mca_world_wargoal_enforced   # Austin after a defeat (we were the target)
-		mca_saga_wargoal_enforced    # counts wars won and lost; starts the Long Road Back
 	}
 }
 

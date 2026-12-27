@@ -2048,9 +2048,10 @@ merry_christmas_austin.102 = {
 	}
 	option = {
 		name = merry_christmas_austin.102.b
-		add_modifier = { name = mca_humbug_defeated }
+		# A bought win ends the rivalry, but only a win won by rallying the nation
+		# earns the permanent Baron Humbug Defeated bonus and the big Cheer boost.
 		set_variable = mca_humbug_done
-		mca_cheer_20 = yes
+		mca_cheer_5 = yes
 		add_modifier = { name = mca_humbug_buyout months = 24 }
 		add_treasury = { value = mca_two_percent_of_gdp multiply = -1 }
 	}
@@ -2451,8 +2452,10 @@ merry_christmas_austin.120 = {
 	cooldown = { months = 12 }
 	trigger = {
 		is_player = yes
-		exists = scope:actor
-		scope:actor = root
+		OR = {
+			NOT = { exists = scope:actor }
+			scope:actor = root
+		}
 		exists = scope:target
 		NOT = { scope:target = root }
 		scope:target = {

@@ -363,17 +363,8 @@ m.event(32, "Austin After the Defeat",
         [dict(text="Learn every lesson of the war.", effect="add_modifier = { name = mca_toast_lessons months = 36 }"),
          dict(text="Stand with Austin and the nation.", effect="add_modifier = { name = mca_defeat_resolve months = 36 }")],
         "middleeast_battlefield_trenches", icon="event_military.dds", portrait=True,
-        trigger="is_player = yes\nexists = scope:target\nscope:target = root\nexists = scope:actor\nNOT = { scope:actor = root }",
-        immediate="scope:actor = { save_scope_as = mca_victor }\nset_variable = { name = mca_lost_war_recently days = 1825 }",
+        trigger="is_player = yes\nexists = var:mca_last_victor",
+        immediate="var:mca_last_victor = { save_scope_as = mca_victor }\nset_variable = { name = mca_lost_war_recently days = 1825 }",
         extra="cooldown = { months = 24 }")
 
-m.on_actions.append("""# A war goal was enforced against us: Austin reacts.
-mca_world_wargoal_enforced = {
-	trigger = {
-		is_player = yes
-	}
-	events = {
-		mca_world.32
-	}
-}
-""")
+

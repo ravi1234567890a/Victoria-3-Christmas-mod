@@ -671,3 +671,6 @@
  je_mca_legend_status_5: "Yapılacak: Austin'in büyük vizyonunu sonuna kadar götür.\nTamam: Noel Neşesi, Bir Noel Mucizesi seviyesine ulaştı.\nYapılacak: Baron Humbug'u yen ya da onu satın al."
  je_mca_legend_status_6: "Yapılacak: Austin'in büyük vizyonunu sonuna kadar götür.\nYapılacak: Noel Neşesini Bir Noel Mucizesi seviyesine çıkar (300 puan).\nTamam: Baron Humbug yenildi."
  je_mca_legend_status_7: "Yapılacak: Austin'in büyük vizyonunu sonuna kadar götür.\nYapılacak: Noel Neşesini Bir Noel Mucizesi seviyesine çıkar (300 puan).\nYapılacak: Baron Humbug'u yen ya da onu satın al."
+ mca_party_cooldown_tt: "Son üç yılda Noel partisi verilmedi"
+ mca_workshops_cooldown_tt: "Noel Baba'nın Atölyeleri son beş yılda desteklenmedi"
+ mca_decision_cheer_spent_tt: "Austin bunun keyfini zaten beş kez çıkardı, bu yüzden artık Noel Neşesi vermiyor"
