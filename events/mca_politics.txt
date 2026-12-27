@@ -28,6 +28,7 @@ mca_winter.10 = {
 	}
 	option = {
 		name = mca_winter.10.b
+		custom_tooltip = mca_sum_cm10_lm5
 		add_modifier = { name = mca_winter_strike_broken months = 24 }
 		if = { limit = { exists = ig:ig_trade_unions } ig:ig_trade_unions = { add_modifier = { name = mca_ig_furious months = 24 } } }
 		if = { limit = { exists = ig:ig_industrialists } ig:ig_industrialists = { add_modifier = { name = mca_ig_pleased months = 24 } } }
@@ -35,6 +36,7 @@ mca_winter.10 = {
 	}
 	option = {
 		name = mca_winter.10.c
+		custom_tooltip = mca_sum_am25
 		add_modifier = { name = mca_winter_mediation months = 12 }
 	}
 }
@@ -72,6 +74,7 @@ mca_winter.11 = {
 	option = {
 		name = mca_winter.11.a
 		default_option = yes
+		custom_tooltip = mca_sum_l5
 		add_modifier = { name = mca_winter_scandal_purged months = 24 }
 	}
 	option = {
@@ -100,11 +103,13 @@ mca_winter.12 = {
 	option = {
 		name = mca_winter.12.a
 		default_option = yes
+		custom_tooltip = mca_sum_lm5
 		add_law_progress = 0.15
 		add_modifier = { name = mca_winter_snow_vote months = 12 }
 	}
 	option = {
 		name = mca_winter.12.b
+		custom_tooltip = mca_sum_l5
 		add_law_progress = -0.05
 		add_modifier = { name = mca_winter_fair_vote months = 12 }
 	}
@@ -147,6 +152,7 @@ mca_winter.13 = {
 	}
 	option = {
 		name = mca_winter.13.b
+		custom_tooltip = mca_sum_a25
 		add_modifier = { name = mca_winter_no_pardon months = 12 }
 		if = { limit = { exists = ig:ig_intelligentsia } ig:ig_intelligentsia = { add_modifier = { name = mca_ig_displeased months = 24 } } }
 	}
@@ -175,12 +181,14 @@ mca_winter.14 = {
 	option = {
 		name = mca_winter.14.a
 		default_option = yes
+		custom_tooltip = mca_sum_t05
 		add_treasury = mca_winter_cost_half
 		add_modifier = { name = mca_winter_officer_pay months = 36 }
 		if = { limit = { exists = ig:ig_armed_forces } ig:ig_armed_forces = { add_modifier = { name = mca_ig_pleased months = 24 } } }
 	}
 	option = {
 		name = mca_winter.14.b
+		custom_tooltip = mca_sum_a25
 		add_modifier = { name = mca_winter_officers_rebuked months = 12 }
 		if = { limit = { exists = ig:ig_armed_forces } ig:ig_armed_forces = { add_modifier = { name = mca_ig_displeased months = 24 } } }
 	}
@@ -205,6 +213,7 @@ mca_winter.15 = {
 	option = {
 		name = mca_winter.15.a
 		default_option = yes
+		custom_tooltip = mca_sum_l5
 		add_modifier = { name = mca_winter_holy_christmas months = 36 }
 		if = { limit = { exists = ig:ig_devout } ig:ig_devout = { add_modifier = { name = mca_ig_pleased months = 24 } } }
 		if = { limit = { exists = ig:ig_petty_bourgeoisie } ig:ig_petty_bourgeoisie = { add_modifier = { name = mca_ig_displeased months = 24 } } }
@@ -241,6 +250,7 @@ mca_winter.16 = {
 	option = {
 		name = mca_winter.16.a
 		default_option = yes
+		custom_tooltip = mca_sum_t05
 		add_treasury = mca_winter_cost_half
 		add_law_progress = 0.1
 		if = { limit = { exists = ig:ig_landowners } ig:ig_landowners = { add_modifier = { name = mca_ig_pleased months = 24 } } }
@@ -276,11 +286,13 @@ mca_winter.17 = {
 	option = {
 		name = mca_winter.17.a
 		default_option = yes
+		custom_tooltip = mca_sum_a25_lm3
 		add_modifier = { name = mca_winter_censored months = 24 }
 		if = { limit = { exists = ig:ig_intelligentsia } ig:ig_intelligentsia = { add_modifier = { name = mca_ig_furious months = 24 } } }
 	}
 	option = {
 		name = mca_winter.17.b
+		custom_tooltip = mca_sum_c10_l5
 		add_modifier = { name = mca_winter_good_humor months = 24 }
 		mca_cheer_10 = yes
 	}
@@ -311,11 +323,13 @@ mca_winter.18 = {
 	}
 	option = {
 		name = mca_winter.18.b
+		custom_tooltip = mca_sum_lm5
 		add_modifier = { name = mca_winter_riots_put_down months = 24 }
 		if = { limit = { exists = ig:ig_trade_unions } ig:ig_trade_unions = { add_modifier = { name = mca_ig_displeased months = 24 } } }
 	}
 	option = {
 		name = mca_winter.18.c
+		custom_tooltip = mca_sum_t1
 		add_treasury = mca_winter_cost_one
 		add_modifier = { name = mca_cycle_soup months = 12 }
 	}
@@ -341,6 +355,7 @@ mca_winter.19 = {
 	option = {
 		name = mca_winter.19.a
 		default_option = yes
+		custom_tooltip = mca_sum_t05
 		add_treasury = mca_winter_cost_half
 		add_modifier = { name = mca_winter_rural_roads months = 60 }
 		if = { limit = { exists = ig:ig_rural_folk } ig:ig_rural_folk = { add_modifier = { name = mca_ig_pleased months = 24 } } }
@@ -369,6 +384,7 @@ mca_winter.20 = {
 	option = {
 		name = mca_winter.20.a
 		default_option = yes
+		custom_tooltip = mca_sum_c15_t05
 		add_treasury = mca_winter_cost_half
 		add_modifier = { name = mca_winter_austin_budget months = 12 }
 		mca_cheer_15 = yes
@@ -404,6 +420,7 @@ mca_winter.21 = {
 	option = {
 		name = mca_winter.21.a
 		default_option = yes
+		custom_tooltip = mca_sum_c10_l5
 		add_law_progress = 0.1
 		add_modifier = { name = mca_winter_lantern_march months = 24 }
 		if = { limit = { exists = ig:ig_intelligentsia } ig:ig_intelligentsia = { add_modifier = { name = mca_ig_pleased months = 24 } } }
@@ -412,6 +429,7 @@ mca_winter.21 = {
 	}
 	option = {
 		name = mca_winter.21.b
+		custom_tooltip = mca_sum_a25_lm5
 		add_law_progress = -0.1
 		add_modifier = { name = mca_winter_march_dispersed months = 24 }
 		if = { limit = { exists = ig:ig_intelligentsia } ig:ig_intelligentsia = { add_modifier = { name = mca_ig_furious months = 24 } } }
@@ -444,6 +462,7 @@ mca_winter.22 = {
 	option = {
 		name = mca_winter.22.a
 		default_option = yes
+		custom_tooltip = mca_sum_c10_l5
 		add_law_progress = 0.1
 		add_modifier = { name = mca_winter_mill_children months = 24 }
 		if = { limit = { exists = ig:ig_trade_unions } ig:ig_trade_unions = { add_modifier = { name = mca_ig_pleased months = 24 } } }
@@ -452,6 +471,7 @@ mca_winter.22 = {
 	}
 	option = {
 		name = mca_winter.22.b
+		custom_tooltip = mca_sum_t05
 		add_treasury = mca_winter_cost_half
 		add_law_progress = 0.05
 		if = { limit = { exists = ig:ig_industrialists } ig:ig_industrialists = { add_modifier = { name = mca_ig_pleased months = 24 } } }
@@ -483,12 +503,14 @@ mca_winter.23 = {
 	option = {
 		name = mca_winter.23.a
 		default_option = yes
+		custom_tooltip = mca_sum_c10_am25_l5
 		add_modifier = { name = mca_winter_carol_allowed months = 24 }
 		if = { limit = { exists = ig:ig_intelligentsia } ig:ig_intelligentsia = { add_modifier = { name = mca_ig_pleased months = 24 } } }
 		mca_cheer_10 = yes
 	}
 	option = {
 		name = mca_winter.23.b
+		custom_tooltip = mca_sum_a25
 		add_modifier = { name = mca_winter_carol_banned months = 24 }
 		if = { limit = { exists = ig:ig_intelligentsia } ig:ig_intelligentsia = { add_modifier = { name = mca_ig_furious months = 24 } } }
 		if = { limit = { exists = ig:ig_devout } ig:ig_devout = { add_modifier = { name = mca_ig_displeased months = 24 } } }
@@ -513,6 +535,7 @@ mca_winter.24 = {
 	option = {
 		name = mca_winter.24.a
 		default_option = yes
+		custom_tooltip = mca_sum_c10_l3
 		add_modifier = { name = mca_winter_serfs_feast months = 36 }
 		if = { limit = { exists = ig:ig_rural_folk } ig:ig_rural_folk = { add_modifier = { name = mca_ig_pleased months = 24 } } }
 		if = { limit = { exists = ig:ig_landowners } ig:ig_landowners = { add_modifier = { name = mca_ig_displeased months = 24 } } }

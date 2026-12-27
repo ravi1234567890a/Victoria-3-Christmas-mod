@@ -129,12 +129,7 @@ if = {
 	else_if = { limit = { var:mca_frost_stage = 2 } trigger_event = { id = mca_saga.22 days = 13 popup = yes } }
 	else = { trigger_event = { id = mca_saga.23 days = 13 popup = yes } }
 }
-# The far north
-random_list = {
-	50 = { }
-	25 = { trigger = { mca_polar_christmas = yes } trigger_event = { id = mca_saga.70 days = 11 popup = yes } }
-	25 = { trigger = { mca_polar_christmas = yes } trigger_event = { id = mca_saga.71 days = 11 popup = yes } }
-}
+# (The far north's events now share the festive slot on day 3 of the December event.)
 # Under another flag, and in the territories we rule
 if = { limit = { is_subject = yes } random = { chance = 40 trigger_event = { id = mca_saga.60 days = 19 popup = yes } } }
 if = { limit = { any_scope_state = { is_incorporated = no } } random = { chance = 35 trigger_event = { id = mca_saga.61 days = 19 popup = yes } } }""")
@@ -185,12 +180,12 @@ PEACE = "has_variable = mca_road_path\nvar:mca_road_path = 3\nis_at_war = no"
 m.event(12, "Home for Christmas",
         "",
         "\"The road back was long. It was ours.\"",
-        [dict(text="We rebuilt, and we did it ourselves.", trigger=REBUILT, effect="add_modifier = { name = mca_road_end_rebuilt months = 120 }\nmca_cheer_15 = yes"),
-         dict(text="The war is over on both sides of the border.", trigger=PEACE, effect="add_modifier = { name = mca_road_end_peace months = 120 }\nmca_cheer_15 = yes"),
-         dict(text="We have won our own victories since then.", trigger=WON_SINCE, effect="add_modifier = { name = mca_road_end_score months = 120 }\nmca_cheer_10 = yes"),
-         dict(default=True, text="We are still healing, and that is all right.", effect="add_modifier = { name = mca_road_end_healing months = 60 }\nmca_cheer_10 = yes")],
+        [dict(text="We rebuilt, and we did it ourselves.", trigger=REBUILT, effect="set_variable = mca_road_ended\nadd_modifier = { name = mca_road_end_rebuilt months = 120 }\nmca_cheer_15 = yes"),
+         dict(text="The war is over on both sides of the border.", trigger=PEACE, effect="set_variable = mca_road_ended\nadd_modifier = { name = mca_road_end_peace months = 120 }\nmca_cheer_15 = yes"),
+         dict(text="We have won our own victories since then.", trigger=WON_SINCE, effect="set_variable = mca_road_ended\nadd_modifier = { name = mca_road_end_score months = 120 }\nmca_cheer_10 = yes"),
+         dict(default=True, text="We are still healing, and that is all right.", effect="set_variable = mca_road_ended\nadd_modifier = { name = mca_road_end_healing months = 60 }\nmca_cheer_10 = yes")],
         "unspecific_world_fair", icon="event_default.dds", portrait=True,
-        trigger="is_player = yes\nhas_variable = mca_road_stage", immediate=SAVE_V,
+        trigger="is_player = yes\nhas_variable = mca_road_stage", immediate=SAVE_V, album=("option", "end"),
         descs=[(REBUILT, "Three Christmases after the defeat, the Treasury reports that the economy is bigger than it was before the war. The new workshops are busy, the exiles have work, and this year the soldiers who came home are marching in the Christmas parade instead of standing in the bread queues.\n\nAustin says the nation has come home at last, and asks how it should remember the road."),
                (PEACE, "Three Christmases after the defeat, a crate has arrived at the palace from the old enemy: a Christmas tree from their mountains, with a card signed by their own war veterans. Our veterans have sent one back.\n\nAustin says the nation has come home at last, and asks how it should remember the road."),
                (WON_SINCE, "Three Christmases after the defeat, the newspapers are full of our own victories. The flags that came down after the war are flying again, and the soldiers in this year's Christmas parade are wearing new medals.\n\nAustin says the nation has come home at last, and asks how it should remember the road."),
@@ -247,13 +242,13 @@ MIDDLE = "var:mca_frost_score >= 2"
 m.event(23, "The Reckoning of the Frost King",
         "",
         "\"Even a Frost King melts in the end.\"",
-        [dict(text="Break up his trusts.", trigger=STRONG, effect="add_modifier = { name = mca_frost_broken months = 240 }\nmca_cheer_20 = yes\n" + ig("ig_industrialists", "displeased")),
-         dict(text="Offer him a second chance, if he pays for it.", trigger=STRONG, effect="add_modifier = { name = mca_frost_redeemed months = 240 }\nmca_cheer_20 = yes"),
-         dict(text="Sign the Christmas Compact.", trigger=f"NOT = {{ {STRONG} }}\n{MIDDLE}", effect="add_modifier = { name = mca_frost_compact months = 120 }\nmca_cheer_10 = yes"),
-         dict(text="He has won this round.", trigger=f"NOT = {{ {MIDDLE} }}", effect="add_modifier = { name = mca_frost_grip months = 120 }"),
-         dict(text="Austin will not let it end like this.", trigger=f"NOT = {{ {MIDDLE} }}", effect="add_treasury = mca_saga_cost_one\nadd_modifier = { name = mca_frost_compact months = 60 }\nmca_cheer_5 = yes")],
+        [dict(text="Break up his trusts.", trigger=STRONG, effect="set_variable = { name = mca_frost_end value = 1 }\nadd_modifier = { name = mca_frost_broken months = 240 }\nmca_cheer_20 = yes\n" + ig("ig_industrialists", "displeased")),
+         dict(text="Offer him a second chance, if he pays for it.", trigger=STRONG, effect="set_variable = { name = mca_frost_end value = 2 }\nadd_modifier = { name = mca_frost_redeemed months = 240 }\nmca_cheer_20 = yes"),
+         dict(text="Sign the Christmas Compact.", trigger=f"NOT = {{ {STRONG} }}\n{MIDDLE}", effect="set_variable = { name = mca_frost_end value = 3 }\nadd_modifier = { name = mca_frost_compact months = 120 }\nmca_cheer_10 = yes"),
+         dict(text="He has won this round.", trigger=f"NOT = {{ {MIDDLE} }}", effect="set_variable = { name = mca_frost_end value = 4 }\nadd_modifier = { name = mca_frost_grip months = 120 }"),
+         dict(text="Austin will not let it end like this.", trigger=f"NOT = {{ {MIDDLE} }}", effect="set_variable = { name = mca_frost_end value = 3 }\nadd_treasury = mca_saga_cost_one\nadd_modifier = { name = mca_frost_compact months = 60 }\nmca_cheer_5 = yes")],
         "unspecific_signed_contract", icon="event_scales.dds", portrait=True,
-        trigger="is_player = yes\nhas_variable = mca_frost_stage",
+        trigger="is_player = yes\nhas_variable = mca_frost_stage", album=("option", "end"),
         descs=[(STRONG, f"It is over for the Frost King. Every time {F} tried to buy Christmas, the nation stood in his way, and now his banks are calling in his loans. He has come to the palace in person, hat in hand, to ask what the government means to do with him.\n\nAustin, who has waited four Christmases for this, has offered him a mince pie."),
                (MIDDLE, f"Four Christmases after he arrived, {F} has asked for peace. He still owns the toy factories, but the government has stopped him from owning everything else, and he is tired of fighting. He proposes a Christmas Compact: he keeps his business and keeps his prices fair, and both sides stop calling each other names in the newspapers.\n\nAustin thinks it is the best deal on offer."),
                (None, f"Four Christmases after he arrived, {F} owns Christmas in [ROOT.GetCountry.GetName]. His name is on the tree in the capital, on the lights, on every present. He has sent Austin a Frostwick box with a Frostwick scarf in it.\n\nAustin has not opened it. He says there is still one thing the government can do.")],
@@ -358,7 +353,7 @@ m.event(40, "The Chronicle of Austin's Christmases",
          dict(default=True, text="To everyone.", effect="add_modifier = { name = mca_chron_everyone months = 600 }\nmca_cheer_10 = yes")],
         "europenorthamerica_art_gallery", icon="event_newspaper.dds", portrait=True,
         trigger="is_player = yes\nhas_variable = mca_path_done\nNOT = { has_variable = mca_chronicle_done }",
-        immediate="set_variable = mca_chronicle_done")
+        immediate="set_variable = mca_chronicle_done", album=("option", "chron"))
 
 # ------------------------------------------------------------ The Lean Years (the Ledger's fifth band)
 m.mod("mca_lean_plan", "The Christmas Plan for Industry", "The government is spending its way out of the lean years.", "modifier_gear_positive.dds", country_construction_add=15)
@@ -415,7 +410,7 @@ m.event(70, "The Polar Night",
          dict(text="Lamps, so the schools can stay open.", effect="add_treasury = mca_saga_cost_half\nadd_modifier = { name = mca_polar_lamps months = 24 }"),
          dict(text="Join the procession, and keep the candles burning.", effect="mca_cheer_15 = yes")],
         "europenorthamerica_springtime_of_nations", icon="event_default.dds", portrait=True,
-        trigger="is_player = yes\nmca_polar_christmas = yes", extra="cooldown = { months = 24 }")
+        trigger="is_player = yes\nmca_polar_christmas = yes", immediate="set_variable = { name = mca_polar_seen days = 700 }", album=("event", "local"))
 
 m.mod("mca_polar_winter_roads", "The Winter Roads", "The frozen rivers have been marked out as roads, and the sleigh trade runs all winter.", "modifier_gear_positive.dds", state_infrastructure_add=2)
 m.mod("mca_polar_ice_fair", "The Great Ice Fair", "A Christmas fair on the frozen river draws traders from the whole north.", "modifier_coins_positive.dds", country_prestige_add=10, goods_output_groceries_mult=0.03)
@@ -425,4 +420,4 @@ m.event(71, "The Rivers Have Frozen",
         [dict(text="Mark the winter roads and keep them safe.", effect="add_treasury = mca_saga_cost_half\nadd_modifier = { name = mca_polar_winter_roads months = 24 }\n" + ig("ig_petty_bourgeoisie")),
          dict(text="Hold a great Christmas fair on the ice.", effect="add_modifier = { name = mca_polar_ice_fair months = 12 }\nmca_cheer_10 = yes")],
         "unspecific_steam_ship", icon="event_trade.dds",
-        trigger="is_player = yes\nmca_polar_christmas = yes", extra="cooldown = { months = 24 }")
+        trigger="is_player = yes\nmca_polar_christmas = yes", immediate="set_variable = { name = mca_polar_seen days = 700 }", album=("event", "local"))

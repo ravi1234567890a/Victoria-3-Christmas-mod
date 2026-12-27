@@ -10,6 +10,7 @@
 * Austin reacts to the player: a new ruler, the nation's war record and its
   place in the world each get a word from him every December.
 """
+import re
 from mcalib import Module
 
 m = Module("mca_world", "mca_world")
@@ -216,7 +217,7 @@ for f in FEST:
         opts.append(dict(text=text, effect=f"add_modifier = {{ name = {mk} months = 12 }}\nmca_cheer_10 = yes"))
     m.event(f["n"], f["title"], "", f["flavor"], opts, f["video"], icon="event_default.dds",
             trigger=f"is_player = yes\nmca_faith_{f['key']} = yes", portrait=True,
-            descs=[("has_variable = mca_fest_alt", FEST_ALT[f["key"]]), (None, f["desc"])])
+            descs=[("has_variable = mca_fest_alt", FEST_ALT[f["key"]]), (None, f["desc"])], album=("event", "local"))
 
 # Hidden: picks this December's festival for a country whose faith is not Christian.
 m.event(9, "", "", "", [], "", hidden=True,
@@ -236,7 +237,7 @@ m.event(20, "The Christmas Heatwave",
         [dict(text="Awnings, ice and cold drinks in every square.", effect="add_modifier = { name = mca_heatwave_shade months = 6 }\nmca_cheer_10 = yes"),
          dict(text="Close the offices. Everyone to the seaside!", effect="add_modifier = { name = mca_heatwave_holiday months = 6 }\nmca_cheer_10 = yes")],
         "unspecific_ruler_speaking_to_people", icon="event_default.dds",
-        trigger="is_player = yes\nmca_warm_christmas = yes")
+        trigger="is_player = yes\nmca_warm_christmas = yes", album=("event", "fest"))
 
 m.mod("mca_water_fight_champion", "Water Fight Champions", "Austin led the nation to a soaking victory in the Great Christmas Water Fight.",
       "modifier_flag_positive.dds", country_prestige_add=10, unit_morale_recovery_mult=0.05)
@@ -248,7 +249,7 @@ m.event(21, "The Great Christmas Water Fight",
         [dict(text="Charge! Fight alongside Austin!", effect="add_modifier = { name = mca_water_fight_champion months = 12 }\nmca_cheer_10 = yes"),
          dict(text="Call a truce and take the whole capital to the beach for a picnic.", effect="add_modifier = { name = mca_beach_picnic months = 6 }\nmca_cheer_10 = yes")],
         "unspecific_military_parade", icon="event_default.dds",
-        trigger="is_player = yes\nmca_warm_christmas = yes")
+        trigger="is_player = yes\nmca_warm_christmas = yes", album=("event", "fest"))
 
 # ------------------------------------------------------------------ Austin meets the ruler
 RULER = "[SCOPE.sCharacter('mca_ruler').GetFullName]"
@@ -260,9 +261,9 @@ m.mod("mca_austin_ruler_tension", "Austin Keeps His Distance", "Austin and our r
       "modifier_flag_positive.dds", country_authority_add=25)
 m.event(30, "Austin Meets the Ruler",
         "", "\"Every ruler should have one friend who tells them the truth.\"",
-        [dict(text="Austin offers his friendship.", effect="add_modifier = { name = mca_austin_ruler_friends months = 60 }\nmca_cheer_5 = yes"),
-         dict(text="Austin offers advice on the economy.", effect="add_modifier = { name = mca_austin_ruler_advice months = 60 }"),
-         dict(text="Austin keeps a respectful distance.", effect="add_modifier = { name = mca_austin_ruler_tension months = 36 }")],
+        [dict(text="Austin offers his friendship.", effect="set_variable = { name = mca_ruler_choice value = 1 }\nadd_modifier = { name = mca_austin_ruler_friends months = 60 }\nmca_cheer_5 = yes"),
+         dict(text="Austin offers advice on the economy.", effect="set_variable = { name = mca_ruler_choice value = 2 }\nadd_modifier = { name = mca_austin_ruler_advice months = 60 }"),
+         dict(text="Austin keeps a respectful distance.", effect="set_variable = { name = mca_ruler_choice value = 3 }\nadd_modifier = { name = mca_austin_ruler_tension months = 36 }")],
         "unspecific_ruler_speaking_to_people", icon="event_election.dds", portrait=True,
         trigger="is_player = yes\nexists = ruler",
         immediate="ruler = { save_scope_as = mca_ruler }\nset_variable = { name = mca_last_ruler value = ruler }",
@@ -314,7 +315,8 @@ m.event(31, "Austin's Christmas Toast",
          dict(text="Back to work, all of us.", trigger="has_variable = mca_gdp_growth\nvar:mca_gdp_growth < 0",
               effect="add_modifier = { name = mca_toast_rebuild months = 12 }")],
         "middleeast_upperclass_party", icon="event_default.dds", portrait=True,
-        immediate="if = { limit = { has_variable = mca_toast_alt } remove_variable = mca_toast_alt }\nelse = { set_variable = mca_toast_alt }",
+        immediate="if = { limit = { has_variable = mca_toast_alt } remove_variable = mca_toast_alt }\nelse = { set_variable = mca_toast_alt }\nmca_memory_next = yes",
+        album=("option", "toast"),
         descs=[
             ("mca_at_war_with_stronger_foe = yes",
              "At the end of the Christmas dinner, Austin rises with his glass. \"This year we are at war with an enemy bigger and richer than we are,\" he says. \"Good. I have never liked fair fights. They are much less impressive when you win them.\"\n\nThe whole table stands to join him."),
@@ -357,6 +359,10 @@ m.event(31, "Austin's Christmas Toast",
 # ------------------------------------------------------------------ after a defeat
 m.mod("mca_defeat_resolve", "Austin's Resolve", "Austin refuses to let one defeat define the nation.",
       "modifier_flag_positive.dds", country_legitimacy_base_add=5)
+# Austin remembers an earlier choice at the end of every toast (see content_album.py)
+MEMORY = "\n\n[ROOT.GetCountry.GetCustom('mca_memory')]"
+m.loc = [(k, t + MEMORY) if re.fullmatch(r"mca_world\.31\.d\d+", k) else (k, t) for k, t in m.loc]
+
 m.event(32, "Austin After the Defeat",
         "The peace terms have been signed, and they are not in our favor. [SCOPE.sCountry('mca_victor').GetName] has taken what it wanted, and the mood in [ROOT.GetCountry.GetName] is grim.\n\nAustin has not given a speech. Instead he has been seen walking through the capital, shaking hands with returning soldiers, and asking each of them what went wrong. He has filled three notebooks.",
         "\"A stronger opponent is just a lesson you haven't finished yet.\"",

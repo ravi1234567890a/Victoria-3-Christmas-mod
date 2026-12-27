@@ -2,6 +2,18 @@
 
 All notable changes to Merry Christmas, Austin!, newest first. The latest version is also in the README.
 
+## 6.8
+- **Pacing:** the far north's own Christmas now takes the festive slot on day 3 instead of a pop-up of its own, and the second festive event on day 15 sits out a year with a storyline event, so the busiest week of December has up to two fewer pop-ups.
+- **New:** a one-line summary at the top of every option that costs or gives money, authority or legitimacy (157 options), with its Christmas Cheer, so the choices are easy to compare.
+- **New:** the wish letter shows each wish's three stages, their deadlines and both Christmas Miracle endings when you point at it.
+- **New:** **Austin remembers** earlier choices in his Christmas toast: your first Christmas gift, Baron Humbug's fate, your last granted wish, his friendship with the ruler, the road back and the Frost King.
+- **New:** Baron Humbug **comes back stronger** after every win, with lower odds for you, bigger penalties, new showdown text and a growing offer to buy your Christmas. Beating him after two or more losses earns a comeback reward.
+- **New:** **the world answers** your National Christmas Tree and Christmas Greetings: a neighbor copies your tree, or a friend writes back.
+- **New:** **Austin's Christmas Album**, a journal entry that collects the festivities, festivals, toasts, decorations, endings and dedications each campaign has seen.
+- **New:** **the Epilogue** to the Legend of Austin Tang, which adds up your campaign and ends with a choice of Austin Tang Day or the Austin Tang Schools. It uses Austin's in-game portrait; the mod adds no new art.
+- **New:** **a year summary** on New Year's Eve: Cheer level, the economy, wishes granted, decorations, Baron Humbug and Austin's current story, on one screen.
+- **Fixed:** *Every Wish Come True* now needs all 11 wishes, as its name says.
+
 ## 6.7
 - **Fixed:** Christmas Cheer is capped at 400. The levels at 25, 75, 150 and 300 work as before.
 - **Fixed:** the Cheer decisions can no longer be repeated for steady Cheer. The party can be thrown once every 3 years and the workshops funded once every 5, and the party, workshops, greetings and tree each give Cheer only the first 5 times.

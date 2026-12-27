@@ -129,4 +129,14 @@ mca_set_humbug_odds = {
 	else_if = { limit = { has_variable = mca_tier_2 } set_variable = { name = mca_humbug_odds value = 60 } }
 	else_if = { limit = { has_variable = mca_tier_1 } set_variable = { name = mca_humbug_odds value = 45 } }
 	else = { set_variable = { name = mca_humbug_odds value = 30 } }
+	# Baron Humbug comes back stronger each time he wins: 5 points off our chance per win, at most 15,
+	# and his offer to keep Christmas quiet is 1% of GDP per win, at most 3%
+	if = {
+		limit = { has_variable = mca_humbug_wins var:mca_humbug_wins >= 1 }
+		set_variable = { name = mca_humbug_bribe_pct value = var:mca_humbug_wins }
+		if = { limit = { var:mca_humbug_bribe_pct > 3 } set_variable = { name = mca_humbug_bribe_pct value = 3 } }
+		if = { limit = { var:mca_humbug_bribe_pct >= 3 } change_variable = { name = mca_humbug_odds add = -15 } }
+		else_if = { limit = { var:mca_humbug_bribe_pct = 2 } change_variable = { name = mca_humbug_odds add = -10 } }
+		else = { change_variable = { name = mca_humbug_odds add = -5 } }
+	}
 }

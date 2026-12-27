@@ -65,6 +65,7 @@ mca_hist.11 = {
 	option = {
 		name = mca_hist.11.a
 		default_option = yes
+		custom_tooltip = mca_sum_l10
 		set_variable = mca_hist_1848_reformed
 		add_modifier = { name = mca_hist_1848_reform months = 360 }
 		if = { limit = { exists = ig:ig_intelligentsia } ig:ig_intelligentsia = { add_modifier = { name = mca_ig_pleased months = 36 } } }
@@ -74,6 +75,7 @@ mca_hist.11 = {
 	}
 	option = {
 		name = mca_hist.11.b
+		custom_tooltip = mca_sum_a75
 		add_modifier = { name = mca_hist_1848_order months = 240 }
 		if = { limit = { exists = ig:ig_landowners } ig:ig_landowners = { add_modifier = { name = mca_ig_pleased months = 36 } } }
 		if = { limit = { exists = ig:ig_intelligentsia } ig:ig_intelligentsia = { add_modifier = { name = mca_ig_furious months = 36 } } }
@@ -82,6 +84,7 @@ mca_hist.11 = {
 	}
 	option = {
 		name = mca_hist.11.c
+		custom_tooltip = mca_sum_l5
 		add_modifier = { name = mca_hist_1848_concord months = 240 }
 		custom_tooltip = mca_hist_tt_peace
 		mca_hist_add = { DOCTRINE = peace }
@@ -124,6 +127,7 @@ mca_hist.12 = {
 	option = {
 		name = mca_hist.12.a
 		default_option = yes
+		custom_tooltip = mca_sum_t2
 		add_treasury = mca_hist_cost_big
 		set_variable = mca_hist_exhibition_held
 		add_modifier = { name = mca_hist_exhibition months = 360 }
@@ -170,6 +174,7 @@ mca_hist.13 = {
 	option = {
 		name = mca_hist.13.a
 		default_option = yes
+		custom_tooltip = mca_sum_t1
 		add_treasury = mca_hist_cost
 		add_modifier = { name = mca_hist_steel_import months = 360 }
 		custom_tooltip = mca_hist_tt_trade
@@ -243,6 +248,7 @@ mca_hist.14 = {
 			var:mca_hist_rail = flag:private
 		}
 		default_option = yes
+		custom_tooltip = mca_sum_t2_lm5
 		add_treasury = mca_hist_cost_big
 		add_modifier = { name = mca_hist_73_rescue months = 120 }
 		if = { limit = { exists = ig:ig_industrialists } ig:ig_industrialists = { add_modifier = { name = mca_ig_pleased months = 36 } } }
@@ -266,6 +272,7 @@ mca_hist.14 = {
 			has_variable = mca_hist_rail
 			var:mca_hist_rail = flag:state
 		}
+		custom_tooltip = mca_sum_l10
 		add_modifier = { name = mca_hist_73_state_steady months = 120 }
 		custom_tooltip = mca_hist_tt_order
 		mca_hist_add = { DOCTRINE = order }
@@ -317,6 +324,7 @@ mca_hist.15 = {
 	option = {
 		name = mca_hist.15.a
 		default_option = yes
+		custom_tooltip = mca_sum_c10_t1
 		add_treasury = mca_hist_cost
 		add_modifier = { name = mca_hist_lights_city months = 360 }
 		mca_cheer_10 = yes
@@ -405,6 +413,7 @@ mca_hist.17 = {
 	option = {
 		name = mca_hist.17.a
 		default_option = yes
+		custom_tooltip = mca_sum_t1
 		add_treasury = mca_hist_cost
 		add_modifier = { name = mca_hist_roads months = 360 }
 		custom_tooltip = mca_hist_tt_industry
@@ -416,6 +425,7 @@ mca_hist.17 = {
 			has_variable = mca_hist_rail
 			var:mca_hist_rail = flag:state
 		}
+		custom_tooltip = mca_sum_l5
 		add_modifier = { name = mca_hist_rails_kept months = 360 }
 		custom_tooltip = mca_hist_tt_order
 		mca_hist_add = { DOCTRINE = order }
@@ -479,6 +489,7 @@ mca_hist.18 = {
 	}
 	option = {
 		name = mca_hist.18.e
+		custom_tooltip = mca_sum_l5
 		add_modifier = { name = mca_hist_neutral months = 240 }
 		custom_tooltip = mca_hist_tt_peace
 		mca_hist_add = { DOCTRINE = peace }
@@ -505,6 +516,7 @@ mca_hist.19 = {
 	option = {
 		name = mca_hist.19.a
 		default_option = yes
+		custom_tooltip = mca_sum_a50_l10
 		add_modifier = { name = mca_hist_radio_state months = 240 }
 		custom_tooltip = mca_hist_tt_order
 		mca_hist_add = { DOCTRINE = order }
@@ -609,6 +621,7 @@ mca_hist.20 = {
 			var:mca_doc_liberty >= var:mca_doc_peace
 		}
 		default_option = yes
+		custom_tooltip = mca_sum_c25_l15
 		add_modifier = { name = mca_hist_doctrine_liberty }
 		mca_cheer_25 = yes
 	}
@@ -621,6 +634,7 @@ mca_hist.20 = {
 			var:mca_doc_order >= var:mca_doc_peace
 		}
 		default_option = yes
+		custom_tooltip = mca_sum_c25_a100_l10
 		add_modifier = { name = mca_hist_doctrine_order }
 		mca_cheer_25 = yes
 	}

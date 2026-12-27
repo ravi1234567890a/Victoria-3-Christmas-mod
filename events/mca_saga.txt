@@ -75,12 +75,7 @@ mca_saga.2 = {
 			else_if = { limit = { var:mca_frost_stage = 2 } trigger_event = { id = mca_saga.22 days = 13 popup = yes } }
 			else = { trigger_event = { id = mca_saga.23 days = 13 popup = yes } }
 		}
-		# The far north
-		random_list = {
-			50 = { }
-			25 = { trigger = { mca_polar_christmas = yes } trigger_event = { id = mca_saga.70 days = 11 popup = yes } }
-			25 = { trigger = { mca_polar_christmas = yes } trigger_event = { id = mca_saga.71 days = 11 popup = yes } }
-		}
+		# (The far north's events now share the festive slot on day 3 of the December event.)
 		# Under another flag, and in the territories we rule
 		if = { limit = { is_subject = yes } random = { chance = 40 trigger_event = { id = mca_saga.60 days = 19 popup = yes } } }
 		if = { limit = { any_scope_state = { is_incorporated = no } } random = { chance = 35 trigger_event = { id = mca_saga.61 days = 19 popup = yes } } }
@@ -133,6 +128,7 @@ mca_saga.10 = {
 	}
 	option = {
 		name = mca_saga.10.b
+		custom_tooltip = mca_sum_l5
 		set_variable = { name = mca_road_path value = 2 }
 		add_modifier = { name = mca_road_remember months = 24 }
 		if = { limit = { exists = ig:ig_armed_forces } ig:ig_armed_forces = { add_modifier = { name = mca_ig_pleased months = 24 } } }
@@ -189,12 +185,14 @@ mca_saga.11 = {
 	option = {
 		name = mca_saga.11.a
 		default_option = yes
+		custom_tooltip = mca_sum_c10_t05
 		add_treasury = mca_saga_cost_half
 		add_modifier = { name = mca_road_exiles_welcome months = 36 }
 		mca_cheer_10 = yes
 	}
 	option = {
 		name = mca_saga.11.b
+		custom_tooltip = mca_sum_l3
 		add_modifier = { name = mca_road_empty_seat months = 36 }
 		if = { limit = { exists = scope:mca_road_victor } change_relations = { country = scope:mca_road_victor value = -15 } }
 	}
@@ -280,8 +278,11 @@ mca_saga.12 = {
 			has_variable = mca_growth_streak
 			var:mca_growth_streak >= 2
 		}
+		custom_tooltip = mca_sum_c15_l5
+		set_variable = mca_road_ended
 		add_modifier = { name = mca_road_end_rebuilt months = 120 }
 		mca_cheer_15 = yes
+		mca_album_mark = { FLAG = mca_seen_mca_saga_12_a CAT = end }
 	}
 	option = {
 		name = mca_saga.12.b
@@ -290,8 +291,10 @@ mca_saga.12 = {
 			var:mca_road_path = 3
 			is_at_war = no
 		}
+		set_variable = mca_road_ended
 		add_modifier = { name = mca_road_end_peace months = 120 }
 		mca_cheer_15 = yes
+		mca_album_mark = { FLAG = mca_seen_mca_saga_12_b CAT = end }
 	}
 	option = {
 		name = mca_saga.12.c
@@ -300,14 +303,19 @@ mca_saga.12 = {
 			has_variable = mca_road_wins
 			var:mca_wars_won > var:mca_road_wins
 		}
+		set_variable = mca_road_ended
 		add_modifier = { name = mca_road_end_score months = 120 }
 		mca_cheer_10 = yes
+		mca_album_mark = { FLAG = mca_seen_mca_saga_12_c CAT = end }
 	}
 	option = {
 		name = mca_saga.12.e
 		default_option = yes
+		custom_tooltip = mca_sum_c10_l5
+		set_variable = mca_road_ended
 		add_modifier = { name = mca_road_end_healing months = 60 }
 		mca_cheer_10 = yes
+		mca_album_mark = { FLAG = mca_seen_mca_saga_12_e CAT = end }
 	}
 	after = {
 		remove_variable = mca_road_stage
@@ -357,12 +365,14 @@ mca_saga.20 = {
 	}
 	option = {
 		name = mca_saga.20.b
+		custom_tooltip = mca_sum_tg05
 		set_variable = { name = mca_frost_score value = 1 }
 		add_treasury = mca_saga_gain_half
 		if = { limit = { exists = ig:ig_industrialists } ig:ig_industrialists = { add_modifier = { name = mca_ig_displeased months = 24 } } }
 	}
 	option = {
 		name = mca_saga.20.c
+		custom_tooltip = mca_sum_t05
 		set_variable = { name = mca_frost_score value = 2 }
 		add_treasury = mca_saga_cost_half
 		add_modifier = { name = mca_frost_coops months = 36 }
@@ -418,6 +428,7 @@ mca_saga.21 = {
 	option = {
 		name = mca_saga.21.a
 		default_option = yes
+		custom_tooltip = mca_sum_t1
 		change_variable = { name = mca_frost_score add = 2 }
 		add_treasury = mca_saga_cost_one
 		add_modifier = { name = mca_frost_reserves months = 12 }
@@ -477,6 +488,7 @@ mca_saga.22 = {
 	option = {
 		name = mca_saga.22.a
 		default_option = yes
+		custom_tooltip = mca_sum_cm10_tg1_lm5
 		add_treasury = mca_saga_gain_one
 		add_modifier = { name = mca_frost_sponsored months = 36 }
 		mca_cheer_minus_10 = yes
@@ -489,6 +501,7 @@ mca_saga.22 = {
 	}
 	option = {
 		name = mca_saga.22.c
+		custom_tooltip = mca_sum_c5_l5
 		change_variable = { name = mca_frost_score add = 1 }
 		add_modifier = { name = mca_frost_subscription months = 36 }
 		mca_cheer_5 = yes
@@ -550,17 +563,22 @@ mca_saga.23 = {
 			var:mca_frost_score >= 4
 		}
 		default_option = yes
+		set_variable = { name = mca_frost_end value = 1 }
 		add_modifier = { name = mca_frost_broken months = 240 }
 		mca_cheer_20 = yes
 		if = { limit = { exists = ig:ig_industrialists } ig:ig_industrialists = { add_modifier = { name = mca_ig_displeased months = 24 } } }
+		mca_album_mark = { FLAG = mca_seen_mca_saga_23_a CAT = end }
 	}
 	option = {
 		name = mca_saga.23.b
 		trigger = {
 			var:mca_frost_score >= 4
 		}
+		custom_tooltip = mca_sum_c20_l5
+		set_variable = { name = mca_frost_end value = 2 }
 		add_modifier = { name = mca_frost_redeemed months = 240 }
 		mca_cheer_20 = yes
+		mca_album_mark = { FLAG = mca_seen_mca_saga_23_b CAT = end }
 	}
 	option = {
 		name = mca_saga.23.c
@@ -568,24 +586,33 @@ mca_saga.23 = {
 			NOT = { var:mca_frost_score >= 4 }
 			var:mca_frost_score >= 2
 		}
+		custom_tooltip = mca_sum_c10_l3
+		set_variable = { name = mca_frost_end value = 3 }
 		add_modifier = { name = mca_frost_compact months = 120 }
 		mca_cheer_10 = yes
+		mca_album_mark = { FLAG = mca_seen_mca_saga_23_c CAT = end }
 	}
 	option = {
 		name = mca_saga.23.e
 		trigger = {
 			NOT = { var:mca_frost_score >= 2 }
 		}
+		custom_tooltip = mca_sum_lm5
+		set_variable = { name = mca_frost_end value = 4 }
 		add_modifier = { name = mca_frost_grip months = 120 }
+		mca_album_mark = { FLAG = mca_seen_mca_saga_23_e CAT = end }
 	}
 	option = {
 		name = mca_saga.23.g
 		trigger = {
 			NOT = { var:mca_frost_score >= 2 }
 		}
+		custom_tooltip = mca_sum_c5_t1_l3
+		set_variable = { name = mca_frost_end value = 3 }
 		add_treasury = mca_saga_cost_one
 		add_modifier = { name = mca_frost_compact months = 60 }
 		mca_cheer_5 = yes
+		mca_album_mark = { FLAG = mca_seen_mca_saga_23_g CAT = end }
 	}
 	after = {
 		set_variable = mca_frost_done
@@ -624,14 +651,17 @@ mca_saga.40 = {
 		}
 		add_modifier = { name = mca_chron_soldiers months = 600 }
 		if = { limit = { exists = ig:ig_armed_forces } ig:ig_armed_forces = { add_modifier = { name = mca_ig_pleased months = 24 } } }
+		mca_album_mark = { FLAG = mca_seen_mca_saga_40_a CAT = chron }
 	}
 	option = {
 		name = mca_saga.40.b
 		trigger = {
 			mca_saga_reform_laws = yes
 		}
+		custom_tooltip = mca_sum_l5
 		add_modifier = { name = mca_chron_reformers months = 600 }
 		if = { limit = { exists = ig:ig_intelligentsia } ig:ig_intelligentsia = { add_modifier = { name = mca_ig_pleased months = 24 } } }
+		mca_album_mark = { FLAG = mca_seen_mca_saga_40_b CAT = chron }
 	}
 	option = {
 		name = mca_saga.40.c
@@ -643,6 +673,7 @@ mca_saga.40 = {
 		}
 		add_modifier = { name = mca_chron_builders months = 600 }
 		if = { limit = { exists = ig:ig_trade_unions } ig:ig_trade_unions = { add_modifier = { name = mca_ig_pleased months = 24 } } }
+		mca_album_mark = { FLAG = mca_seen_mca_saga_40_c CAT = chron }
 	}
 	option = {
 		name = mca_saga.40.e
@@ -658,12 +689,15 @@ mca_saga.40 = {
 			}
 		}
 		add_modifier = { name = mca_chron_peacemakers months = 600 }
+		mca_album_mark = { FLAG = mca_seen_mca_saga_40_e CAT = chron }
 	}
 	option = {
 		name = mca_saga.40.g
 		default_option = yes
+		custom_tooltip = mca_sum_c10_l3
 		add_modifier = { name = mca_chron_everyone months = 600 }
 		mca_cheer_10 = yes
+		mca_album_mark = { FLAG = mca_seen_mca_saga_40_g CAT = chron }
 	}
 }
 
@@ -705,12 +739,14 @@ mca_saga.50 = {
 	option = {
 		name = mca_saga.50.a
 		default_option = yes
+		custom_tooltip = mca_sum_t1
 		add_treasury = mca_saga_cost_one
 		add_modifier = { name = mca_lean_plan months = 60 }
 		if = { limit = { exists = ig:ig_industrialists } ig:ig_industrialists = { add_modifier = { name = mca_ig_pleased months = 24 } } }
 	}
 	option = {
 		name = mca_saga.50.b
+		custom_tooltip = mca_sum_c10_l5
 		add_modifier = { name = mca_lean_mend months = 36 }
 		mca_cheer_10 = yes
 	}
@@ -761,6 +797,7 @@ mca_saga.51 = {
 	option = {
 		name = mca_saga.51.a
 		default_option = yes
+		custom_tooltip = mca_sum_c15_l5
 		add_modifier = { name = mca_lean_over months = 24 }
 		mca_cheer_15 = yes
 	}
@@ -796,11 +833,13 @@ mca_saga.60 = {
 	}
 	option = {
 		name = mca_saga.60.b
+		custom_tooltip = mca_sum_c10_l5
 		add_modifier = { name = mca_flag_our_way months = 24 }
 		mca_cheer_10 = yes
 	}
 	option = {
 		name = mca_saga.60.c
+		custom_tooltip = mca_sum_a25
 		add_modifier = { name = mca_flag_home_rule months = 24 }
 		if = { limit = { exists = ig:ig_intelligentsia } ig:ig_intelligentsia = { add_modifier = { name = mca_ig_pleased months = 24 } } }
 	}
@@ -824,17 +863,20 @@ mca_saga.61 = {
 	option = {
 		name = mca_saga.61.a
 		default_option = yes
+		custom_tooltip = mca_sum_c5_t05_l3
 		add_treasury = mca_saga_cost_half
 		add_modifier = { name = mca_terr_promises months = 60 }
 		mca_cheer_5 = yes
 	}
 	option = {
 		name = mca_saga.61.b
+		custom_tooltip = mca_sum_am25
 		add_modifier = { name = mca_terr_councils months = 60 }
 		if = { limit = { exists = ig:ig_intelligentsia } ig:ig_intelligentsia = { add_modifier = { name = mca_ig_pleased months = 24 } } }
 	}
 	option = {
 		name = mca_saga.61.c
+		custom_tooltip = mca_sum_cm10_lm5
 		add_modifier = { name = mca_terr_pageant months = 24 }
 		mca_cheer_minus_10 = yes
 	}
@@ -861,23 +903,26 @@ mca_saga.70 = {
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	icon = "gfx/interface/icons/event_icons/event_default.dds"
 	duration = 3
-	cooldown = { months = 24 }
 	trigger = {
 		is_player = yes
 		mca_polar_christmas = yes
 	}
 	immediate = {
 		mca_save_austin_scope = yes
+		mca_album_mark = { FLAG = mca_seen_mca_saga_70 CAT = local }
+		set_variable = { name = mca_polar_seen days = 700 }
 	}
 	option = {
 		name = mca_saga.70.a
 		default_option = yes
+		custom_tooltip = mca_sum_c10_t05_l3
 		add_treasury = mca_saga_cost_half
 		add_modifier = { name = mca_polar_lights months = 12 }
 		mca_cheer_10 = yes
 	}
 	option = {
 		name = mca_saga.70.b
+		custom_tooltip = mca_sum_t05
 		add_treasury = mca_saga_cost_half
 		add_modifier = { name = mca_polar_lamps months = 24 }
 	}
@@ -897,14 +942,18 @@ mca_saga.71 = {
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	icon = "gfx/interface/icons/event_icons/event_trade.dds"
 	duration = 3
-	cooldown = { months = 24 }
 	trigger = {
 		is_player = yes
 		mca_polar_christmas = yes
 	}
+	immediate = {
+		mca_album_mark = { FLAG = mca_seen_mca_saga_71 CAT = local }
+		set_variable = { name = mca_polar_seen days = 700 }
+	}
 	option = {
 		name = mca_saga.71.a
 		default_option = yes
+		custom_tooltip = mca_sum_t05
 		add_treasury = mca_saga_cost_half
 		add_modifier = { name = mca_polar_winter_roads months = 24 }
 		if = { limit = { exists = ig:ig_petty_bourgeoisie } ig:ig_petty_bourgeoisie = { add_modifier = { name = mca_ig_pleased months = 24 } } }

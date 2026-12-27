@@ -207,7 +207,7 @@
  mca_new_year_toast: "Austin'e Kadeh"
  mca_new_year_toast_desc: "Yeni yıl, Austin'e ve gelecek yıla kaldırılan bir kadehle başladı."
  merry_christmas_austin.24.t: "Austin'le Yılbaşı Gecesi"
- merry_christmas_austin.24.d: "Noel sezonu başladığı gibi bitiyor: bir partiyle. Bütün başkent yılbaşı gecesi için toplandı. Saatler gece yarısına geri sayarken Austin kadehini kaldırmış halde balkonda duruyor.\n\nÜlkenin Noel Neşesi [ROOT.GetCountry.MakeScope.Var('mca_cheer').GetValue|0] seviyesinde. Sonraki eşikler 25, 75, 150 ve 300."
+ merry_christmas_austin.24.d: "Noel sezonu başladığı gibi bitiyor: bir partiyle. Bütün başkent yılbaşı gecesi için toplandı. Saatler gece yarısına geri sayarken Austin kadehini kaldırmış halde balkonda duruyor.\n\nÜlkenin Noel Neşesi [ROOT.GetCountry.MakeScope.Var('mca_cheer').GetValue|0] seviyesinde. Sonraki eşikler 25, 75, 150 ve 300.\n\n$mca_ys_head$\n$mca_ys_l_cheer$ [ROOT.GetCountry.GetCustom('mca_ys_tier')]\n$mca_ys_l_ledger$ [ROOT.GetCountry.GetCustom('mca_ys_ledger')]\n$mca_ys_l_wishes$ [ROOT.GetCountry.MakeScope.Var('mca_wishes_granted').GetValue|0] / 11\n$mca_ys_l_decor$ [ROOT.GetCountry.MakeScope.Var('mca_rival_rungs').GetValue|0] / 5\n$mca_ys_l_humbug$ [ROOT.GetCountry.GetCustom('mca_ys_humbug')]\n$mca_ys_l_story$ [ROOT.GetCountry.GetCustom('mca_ys_story')]"
  merry_christmas_austin.24.f: "Eski dostlar unutulur mu..."
  merry_christmas_austin.24.a: "Başkentin üzerinde havai fişekler!"
  merry_christmas_austin.24.b: "Austin'e ve gelecek yıla kadeh kaldıralım."

@@ -316,8 +316,15 @@ opts = []
 for i, w in enumerate(W, 1):
     k = w["key"]
     m.L(f"mca_wish_{k}_offer_tt", w["offer"])
+    # The whole road at a glance: the three stages and the two Miracle endings
+    for t in (1, 2, 3):
+        m.L(f"mca_wish_{k}_goal_{t}", w["goal"][t])
+    m.L(f"mca_wish_{k}_path_tt", "$mca_wish_path_lead$\n" + "\n".join(
+        f"$mca_wish_tier_{t}$: $mca_wish_{k}_goal_{t}$" for t in (1, 2, 3)) +
+        f"\n$mca_wish_path_end$ $mca_wish_{k}_end_a$ / $mca_wish_{k}_end_b$")
     opts.append(dict(key=k, text=f"{w['name']}.", trigger=f"has_variable = mca_offer_{k}", effect=f"""
 custom_tooltip = mca_wish_{k}_offer_tt
+custom_tooltip = mca_wish_{k}_path_tt
 set_variable = mca_wish_active
 set_variable = {{ name = mca_wish_current value = flag:{k} }}
 add_journal_entry = {{ type = je_mca_wish_{k}_1 }}
@@ -326,14 +333,19 @@ mca_cheer_5 = yes
 opts.append(dict(key="z", default=True, text="Not this year. We will write to Santa again next Christmas.",
                  effect="custom_tooltip = mca_wish_later_tt"))
 m.L("mca_wish_later_tt", "Austin will write a new wishlist next Christmas.")
+for t in (1, 2, 3):
+    m.L(f"mca_wish_tier_{t}", TIER_NAME[t])
+m.L("mca_wish_path_lead", "Three stages, each with its own deadline (10, 15 and 20 years) and a gift when it is done:")
+m.L("mca_wish_path_end", "Christmas Miracle endings, pick one:")
+m.L("mca_wish_hover_hint", "Point at a wish to see all three of its stages and both of its Christmas Miracle endings.")
 m.event(1, "Austin's Letter to Santa",
         "",
         "\"Dear Santa, this year I would like...\"",
         opts, "unspecific_signed_contract", icon="event_default.dds",
         descs=[("mca_is_christmas_month = yes",
-                "By the light of the Christmas candles, Austin has written his letter to Santa. It is not a list of toys. It is a list of what he wants for the whole nation, and the government has been asked to choose one wish to make come true.\n\nEach wish is a long road with three stages. When one is granted, Austin will write a new letter next Christmas. A granted wish is never offered again."),
+                "By the light of the Christmas candles, Austin has written his letter to Santa. It is not a list of toys. It is a list of what he wants for the whole nation, and the government has been asked to choose one wish to make come true.\n\nEach wish is a long road with three stages. When one is granted, Austin will write a new letter next Christmas. A granted wish is never offered again.\n\n$mca_wish_hover_hint$"),
                (None,
-                "Austin could not wait for December. With snow still on the ground from the winter, he has written his very first letter to Santa. It is not a list of toys. It is a list of what he wants for the whole nation, and the government has been asked to choose one wish to make come true.\n\nEach wish is a long road with three stages. When one is granted, Austin will write a new letter next Christmas. A granted wish is never offered again.")],
+                "Austin could not wait for December. With snow still on the ground from the winter, he has written his very first letter to Santa. It is not a list of toys. It is a list of what he wants for the whole nation, and the government has been asked to choose one wish to make come true.\n\nEach wish is a long road with three stages. When one is granted, Austin will write a new letter next Christmas. A granted wish is never offered again.\n\n$mca_wish_hover_hint$")],
         trigger="is_player = yes\nNOT = { has_variable = mca_wish_active }",
         immediate=clear + draw, after=clear)
 
@@ -372,6 +384,7 @@ for i, w in enumerate(W, 1):
                     opts, w["video"], icon=w["icon"], after=after)
         else:
             after = f"""set_variable = mca_wish_done_{k}
+set_variable = {{ name = mca_last_wish value = flag:{k} }}
 remove_variable = mca_wish_active
 remove_variable = mca_wish_current
 if = {{ limit = {{ NOT = {{ has_variable = mca_wishes_granted }} }} set_variable = {{ name = mca_wishes_granted value = 0 }} }}
@@ -382,17 +395,19 @@ if = {{
 	trigger_event = {{ id = mca_wish.3 days = 3 popup = yes }}
 }}
 if = {{
-	limit = {{ var:mca_wishes_granted >= 10 NOT = {{ has_variable = mca_wish_all }} }}
+	limit = {{ var:mca_wishes_granted >= {len(W)} NOT = {{ has_variable = mca_wish_all }} }}
 	set_variable = mca_wish_all
 	trigger_event = {{ id = mca_wish.4 days = 5 popup = yes }}
 }}"""
+            # The same title under a key without dots, for text that includes it with $...$
+            m.L(f"mca_wish_{k}_miracle_t", f"A Christmas Miracle: {w['name']}")
             m.L(f"mca_wish_done_tt_{k}", f"{w['name']} is granted for ever. Austin will write a new letter to Santa next Christmas.")
             for o in opts:
                 o["effect"] += f"\ncustom_tooltip = mca_wish_done_tt_{k}"
             m.event(eid, f"A Christmas Miracle: {w['name']}",
                     f"It has taken many winters, but Austin's wish has come true. On Christmas Eve the whole of [ROOT.GetCountry.GetName] gathers to celebrate what the nation has built, and the newspapers print Austin's old letter to Santa on their front pages.\n\nOne last question remains: what kind of miracle will history remember? Both choices are permanent.",
                     "\"Wishes do come true, if you work at them every single day.\"",
-                    opts, w["video"], icon=w["icon"], after=after, portrait=True)
+                    opts, w["video"], icon=w["icon"], after=after, portrait=True, album=("option", "end"))
 
 # ---------------------------------------------------------------- faltered (timeout)
 retry = "\n".join(
@@ -417,7 +432,7 @@ m.event(3, "The Wish-Granter",
         "\"Three down. Austin has a long list.\"",
         [dict(text="Let us see what Austin wishes for next.", effect="add_modifier = { name = mca_wish_granter }\nmca_cheer_20 = yes")],
         "unspecific_world_fair", portrait=True)
-m.mod("mca_wish_everything", "Every Wish Come True", "All ten of Austin's Christmas wishes have come true. There is nothing left to ask Santa for.",
+m.mod("mca_wish_everything", "Every Wish Come True", "All of Austin's Christmas wishes have come true. There is nothing left to ask Santa for.",
       "modifier_statue_positive.dds", country_prestige_add=50, country_legitimacy_base_add=10, country_influence_add=15)
 m.event(4, "Every Wish Come True",
         "It has never happened before and may never happen again: every one of Austin's Christmas wishes has come true. Santa, it is said, has written back for the first time, and his letter has only four words: MERRY CHRISTMAS, AUSTIN. WELL DONE.",

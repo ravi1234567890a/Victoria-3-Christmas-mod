@@ -103,6 +103,7 @@ mca_send_christmas_greetings = {
 	}
 	when_taken = {
 		add_modifier = { name = mca_christmas_greetings months = 11 }
+		hidden_effect = { trigger_event = { id = mca_album.3 days = 2 } }
 		if = { limit = { NOT = { has_variable = mca_dc_greetings } } set_variable = { name = mca_dc_greetings value = 0 } }
 		if = {
 			limit = { var:mca_dc_greetings < 5 }
@@ -126,6 +127,7 @@ mca_light_national_tree = {
 	}
 	when_taken = {
 		add_modifier = { name = mca_national_tree months = 2 }
+		hidden_effect = { trigger_event = { id = mca_album.2 days = 2 } }
 		if = { limit = { NOT = { has_variable = mca_dc_tree } } set_variable = { name = mca_dc_tree value = 0 } }
 		if = {
 			limit = { var:mca_dc_tree < 5 }

@@ -207,7 +207,7 @@
  mca_new_year_toast: "오스틴을 위한 건배"
  mca_new_year_toast_desc: "새해는 오스틴과 다가올 한 해를 위한 건배로 시작되었습니다."
  merry_christmas_austin.24.t: "오스틴과 함께하는 섣달그믐"
- merry_christmas_austin.24.d: "크리스마스 시즌은 시작할 때처럼 파티로 끝납니다. 온 수도가 섣달그믐 밤을 맞으러 모였습니다. 시계가 자정을 향해 초읽기를 하는 동안 오스틴이 잔을 들고 발코니에 서 있습니다.\n\n나라의 크리스마스 기쁨은 [ROOT.GetCountry.MakeScope.Var('mca_cheer').GetValue|0]입니다. 다음 기준점은 25, 75, 150, 300입니다."
+ merry_christmas_austin.24.d: "크리스마스 시즌은 시작할 때처럼 파티로 끝납니다. 온 수도가 섣달그믐 밤을 맞으러 모였습니다. 시계가 자정을 향해 초읽기를 하는 동안 오스틴이 잔을 들고 발코니에 서 있습니다.\n\n나라의 크리스마스 기쁨은 [ROOT.GetCountry.MakeScope.Var('mca_cheer').GetValue|0]입니다. 다음 기준점은 25, 75, 150, 300입니다.\n\n$mca_ys_head$\n$mca_ys_l_cheer$ [ROOT.GetCountry.GetCustom('mca_ys_tier')]\n$mca_ys_l_ledger$ [ROOT.GetCountry.GetCustom('mca_ys_ledger')]\n$mca_ys_l_wishes$ [ROOT.GetCountry.MakeScope.Var('mca_wishes_granted').GetValue|0] / 11\n$mca_ys_l_decor$ [ROOT.GetCountry.MakeScope.Var('mca_rival_rungs').GetValue|0] / 5\n$mca_ys_l_humbug$ [ROOT.GetCountry.GetCustom('mca_ys_humbug')]\n$mca_ys_l_story$ [ROOT.GetCountry.GetCustom('mca_ys_story')]"
  merry_christmas_austin.24.f: "그리운 옛 친구를 어찌 잊으리..."
  merry_christmas_austin.24.a: "수도 위에 불꽃놀이를!"
  merry_christmas_austin.24.b: "오스틴을 위해, 그리고 다가올 한 해를 위해 건배."

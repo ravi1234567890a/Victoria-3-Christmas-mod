@@ -207,7 +207,7 @@
  mca_new_year_toast: "为奥斯汀干杯"
  mca_new_year_toast_desc: "新年以一杯敬奥斯汀、敬来年的祝酒拉开序幕。"
  merry_christmas_austin.24.t: "与奥斯汀共度跨年夜"
- merry_christmas_austin.24.d: "圣诞季以一场派对开始，也以一场派对结束。全首都的人都聚在一起过跨年夜。奥斯汀举着酒杯站在阳台上，钟声倒数着午夜的到来。\n\n国家的圣诞欢乐为[ROOT.GetCountry.MakeScope.Var('mca_cheer').GetValue|0]。接下来的里程碑是25、75、150和300。"
+ merry_christmas_austin.24.d: "圣诞季以一场派对开始，也以一场派对结束。全首都的人都聚在一起过跨年夜。奥斯汀举着酒杯站在阳台上，钟声倒数着午夜的到来。\n\n国家的圣诞欢乐为[ROOT.GetCountry.MakeScope.Var('mca_cheer').GetValue|0]。接下来的里程碑是25、75、150和300。\n\n$mca_ys_head$\n$mca_ys_l_cheer$ [ROOT.GetCountry.GetCustom('mca_ys_tier')]\n$mca_ys_l_ledger$ [ROOT.GetCountry.GetCustom('mca_ys_ledger')]\n$mca_ys_l_wishes$ [ROOT.GetCountry.MakeScope.Var('mca_wishes_granted').GetValue|0] / 11\n$mca_ys_l_decor$ [ROOT.GetCountry.MakeScope.Var('mca_rival_rungs').GetValue|0] / 5\n$mca_ys_l_humbug$ [ROOT.GetCountry.GetCustom('mca_ys_humbug')]\n$mca_ys_l_story$ [ROOT.GetCountry.GetCustom('mca_ys_story')]"
  merry_christmas_austin.24.f: "怎能忘记旧日朋友……"
  merry_christmas_austin.24.a: "首都上空放烟花！"
  merry_christmas_austin.24.b: "敬奥斯汀，也敬来年。"

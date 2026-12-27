@@ -207,7 +207,7 @@
  mca_new_year_toast: "オースティンに乾杯"
  mca_new_year_toast_desc: "新年はオースティンとこれからの一年への乾杯で始まった。"
  merry_christmas_austin.24.t: "オースティンと過ごす大晦日"
- merry_christmas_austin.24.d: "クリスマスシーズンは始まったときと同じく、パーティーで幕を閉じる。首都中の人々が大晦日に集まった。時計が真夜中へのカウントダウンを刻む中、オースティンはグラスを掲げてバルコニーに立っている。\n\n国のクリスマスの喜びは[ROOT.GetCountry.MakeScope.Var('mca_cheer').GetValue|0]に達している。次の節目は25、75、150、300だ。"
+ merry_christmas_austin.24.d: "クリスマスシーズンは始まったときと同じく、パーティーで幕を閉じる。首都中の人々が大晦日に集まった。時計が真夜中へのカウントダウンを刻む中、オースティンはグラスを掲げてバルコニーに立っている。\n\n国のクリスマスの喜びは[ROOT.GetCountry.MakeScope.Var('mca_cheer').GetValue|0]に達している。次の節目は25、75、150、300だ。\n\n$mca_ys_head$\n$mca_ys_l_cheer$ [ROOT.GetCountry.GetCustom('mca_ys_tier')]\n$mca_ys_l_ledger$ [ROOT.GetCountry.GetCustom('mca_ys_ledger')]\n$mca_ys_l_wishes$ [ROOT.GetCountry.MakeScope.Var('mca_wishes_granted').GetValue|0] / 11\n$mca_ys_l_decor$ [ROOT.GetCountry.MakeScope.Var('mca_rival_rungs').GetValue|0] / 5\n$mca_ys_l_humbug$ [ROOT.GetCountry.GetCustom('mca_ys_humbug')]\n$mca_ys_l_story$ [ROOT.GetCountry.GetCustom('mca_ys_story')]"
  merry_christmas_austin.24.f: "久しき昔を忘れられようか……"
  merry_christmas_austin.24.a: "首都の上空に花火を！"
  merry_christmas_austin.24.b: "オースティンに、そしてこれからの一年に乾杯。"

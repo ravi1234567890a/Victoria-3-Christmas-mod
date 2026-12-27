@@ -29,6 +29,7 @@ merry_christmas_austin.1 = {
 	option = {
 		name = merry_christmas_austin.1.a
 		default_option = yes
+		custom_tooltip = mca_sum_c5_l5
 		add_modifier = { name = mca_christmas_spirit months = 12 }
 		mca_cheer_5 = yes
 		trigger_event = { id = mca_wish.1 days = 14 popup = yes }
@@ -104,18 +105,25 @@ merry_christmas_austin.2 = {
 				10 = { trigger_event = { id = merry_christmas_austin.26 days = 3 popup = yes } }
 				10 = { trigger_event = { id = merry_christmas_austin.27 days = 3 popup = yes } }
 				10 = { trigger_event = { id = merry_christmas_austin.28 days = 3 popup = yes } }
+				# The far north's own Christmas takes this slot instead of a second pop-up
+				25 = { trigger = { mca_polar_christmas = yes NOT = { has_variable = mca_polar_seen } } trigger_event = { id = mca_saga.70 days = 3 popup = yes } }
+				25 = { trigger = { mca_polar_christmas = yes NOT = { has_variable = mca_polar_seen } } trigger_event = { id = mca_saga.71 days = 3 popup = yes } }
 			}
-			random_list = {
-				10 = { trigger = { NOT = { mca_warm_christmas = yes } } trigger_event = { id = merry_christmas_austin.18 days = 15 popup = yes } }
-				10 = { trigger = { mca_warm_christmas = yes } trigger_event = { id = mca_world.20 days = 15 popup = yes } }
-				10 = { trigger_event = { id = merry_christmas_austin.19 days = 15 popup = yes } }
-				10 = { trigger_event = { id = merry_christmas_austin.20 days = 15 popup = yes } }
-				10 = { trigger_event = { id = merry_christmas_austin.21 days = 15 popup = yes } }
-				10 = { trigger_event = { id = merry_christmas_austin.80 days = 15 popup = yes } }
-				10 = { trigger_event = { id = merry_christmas_austin.81 days = 15 popup = yes } }
-				10 = { trigger_event = { id = merry_christmas_austin.82 days = 15 popup = yes } }
-				10 = { trigger_event = { id = merry_christmas_austin.83 days = 15 popup = yes } }
-				10 = { trigger_event = { id = merry_christmas_austin.123 days = 15 popup = yes } }
+			# A second festive event, in a year with no storyline event (Long Road Back, Frost King, Grand Vision)
+			if = {
+				limit = { NOT = { mca_storyline_this_december = yes } }
+				random_list = {
+					10 = { trigger = { NOT = { mca_warm_christmas = yes } } trigger_event = { id = merry_christmas_austin.18 days = 15 popup = yes } }
+					10 = { trigger = { mca_warm_christmas = yes } trigger_event = { id = mca_world.20 days = 15 popup = yes } }
+					10 = { trigger_event = { id = merry_christmas_austin.19 days = 15 popup = yes } }
+					10 = { trigger_event = { id = merry_christmas_austin.20 days = 15 popup = yes } }
+					10 = { trigger_event = { id = merry_christmas_austin.21 days = 15 popup = yes } }
+					10 = { trigger_event = { id = merry_christmas_austin.80 days = 15 popup = yes } }
+					10 = { trigger_event = { id = merry_christmas_austin.81 days = 15 popup = yes } }
+					10 = { trigger_event = { id = merry_christmas_austin.82 days = 15 popup = yes } }
+					10 = { trigger_event = { id = merry_christmas_austin.83 days = 15 popup = yes } }
+					10 = { trigger_event = { id = merry_christmas_austin.123 days = 15 popup = yes } }
+				}
 			}
 			# Christmas Through the Ages: most years, not every year
 			random = {
@@ -188,6 +196,7 @@ merry_christmas_austin.2 = {
 		if = { limit = { NOT = { has_variable = mca_rival_started } var:mca_christmases >= 2 } trigger_event = { id = mca_rival.1 days = 16 popup = yes } }
 		trigger_event = mca_hist.1
 		trigger_event = mca_saga.2
+		trigger_event = mca_album.1
 		if = { limit = { has_variable = mca_path_done has_variable = mca_tier_4 has_variable = mca_humbug_done NOT = { has_variable = mca_legacy } } trigger_event = { id = merry_christmas_austin.110 days = 27 popup = yes } }
 		if = { limit = { NOT = { has_variable = mca_legacy } NOT = { has_journal_entry = je_mca_legend } } add_journal_entry = { type = je_mca_legend } }
 		if = { limit = { var:mca_christmases >= 50 NOT = { has_variable = mca_anniv_50 } } set_variable = mca_anniv_50 trigger_event = { id = merry_christmas_austin.43 days = 26 popup = yes } }
@@ -202,11 +211,14 @@ merry_christmas_austin.2 = {
 			add_modifier = { name = mca_gifts_for_all months = 3 }
 		}
 		mca_cheer_10 = yes
+		if = { limit = { NOT = { has_variable = mca_first_gift } } set_variable = { name = mca_first_gift value = 1 } }
 	}
 	option = {
 		name = merry_christmas_austin.2.b
+		custom_tooltip = mca_sum_c10_l10
 		add_modifier = { name = mca_austins_banquet months = 12 }
 		mca_cheer_10 = yes
+		if = { limit = { NOT = { has_variable = mca_first_gift } } set_variable = { name = mca_first_gift value = 2 } }
 	}
 	option = {
 		name = merry_christmas_austin.2.c
@@ -214,6 +226,7 @@ merry_christmas_austin.2 = {
 			add_modifier = { name = mca_peace_on_earth months = 6 }
 		}
 		mca_cheer_10 = yes
+		if = { limit = { NOT = { has_variable = mca_first_gift } } set_variable = { name = mca_first_gift value = 3 } }
 	}
 }
 
@@ -231,11 +244,13 @@ merry_christmas_austin.3 = {
 		is_player = yes
 	}
 	immediate = {
+		mca_album_mark = { FLAG = mca_seen_h3 CAT = fest }
 
 	}
 	option = {
 		name = merry_christmas_austin.3.a
 		default_option = yes
+		custom_tooltip = mca_sum_c5_a50
 		add_modifier = { name = mca_gingerbread_cake months = 12 }
 		mca_cheer_5 = yes
 	}
@@ -277,6 +292,7 @@ merry_christmas_austin.4 = {
 		is_player = yes
 	}
 	immediate = {
+		mca_album_mark = { FLAG = mca_seen_h4 CAT = fest }
 
 	}
 	option = {
@@ -313,6 +329,7 @@ merry_christmas_austin.5 = {
 	option = {
 		name = merry_christmas_austin.5.a
 		default_option = yes
+		custom_tooltip = mca_sum_c15_l5
 		custom_tooltip = mca_path_tt
 		create_character = {
 			first_name = mca_austin_first_name
@@ -335,6 +352,7 @@ merry_christmas_austin.5 = {
 	}
 	option = {
 		name = merry_christmas_austin.5.b
+		custom_tooltip = mca_sum_c15_l5
 		custom_tooltip = mca_path_tt
 		create_character = {
 			first_name = mca_austin_first_name
@@ -357,6 +375,7 @@ merry_christmas_austin.5 = {
 	}
 	option = {
 		name = merry_christmas_austin.5.c
+		custom_tooltip = mca_sum_c15_l5
 		custom_tooltip = mca_path_tt
 		create_character = {
 			first_name = mca_austin_first_name
@@ -393,6 +412,7 @@ merry_christmas_austin.10 = {
 		is_player = yes
 	}
 	immediate = {
+		mca_album_mark = { FLAG = mca_seen_h10 CAT = fest }
 
 	}
 	option = {
@@ -422,11 +442,13 @@ merry_christmas_austin.11 = {
 		is_player = yes
 	}
 	immediate = {
+		mca_album_mark = { FLAG = mca_seen_h11 CAT = fest }
 
 	}
 	option = {
 		name = merry_christmas_austin.11.a
 		default_option = yes
+		custom_tooltip = mca_sum_c10_l5
 		add_modifier = { name = mca_carols_at_court months = 6 }
 		mca_cheer_10 = yes
 	}
@@ -451,6 +473,7 @@ merry_christmas_austin.12 = {
 		is_player = yes
 	}
 	immediate = {
+		mca_album_mark = { FLAG = mca_seen_h12 CAT = fest }
 
 	}
 	option = {
@@ -488,6 +511,7 @@ merry_christmas_austin.13 = {
 		is_player = yes
 	}
 	immediate = {
+		mca_album_mark = { FLAG = mca_seen_h13 CAT = fest }
 
 	}
 	option = {
@@ -533,11 +557,13 @@ merry_christmas_austin.14 = {
 		is_player = yes
 	}
 	immediate = {
+		mca_album_mark = { FLAG = mca_seen_h14 CAT = fest }
 
 	}
 	option = {
 		name = merry_christmas_austin.14.a
 		default_option = yes
+		custom_tooltip = mca_sum_c15_l5
 		add_modifier = { name = mca_christmas_day_off months = 6 }
 		mca_cheer_15 = yes
 	}
@@ -562,6 +588,7 @@ merry_christmas_austin.15 = {
 		is_player = yes
 	}
 	immediate = {
+		mca_album_mark = { FLAG = mca_seen_h15 CAT = fest }
 
 	}
 	option = {
@@ -572,6 +599,7 @@ merry_christmas_austin.15 = {
 	}
 	option = {
 		name = merry_christmas_austin.15.b
+		custom_tooltip = mca_sum_cm10_a25
 		add_modifier = { name = mca_quiet_christmas months = 6 }
 		mca_cheer_minus_10 = yes
 	}
@@ -591,6 +619,7 @@ merry_christmas_austin.16 = {
 		is_player = yes
 	}
 	immediate = {
+		mca_album_mark = { FLAG = mca_seen_h16 CAT = fest }
 
 	}
 	option = {
@@ -626,6 +655,7 @@ merry_christmas_austin.17 = {
 		is_player = yes
 	}
 	immediate = {
+		mca_album_mark = { FLAG = mca_seen_h17 CAT = fest }
 
 	}
 	option = {
@@ -655,6 +685,7 @@ merry_christmas_austin.18 = {
 		is_player = yes
 	}
 	immediate = {
+		mca_album_mark = { FLAG = mca_seen_h18 CAT = fest }
 
 	}
 	option = {
@@ -686,6 +717,7 @@ merry_christmas_austin.19 = {
 		is_player = yes
 	}
 	immediate = {
+		mca_album_mark = { FLAG = mca_seen_h19 CAT = fest }
 
 	}
 	option = {
@@ -715,6 +747,7 @@ merry_christmas_austin.20 = {
 		is_player = yes
 	}
 	immediate = {
+		mca_album_mark = { FLAG = mca_seen_h20 CAT = fest }
 
 	}
 	option = {
@@ -746,6 +779,7 @@ merry_christmas_austin.21 = {
 		is_player = yes
 	}
 	immediate = {
+		mca_album_mark = { FLAG = mca_seen_h21 CAT = fest }
 
 	}
 	option = {
@@ -822,6 +856,7 @@ merry_christmas_austin.23 = {
 	}
 	option = {
 		name = merry_christmas_austin.23.b
+		custom_tooltip = mca_sum_c15_l5
 		add_modifier = { name = mca_christmas_charity months = 3 }
 		mca_cheer_15 = yes
 	}
@@ -851,6 +886,7 @@ merry_christmas_austin.24 = {
 	}
 	option = {
 		name = merry_christmas_austin.24.b
+		custom_tooltip = mca_sum_c5_a25_l5
 		add_modifier = { name = mca_new_year_toast months = 12 }
 		mca_cheer_5 = yes
 	}
@@ -1099,6 +1135,7 @@ merry_christmas_austin.42 = {
 	option = {
 		name = merry_christmas_austin.42.a
 		default_option = yes
+		custom_tooltip = mca_sum_c20_l10
 		add_modifier = { name = mca_anniversary_25 months = 24 }
 		mca_cheer_20 = yes
 	}
@@ -1158,6 +1195,7 @@ merry_christmas_austin.25 = {
 		is_player = yes
 	}
 	immediate = {
+		mca_album_mark = { FLAG = mca_seen_h25 CAT = fest }
 
 	}
 	option = {
@@ -1194,6 +1232,7 @@ merry_christmas_austin.26 = {
 		is_player = yes
 	}
 	immediate = {
+		mca_album_mark = { FLAG = mca_seen_h26 CAT = fest }
 
 	}
 	option = {
@@ -1243,6 +1282,7 @@ merry_christmas_austin.27 = {
 		is_player = yes
 	}
 	immediate = {
+		mca_album_mark = { FLAG = mca_seen_h27 CAT = fest }
 
 	}
 	option = {
@@ -1257,6 +1297,7 @@ merry_christmas_austin.27 = {
 	}
 	option = {
 		name = merry_christmas_austin.27.b
+		custom_tooltip = mca_sum_l5
 		add_modifier = { name = mca_steady_markets months = 12 }
 		if = { limit = { exists = ig:ig_industrialists } ig:ig_industrialists = { add_modifier = { name = mca_ig_displeased months = 24 } } }
 		if = { limit = { exists = ig:ig_intelligentsia } ig:ig_intelligentsia = { add_modifier = { name = mca_ig_pleased months = 24 } } }
@@ -1293,6 +1334,7 @@ merry_christmas_austin.28 = {
 		is_player = yes
 	}
 	immediate = {
+		mca_album_mark = { FLAG = mca_seen_h28 CAT = fest }
 
 	}
 	option = {
@@ -1324,6 +1366,7 @@ merry_christmas_austin.80 = {
 		is_player = yes
 	}
 	immediate = {
+		mca_album_mark = { FLAG = mca_seen_h80 CAT = fest }
 
 	}
 	option = {
@@ -1359,11 +1402,13 @@ merry_christmas_austin.81 = {
 		is_player = yes
 	}
 	immediate = {
+		mca_album_mark = { FLAG = mca_seen_h81 CAT = fest }
 
 	}
 	option = {
 		name = merry_christmas_austin.81.a
 		default_option = yes
+		custom_tooltip = mca_sum_c5_l5
 		add_modifier = { name = mca_sacred_christmas months = 12 }
 		if = { limit = { exists = ig:ig_devout } ig:ig_devout = { add_modifier = { name = mca_ig_pleased months = 24 } } }
 		if = { limit = { exists = ig:ig_petty_bourgeoisie } ig:ig_petty_bourgeoisie = { add_modifier = { name = mca_ig_displeased months = 24 } } }
@@ -1392,17 +1437,20 @@ merry_christmas_austin.82 = {
 		is_player = yes
 	}
 	immediate = {
+		mca_album_mark = { FLAG = mca_seen_h82 CAT = fest }
 
 	}
 	option = {
 		name = merry_christmas_austin.82.a
 		default_option = yes
+		custom_tooltip = mca_sum_c10_l10
 		add_modifier = { name = mca_debate_won months = 12 }
 		if = { limit = { exists = ig:ig_intelligentsia } ig:ig_intelligentsia = { add_modifier = { name = mca_ig_pleased months = 24 } } }
 		mca_cheer_10 = yes
 	}
 	option = {
 		name = merry_christmas_austin.82.b
+		custom_tooltip = mca_sum_c5_a50
 		add_modifier = { name = mca_holiday_decree months = 12 }
 		if = { limit = { exists = ig:ig_intelligentsia } ig:ig_intelligentsia = { add_modifier = { name = mca_ig_displeased months = 24 } } }
 		if = { limit = { exists = ig:ig_armed_forces } ig:ig_armed_forces = { add_modifier = { name = mca_ig_pleased months = 24 } } }
@@ -1424,6 +1472,7 @@ merry_christmas_austin.83 = {
 		is_player = yes
 	}
 	immediate = {
+		mca_album_mark = { FLAG = mca_seen_h83 CAT = fest }
 
 	}
 	option = {
@@ -1435,6 +1484,7 @@ merry_christmas_austin.83 = {
 	}
 	option = {
 		name = merry_christmas_austin.83.b
+		custom_tooltip = mca_sum_c5_a25
 		add_modifier = { name = mca_christmas_leverage months = 12 }
 		if = { limit = { exists = ig:ig_armed_forces } ig:ig_armed_forces = { add_modifier = { name = mca_ig_pleased months = 24 } } }
 		mca_cheer_5 = yes
@@ -1546,6 +1596,7 @@ merry_christmas_austin.72 = {
 	immediate = {
 		mca_save_austin_scope = yes
 		set_variable = mca_path_done
+		mca_album_mark = { FLAG = mca_seen_end_path_1 CAT = end }
 		trigger_event = { id = mca_saga.40 days = 20 popup = yes }
 	}
 	option = {
@@ -1603,6 +1654,7 @@ merry_christmas_austin.73 = {
 	}
 	option = {
 		name = merry_christmas_austin.73.b
+		custom_tooltip = mca_sum_l5
 		add_modifier = { name = mca_ref_press months = 60 }
 		if = { limit = { exists = ig:ig_landowners } ig:ig_landowners = { add_modifier = { name = mca_ig_displeased months = 36 } } }
 		custom_tooltip = mca_path_next_tt
@@ -1632,6 +1684,7 @@ merry_christmas_austin.74 = {
 	option = {
 		name = merry_christmas_austin.74.a
 		default_option = yes
+		custom_tooltip = mca_sum_l10
 		add_modifier = { name = mca_ref_franchise months = 24 }
 		if = { limit = { exists = ig:ig_trade_unions } ig:ig_trade_unions = { add_modifier = { name = mca_ig_pleased months = 24 } } }
 		if = { limit = { exists = ig:ig_landowners } ig:ig_landowners = { add_modifier = { name = mca_ig_displeased months = 24 } } }
@@ -1679,11 +1732,13 @@ merry_christmas_austin.75 = {
 	immediate = {
 		mca_save_austin_scope = yes
 		set_variable = mca_path_done
+		mca_album_mark = { FLAG = mca_seen_end_path_2 CAT = end }
 		trigger_event = { id = mca_saga.40 days = 20 popup = yes }
 	}
 	option = {
 		name = merry_christmas_austin.75.a
 		default_option = yes
+		custom_tooltip = mca_sum_c20_l10
 		add_modifier = { name = mca_christmas_charter }
 		if = { limit = { exists = ig:ig_intelligentsia } ig:ig_intelligentsia = { add_modifier = { name = mca_ig_delighted months = 60 } } }
 		if = { limit = { exists = ig:ig_landowners } ig:ig_landowners = { add_modifier = { name = mca_ig_furious months = 60 } } }
@@ -1692,6 +1747,7 @@ merry_christmas_austin.75 = {
 	}
 	option = {
 		name = merry_christmas_austin.75.b
+		custom_tooltip = mca_sum_c20_a100
 		add_modifier = { name = mca_enlightened_crown }
 		if = { limit = { exists = ig:ig_landowners } ig:ig_landowners = { add_modifier = { name = mca_ig_pleased months = 60 } } }
 		if = { limit = { exists = ig:ig_intelligentsia } ig:ig_intelligentsia = { add_modifier = { name = mca_ig_displeased months = 60 } } }
@@ -1701,6 +1757,7 @@ merry_christmas_austin.75 = {
 	option = {
 		name = merry_christmas_austin.75.c
 		trigger = { has_law = law_type:law_universal_suffrage }
+		custom_tooltip = mca_sum_c20_l15
 		add_modifier = { name = mca_citizens_charter }
 		if = { limit = { exists = ig:ig_intelligentsia } ig:ig_intelligentsia = { add_modifier = { name = mca_ig_delighted months = 60 } } }
 		if = { limit = { exists = ig:ig_trade_unions } ig:ig_trade_unions = { add_modifier = { name = mca_ig_pleased months = 60 } } }
@@ -1803,6 +1860,7 @@ merry_christmas_austin.78 = {
 	immediate = {
 		mca_save_austin_scope = yes
 		set_variable = mca_path_done
+		mca_album_mark = { FLAG = mca_seen_end_path_3 CAT = end }
 		trigger_event = { id = mca_saga.40 days = 20 popup = yes }
 	}
 	option = {
@@ -1894,6 +1952,7 @@ merry_christmas_austin.100 = {
 	option = {
 		name = merry_christmas_austin.100.a
 		default_option = yes
+		custom_tooltip = mca_sum_c5_l3
 		add_modifier = { name = mca_humbug_challenge months = 12 }
 		custom_tooltip = mca_humbug_next_tt
 		mca_cheer_5 = yes
@@ -1942,6 +2001,7 @@ merry_christmas_austin.101 = {
 	option = {
 		name = merry_christmas_austin.101.a
 		default_option = yes
+		custom_tooltip = mca_sum_c5_a25
 		add_modifier = { name = mca_press_war months = 12 }
 		if = { limit = { exists = ig:ig_intelligentsia } ig:ig_intelligentsia = { add_modifier = { name = mca_ig_pleased months = 24 } } }
 		custom_tooltip = mca_humbug_next_tt
@@ -1960,7 +2020,23 @@ merry_christmas_austin.102 = {
 	type = country_event
 	placement = root
 	title = merry_christmas_austin.102.t
-	desc = merry_christmas_austin.102.d
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { has_variable = mca_humbug_wins var:mca_humbug_wins >= 3 }
+				desc = mca_humbug_d_3
+			}
+			triggered_desc = {
+				trigger = { has_variable = mca_humbug_wins var:mca_humbug_wins = 2 }
+				desc = mca_humbug_d_2
+			}
+			triggered_desc = {
+				trigger = { has_variable = mca_humbug_wins var:mca_humbug_wins = 1 }
+				desc = mca_humbug_d_1
+			}
+			desc = merry_christmas_austin.102.d
+		}
+	}
 	flavor = merry_christmas_austin.102.f
 	event_image = { video = "unspecific_politicians_arguing" }
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
@@ -1976,84 +2052,141 @@ merry_christmas_austin.102 = {
 		name = merry_christmas_austin.102.a
 		default_option = yes
 		custom_tooltip = mca_humbug_odds_tt
+		if = { limit = { has_variable = mca_humbug_wins var:mca_humbug_wins >= 1 } custom_tooltip = mca_humbug_escalate_tt }
+		custom_tooltip = mca_humbug_comeback_tt
+		# The chance comes from mca_set_humbug_odds: Christmas Cheer, minus 5 points for each of his wins (at most 15)
 		if = {
-			limit = { has_variable = mca_tier_4 }
+			limit = { var:mca_humbug_odds = 90 }
 			random_list = {
-				90 = {
-					add_modifier = { name = mca_humbug_defeated }
-					set_variable = mca_humbug_done
-					mca_cheer_20 = yes
-				}
-				10 = {
-					add_modifier = { name = mca_humbug_triumphant months = 12 }
-					mca_cheer_minus_10 = yes
-				}
+				90 = { mca_humbug_rally_win = yes }
+				10 = { mca_humbug_rally_lose = yes }
 			}
 		}
 		else_if = {
-			limit = { has_variable = mca_tier_3 }
+			limit = { var:mca_humbug_odds = 85 }
 			random_list = {
-				75 = {
-					add_modifier = { name = mca_humbug_defeated }
-					set_variable = mca_humbug_done
-					mca_cheer_20 = yes
-				}
-				25 = {
-					add_modifier = { name = mca_humbug_triumphant months = 12 }
-					mca_cheer_minus_10 = yes
-				}
+				85 = { mca_humbug_rally_win = yes }
+				15 = { mca_humbug_rally_lose = yes }
 			}
 		}
 		else_if = {
-			limit = { has_variable = mca_tier_2 }
+			limit = { var:mca_humbug_odds = 80 }
 			random_list = {
-				60 = {
-					add_modifier = { name = mca_humbug_defeated }
-					set_variable = mca_humbug_done
-					mca_cheer_20 = yes
-				}
-				40 = {
-					add_modifier = { name = mca_humbug_triumphant months = 12 }
-					mca_cheer_minus_10 = yes
-				}
+				80 = { mca_humbug_rally_win = yes }
+				20 = { mca_humbug_rally_lose = yes }
 			}
 		}
 		else_if = {
-			limit = { has_variable = mca_tier_1 }
+			limit = { var:mca_humbug_odds = 75 }
 			random_list = {
-				45 = {
-					add_modifier = { name = mca_humbug_defeated }
-					set_variable = mca_humbug_done
-					mca_cheer_20 = yes
-				}
-				55 = {
-					add_modifier = { name = mca_humbug_triumphant months = 12 }
-					mca_cheer_minus_10 = yes
-				}
+				75 = { mca_humbug_rally_win = yes }
+				25 = { mca_humbug_rally_lose = yes }
+			}
+		}
+		else_if = {
+			limit = { var:mca_humbug_odds = 70 }
+			random_list = {
+				70 = { mca_humbug_rally_win = yes }
+				30 = { mca_humbug_rally_lose = yes }
+			}
+		}
+		else_if = {
+			limit = { var:mca_humbug_odds = 65 }
+			random_list = {
+				65 = { mca_humbug_rally_win = yes }
+				35 = { mca_humbug_rally_lose = yes }
+			}
+		}
+		else_if = {
+			limit = { var:mca_humbug_odds = 60 }
+			random_list = {
+				60 = { mca_humbug_rally_win = yes }
+				40 = { mca_humbug_rally_lose = yes }
+			}
+		}
+		else_if = {
+			limit = { var:mca_humbug_odds = 55 }
+			random_list = {
+				55 = { mca_humbug_rally_win = yes }
+				45 = { mca_humbug_rally_lose = yes }
+			}
+		}
+		else_if = {
+			limit = { var:mca_humbug_odds = 50 }
+			random_list = {
+				50 = { mca_humbug_rally_win = yes }
+				50 = { mca_humbug_rally_lose = yes }
+			}
+		}
+		else_if = {
+			limit = { var:mca_humbug_odds = 45 }
+			random_list = {
+				45 = { mca_humbug_rally_win = yes }
+				55 = { mca_humbug_rally_lose = yes }
+			}
+		}
+		else_if = {
+			limit = { var:mca_humbug_odds = 40 }
+			random_list = {
+				40 = { mca_humbug_rally_win = yes }
+				60 = { mca_humbug_rally_lose = yes }
+			}
+		}
+		else_if = {
+			limit = { var:mca_humbug_odds = 35 }
+			random_list = {
+				35 = { mca_humbug_rally_win = yes }
+				65 = { mca_humbug_rally_lose = yes }
+			}
+		}
+		else_if = {
+			limit = { var:mca_humbug_odds = 30 }
+			random_list = {
+				30 = { mca_humbug_rally_win = yes }
+				70 = { mca_humbug_rally_lose = yes }
+			}
+		}
+		else_if = {
+			limit = { var:mca_humbug_odds = 25 }
+			random_list = {
+				25 = { mca_humbug_rally_win = yes }
+				75 = { mca_humbug_rally_lose = yes }
+			}
+		}
+		else_if = {
+			limit = { var:mca_humbug_odds = 20 }
+			random_list = {
+				20 = { mca_humbug_rally_win = yes }
+				80 = { mca_humbug_rally_lose = yes }
 			}
 		}
 		else = {
 			random_list = {
-				30 = {
-					add_modifier = { name = mca_humbug_defeated }
-					set_variable = mca_humbug_done
-					mca_cheer_20 = yes
-				}
-				70 = {
-					add_modifier = { name = mca_humbug_triumphant months = 12 }
-					mca_cheer_minus_10 = yes
-				}
+				15 = { mca_humbug_rally_win = yes }
+				85 = { mca_humbug_rally_lose = yes }
 			}
 		}
 	}
 	option = {
 		name = merry_christmas_austin.102.b
+		custom_tooltip = mca_sum_c5_t2
 		# A bought win ends the rivalry, but only a win won by rallying the nation
 		# earns the permanent Baron Humbug Defeated bonus and the big Cheer boost.
 		set_variable = mca_humbug_done
+		set_variable = mca_humbug_bought
 		mca_cheer_5 = yes
 		add_modifier = { name = mca_humbug_buyout months = 24 }
 		add_treasury = { value = mca_two_percent_of_gdp multiply = -1 }
+		mca_album_mark = { FLAG = mca_seen_end_humbug_buyout CAT = end }
+	}
+	# From his second showdown on, the Baron offers money to keep Christmas quiet, more after each win
+	option = {
+		name = mca_humbug_bribe_opt
+		trigger = { has_variable = mca_humbug_wins var:mca_humbug_wins >= 1 }
+		custom_tooltip = mca_humbug_bribe_tt
+		add_treasury = mca_humbug_bribe_value
+		add_modifier = { name = mca_humbug_bribed months = 24 }
+		mca_humbug_rally_lose = yes
 	}
 }
 
@@ -2071,6 +2204,7 @@ merry_christmas_austin.90 = {
 		is_player = yes
 	}
 	immediate = {
+		mca_album_mark = { FLAG = mca_seen_h90 CAT = ages }
 
 	}
 	option = {
@@ -2108,6 +2242,7 @@ merry_christmas_austin.91 = {
 		is_player = yes
 	}
 	immediate = {
+		mca_album_mark = { FLAG = mca_seen_h91 CAT = ages }
 
 	}
 	option = {
@@ -2137,6 +2272,7 @@ merry_christmas_austin.92 = {
 		is_player = yes
 	}
 	immediate = {
+		mca_album_mark = { FLAG = mca_seen_h92 CAT = ages }
 
 	}
 	option = {
@@ -2182,6 +2318,7 @@ merry_christmas_austin.93 = {
 		is_player = yes
 	}
 	immediate = {
+		mca_album_mark = { FLAG = mca_seen_h93 CAT = ages }
 
 	}
 	option = {
@@ -2219,11 +2356,13 @@ merry_christmas_austin.94 = {
 		is_player = yes
 	}
 	immediate = {
+		mca_album_mark = { FLAG = mca_seen_h94 CAT = ages }
 
 	}
 	option = {
 		name = merry_christmas_austin.94.a
 		default_option = yes
+		custom_tooltip = mca_sum_c5_l5
 		add_modifier = { name = mca_era_phone_a months = 24 }
 		mca_cheer_5 = yes
 	}
@@ -2248,6 +2387,7 @@ merry_christmas_austin.95 = {
 		is_player = yes
 	}
 	immediate = {
+		mca_album_mark = { FLAG = mca_seen_h95 CAT = ages }
 
 	}
 	option = {
@@ -2277,6 +2417,7 @@ merry_christmas_austin.96 = {
 		is_player = yes
 	}
 	immediate = {
+		mca_album_mark = { FLAG = mca_seen_h96 CAT = ages }
 
 	}
 	option = {
@@ -2318,11 +2459,13 @@ merry_christmas_austin.97 = {
 		is_player = yes
 	}
 	immediate = {
+		mca_album_mark = { FLAG = mca_seen_h97 CAT = ages }
 
 	}
 	option = {
 		name = merry_christmas_austin.97.a
 		default_option = yes
+		custom_tooltip = mca_sum_c5_l10
 		add_modifier = { name = mca_era_radio_a months = 24 }
 		mca_cheer_5 = yes
 	}
@@ -2347,6 +2490,7 @@ merry_christmas_austin.98 = {
 		is_player = yes
 	}
 	immediate = {
+		mca_album_mark = { FLAG = mca_seen_h98 CAT = ages }
 
 	}
 	option = {
@@ -2376,11 +2520,13 @@ merry_christmas_austin.99 = {
 		is_player = yes
 	}
 	immediate = {
+		mca_album_mark = { FLAG = mca_seen_h99 CAT = ages }
 
 	}
 	option = {
 		name = merry_christmas_austin.99.a
 		default_option = yes
+		custom_tooltip = mca_sum_c5_l5
 		add_modifier = { name = mca_era_bells_a months = 24 }
 		mca_cheer_5 = yes
 	}
@@ -2430,8 +2576,10 @@ merry_christmas_austin.110 = {
 	option = {
 		name = merry_christmas_austin.110.a
 		default_option = yes
+		custom_tooltip = mca_sum_c20_l10
 		add_modifier = { name = mca_austins_legacy }
 		mca_cheer_20 = yes
+		trigger_event = { id = mca_album.30 days = 7 popup = yes }
 	}
 }
 
@@ -2600,6 +2748,7 @@ merry_christmas_austin.121 = {
 	option = {
 		name = merry_christmas_austin.121.g
 		trigger = { var:mca_gdp_growth > -0.02 var:mca_gdp_growth < 0.02 }
+		custom_tooltip = mca_sum_c5_t1
 		default_option = yes
 		add_treasury = { value = mca_one_percent_of_gdp multiply = -1 }
 		add_modifier = { name = mca_ledger_stimulus months = 12 }
@@ -2615,6 +2764,7 @@ merry_christmas_austin.121 = {
 	option = {
 		name = merry_christmas_austin.121.i
 		trigger = { var:mca_gdp_growth <= -0.02 }
+		custom_tooltip = mca_sum_c10_t1
 		default_option = yes
 		add_treasury = { value = mca_one_percent_of_gdp multiply = -1 }
 		add_modifier = { name = mca_ledger_relief months = 12 }
@@ -2623,6 +2773,7 @@ merry_christmas_austin.121 = {
 	option = {
 		name = merry_christmas_austin.121.j
 		trigger = { var:mca_gdp_growth <= -0.02 }
+		custom_tooltip = mca_sum_cm10_tg05_lm5
 		add_treasury = mca_half_percent_of_gdp
 		add_modifier = { name = mca_lean_christmas months = 12 }
 		mca_cheer_minus_10 = yes
@@ -2689,6 +2840,7 @@ merry_christmas_austin.123 = {
 		}
 	}
 	immediate = {
+		mca_album_mark = { FLAG = mca_seen_h123 CAT = fest }
 		ordered_diplomatically_relevant_country = {
 			limit = { NOT = { this = root } }
 			order_by = gdp
@@ -2749,6 +2901,7 @@ merry_christmas_austin.124 = {
 	}
 	option = {
 		name = merry_christmas_austin.124.b
+		custom_tooltip = mca_sum_c5_l5
 		add_modifier = { name = mca_christmas_peace_feelers months = 6 }
 		mca_cheer_5 = yes
 	}

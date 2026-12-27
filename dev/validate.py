@@ -217,7 +217,9 @@ for lang in LANGS:
         if e is None:
             continue
         if t == e:
-            untranslated += 1
+            # A line made only of game codes, numbers and signs needs no translation.
+            if re.search(r"[^\W\d_]", CODES.sub("", t)):
+                untranslated += 1
             continue
         if sorted(CODES.findall(t)) != sorted(CODES.findall(e)):
             err(f"localization/{lang}", f"key '{k}' does not keep the English text's game codes "
@@ -227,6 +229,13 @@ for lang in LANGS:
 if same_as_english:
     notes.append(f"{same_as_english} of {len(LANGS) - 1} non-English folders are copies of the English text "
                  "(each language should have its own translation, see README).")
+
+
+# Text that includes another line with $key$ needs that line to exist.
+for k, t in eng.items():
+    for ref in re.findall(r"\$([A-Za-z0-9_.]+)\$", t):
+        if ref not in eng:
+            err("localization/english", f"'{k}' includes ${ref}$, which is not defined")
 
 
 def need_loc(key, where):

@@ -207,7 +207,7 @@
  mca_new_year_toast: "Un toast à Austin"
  mca_new_year_toast_desc: "La nouvelle année a commencé par un toast à Austin et à l'année à venir."
  merry_christmas_austin.24.t: "La Saint-Sylvestre avec Austin"
- merry_christmas_austin.24.d: "La saison de Noël s'achève comme elle a commencé : par une fête. Toute la capitale s'est réunie pour la Saint-Sylvestre. Austin se tient sur le balcon, verre levé, tandis que les horloges égrènent les secondes jusqu'à minuit.\n\nL'Esprit de Noël de la nation s'élève à [ROOT.GetCountry.MakeScope.Var('mca_cheer').GetValue|0]. Les prochains paliers sont 25, 75, 150 et 300."
+ merry_christmas_austin.24.d: "La saison de Noël s'achève comme elle a commencé : par une fête. Toute la capitale s'est réunie pour la Saint-Sylvestre. Austin se tient sur le balcon, verre levé, tandis que les horloges égrènent les secondes jusqu'à minuit.\n\nL'Esprit de Noël de la nation s'élève à [ROOT.GetCountry.MakeScope.Var('mca_cheer').GetValue|0]. Les prochains paliers sont 25, 75, 150 et 300.\n\n$mca_ys_head$\n$mca_ys_l_cheer$ [ROOT.GetCountry.GetCustom('mca_ys_tier')]\n$mca_ys_l_ledger$ [ROOT.GetCountry.GetCustom('mca_ys_ledger')]\n$mca_ys_l_wishes$ [ROOT.GetCountry.MakeScope.Var('mca_wishes_granted').GetValue|0] / 11\n$mca_ys_l_decor$ [ROOT.GetCountry.MakeScope.Var('mca_rival_rungs').GetValue|0] / 5\n$mca_ys_l_humbug$ [ROOT.GetCountry.GetCustom('mca_ys_humbug')]\n$mca_ys_l_story$ [ROOT.GetCountry.GetCustom('mca_ys_story')]"
  merry_christmas_austin.24.f: "Ce n'est qu'un au revoir..."
  merry_christmas_austin.24.a: "Des feux d'artifice au-dessus de la capitale !"
  merry_christmas_austin.24.b: "Un toast à Austin, et à l'année à venir."

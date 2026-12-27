@@ -60,6 +60,14 @@ def event_images(video, tabs=1):
     return "\n".join(lines)
 
 
+# ---------------------------------------------------------------- shared registries
+# Filled while the content modules are imported; dev/generate.py reads them before
+# it writes anything, so a module can use what another module defines.
+ALL_MODS = {}      # modifier key -> its modifier types (dict of name -> number)
+SUM_PENDING = {}   # placeholder number -> the option's effect text
+ALBUM = {}         # Christmas Album category -> set of "seen" flags
+
+
 def ind(text, n):
     text = textwrap.dedent(text).strip("\n")
     return "\n".join(("\t" * n + l) if l.strip() else "" for l in text.split("\n"))
@@ -88,6 +96,7 @@ class Module:
 
     # ---------- modifiers
     def mod(self, key, name, desc, icon="modifier_flag_positive.dds", **types):
+        ALL_MODS[key] = types
         body = "".join(f"\t{k} = {v}\n" for k, v in types.items())
         self.mods.append(f'{key} = {{\n\ticon = "{ICON}{icon}"\n{body}}}\n')
         self.L(key, name)
@@ -97,11 +106,17 @@ class Module:
     # ---------- events
     def event(self, eid, title, desc, flavor, options, video, icon="event_default.dds",
               trigger="is_player = yes", immediate="", extra="", portrait=False,
-              descs=None, after="", hidden=False):
+              descs=None, after="", hidden=False, album=None):
         """options: list of dicts {text, effect, trigger, default, key}
         descs: optional list of (trigger, text) for a first_valid desc; the last may have trigger None."""
         ns = self.namespace
         k = f"{ns}.{eid}"
+        # album: ("event", category) marks the event as seen in the Christmas Album when it
+        # fires; ("option", category) marks each option as its own album entry when picked.
+        if album and album[0] == "event":
+            flag = f"mca_seen_{ns}_{eid}"
+            ALBUM.setdefault(album[1], set()).add(flag)
+            immediate = f"mca_album_mark = {{ FLAG = {flag} CAT = {album[1]} }}\n" + textwrap.dedent(immediate).strip("\n")
         lines = [f"{k} = {{", "\ttype = country_event", "\tplacement = root"]
         if hidden:
             lines.append("\thidden = yes")
@@ -151,8 +166,18 @@ class Module:
                     body.append("\t\ttrigger = {\n" + ind(o["trigger"], 3) + "\n\t\t}")
                 if o.get("default"):
                     body.append("\t\tdefault_option = yes")
-                if o.get("effect", "").strip():
-                    body.append(ind(o["effect"], 2))
+                eff = o.get("effect", "")
+                if album and album[0] == "option":
+                    flag = f"mca_seen_{ns}_{eid}_{o.get('key', letters[n])}"
+                    ALBUM.setdefault(album[1], set()).add(flag)
+                    eff = textwrap.dedent(eff).strip("\n") + f"\nmca_album_mark = {{ FLAG = {flag} CAT = {album[1]} }}"
+                if eff.strip():
+                    # A one-line summary of Cheer, money, authority and legitimacy goes first;
+                    # dev/generate.py fills it in once every module is loaded.
+                    n_sum = len(SUM_PENDING)
+                    SUM_PENDING[n_sum] = eff
+                    body.append(f"\t\t#MCA_SUM_{n_sum}#")
+                    body.append(ind(eff, 2))
                 lines.append("\toption = {\n" + "\n".join(body) + "\n\t}")
         if after.strip():
             lines.append("\tafter = {\n" + ind(after, 2) + "\n\t}")
@@ -236,3 +261,146 @@ def load_translations(lang, name):
             if mt:
                 out[mt.group(1)] = mt.group(2)
     return out
+
+
+# ---------------------------------------------------------------- option summaries
+# Each option that costs or gives money, authority or legitimacy starts its tooltip with
+# one line that sums it up, for example "In short: Christmas Cheer +10 · Treasury: 1% of
+# GDP · Authority +25". The key encodes the line (mca_sum_c10_t1_a25), so the hand-written
+# events can use the same keys; content_album.py writes the text for every key in use.
+SUM_KEY = re.compile(r"\bmca_sum_[a-z0-9_]+")
+MONEY_CODES = {0.005: "05", 0.01: "1", 0.015: "15", 0.02: "2"}
+
+
+def _blocks(text):
+    """Top-level 'name = { ... }' blocks of a script file, as name -> body text."""
+    out, depth, name, start = {}, 0, None, 0
+    for mt in re.finditer(r"#[^\n]*|\{|\}|^([A-Za-z0-9_]+)\s*=\s*\{", text, re.M):
+        tok = mt.group(0)
+        if tok.startswith("#"):
+            continue
+        if mt.group(1) and depth == 0:
+            name, start, depth = mt.group(1), mt.end(), 1
+        elif tok.endswith("{"):
+            depth += 1
+        elif tok == "}":
+            depth -= 1
+            if depth == 0 and name:
+                out[name] = text[start:mt.start()]
+                name = None
+    return out
+
+
+def _hand_files(sub):
+    folder = os.path.join(SRC, sub)
+    for f in sorted(os.listdir(folder)):
+        p = os.path.join(folder, f)
+        if f.endswith(".txt") and "Generated by dev/generate.py" not in open(p, encoding="utf-8-sig").read(200):
+            yield open(p, encoding="utf-8-sig").read()
+
+
+def _value_table(modules):
+    """Script value name -> (share of GDP, scaled by the rival's strength)."""
+    texts = list(_hand_files("common/script_values")) + [v for mm in modules for v in mm.values]
+    table = {}
+    for text in texts:
+        for name, body in _blocks(text).items():
+            if not re.search(r"value\s*=\s*gdp\b", body):
+                continue
+            if re.search(r"multiply\s*=\s*var:", body):
+                table[name] = None  # depends on a variable: no fixed share to show
+                continue
+            mults = re.findall(r"multiply\s*=\s*(-?[0-9.]+)", body)
+            share = float(mults[0]) if mults else 1.0
+            table[name] = (share, "mca_rival_strength" in body)
+    return table
+
+
+def _mod_table():
+    table = dict(ALL_MODS)
+    for text in _hand_files("common/modifiers"):
+        for name, body in _blocks(text).items():
+            table[name] = {k: float(v) for k, v in re.findall(r"(\w+)\s*=\s*(-?[0-9.]+)", body)}
+    return table
+
+
+def summary_key(effect, mods, values):
+    """The mca_sum_ key for an option's effects, or None when no line is needed."""
+    if re.search(r"\brandom_list\b|\brandom\s*=\s*\{", effect):
+        return None  # the outcome is uncertain, so a sum would mislead
+    cheer = sum(int(n) * (-1 if minus else 1)
+                for minus, n in re.findall(r"\bmca_cheer_(minus_)?(\d+)\s*=\s*yes", effect))
+    money, rival = 0.0, False
+    if any(values.get(n, ()) is None for n in re.findall(r"add_treasury\s*=\s*(?:\{\s*value\s*=\s*)?(\w+)", effect)):
+        return None
+    for name, mult in re.findall(r"add_treasury\s*=\s*\{\s*value\s*=\s*(\w+)\s+multiply\s*=\s*(-?[0-9.]+)\s*\}", effect):
+        if name in values:
+            money += values[name][0] * float(mult)
+            rival |= values[name][1]
+    for name in re.findall(r"add_treasury\s*=\s*([A-Za-z_]\w*)", effect):
+        if name in values:
+            money += values[name][0]
+            rival |= values[name][1]
+    auth = legit = 0
+    for name in re.findall(r"add_modifier\s*=\s*\{\s*name\s*=\s*(\w+)", effect):
+        t = mods.get(name, {})
+        auth += int(round(float(t.get("country_authority_add", 0))))
+        legit += int(round(float(t.get("country_legitimacy_base_add", 0))))
+    if not (money or auth or legit):
+        return None
+    parts = []
+    if cheer:
+        parts.append(f"c{cheer}" if cheer > 0 else f"cm{-cheer}")
+    if money:
+        code = MONEY_CODES.get(round(abs(money), 4))
+        if code is None:
+            raise SystemExit(f"no summary text for a treasury change of {money} of GDP")
+        parts.append(("tr" if rival else "t") + ("g" if money > 0 else "") + code)
+    if auth:
+        parts.append(f"a{auth}" if auth > 0 else f"am{-auth}")
+    if legit:
+        parts.append(f"l{legit}" if legit > 0 else f"lm{-legit}")
+    return "mca_sum_" + "_".join(parts)
+
+
+def summary_text(key):
+    """The localization text for a mca_sum_ key: references to translated words, and numbers."""
+    out = []
+    for tok in key[len("mca_sum_"):].split("_"):
+        mt = re.fullmatch(r"(cm|c|am|a|lm|l)(\d+)", tok)
+        if mt:
+            label = {"c": "cheer", "a": "authority", "l": "legitimacy"}[mt.group(1)[0]]
+            out.append(f"${'mca_sum_' + label}$ {'-' if mt.group(1).endswith('m') else '+'}{mt.group(2)}")
+        else:
+            out.append(f"$mca_sum_w_{tok}$")
+    return "$mca_sum_lead$ " + " · ".join(out)
+
+
+def money_atoms():
+    """The words for each treasury change a summary can show (key suffix -> English)."""
+    pct = {"05": "0.5", "1": "1", "15": "1.5", "2": "2"}
+    dbl = {"05": "1", "1": "2", "15": "3", "2": "4"}
+    atoms = {}
+    for c, p in pct.items():
+        atoms[f"t{c}"] = f"Treasury -{p}% of GDP"
+        atoms[f"tg{c}"] = f"Treasury +{p}% of GDP"
+        atoms[f"tr{c}"] = f"Treasury -{p}% to -{dbl[c]}% of GDP, by the rival's size"
+        atoms[f"trg{c}"] = f"Treasury +{p}% to +{dbl[c]}% of GDP, by the rival's size"
+    return atoms
+
+
+def resolve_summaries(modules):
+    """Puts the summary line into every generated option. Returns the keys in use."""
+    mods, values = _mod_table(), _value_table(modules)
+    used = set()
+    for mm in modules:
+        def fill(mt):
+            key = summary_key(SUM_PENDING[int(mt.group(1))], mods, values)
+            if key:
+                used.add(key)
+                return f"\t\tcustom_tooltip = {key}"
+            return "\x00"
+        mm.events = [re.sub(r"\t\t#MCA_SUM_(\d+)#", fill, e).replace("\x00\n", "") for e in mm.events]
+    for text in _hand_files("events"):
+        used.update(SUM_KEY.findall(text))
+    return sorted(used), mods, values

@@ -131,6 +131,7 @@ mca_rival.2 = {
 	option = {
 		name = mca_rival.2.a
 		default_option = yes
+		custom_tooltip = mca_sum_c15_l5
 		add_modifier = { name = mca_rival_gloat months = 60 }
 		mca_cheer_15 = yes
 	}
@@ -185,6 +186,7 @@ mca_rival.3 = {
 	option = {
 		name = mca_rival.3.a
 		default_option = yes
+		custom_tooltip = mca_sum_c25_l5
 		add_modifier = { name = mca_ten_christmases_on_top }
 		mca_cheer_25 = yes
 	}
@@ -307,6 +309,7 @@ mca_rival.6 = {
 	option = {
 		name = mca_rival.6.a
 		default_option = yes
+		custom_tooltip = mca_sum_lm5
 		add_modifier = { name = mca_rival_gap months = 24 }
 	}
 	after = {
@@ -358,6 +361,7 @@ mca_rival.10 = {
 	}
 	option = {
 		name = mca_rival.10.b
+		custom_tooltip = mca_sum_tr05
 		add_treasury = mca_rival_small_cost
 		add_modifier = { name = mca_rival_trade_deal months = 24 }
 		change_relations = { country = scope:mca_rival value = 10 }
@@ -391,6 +395,7 @@ mca_rival.11 = {
 	option = {
 		name = mca_rival.11.a
 		default_option = yes
+		custom_tooltip = mca_sum_tr05
 		add_treasury = mca_rival_small_cost
 		add_modifier = { name = mca_rival_kept_engineers months = 36 }
 	}
@@ -483,6 +488,7 @@ mca_rival.13 = {
 	option = {
 		name = mca_rival.13.a
 		default_option = yes
+		custom_tooltip = mca_sum_c10_tr1
 		add_treasury = mca_rival_big_cost
 		add_modifier = { name = mca_rival_outdone_fair months = 60 }
 		mca_cheer_10 = yes
@@ -521,6 +527,7 @@ mca_rival.14 = {
 	option = {
 		name = mca_rival.14.a
 		default_option = yes
+		custom_tooltip = mca_sum_l5
 		add_modifier = { name = mca_rival_spy_expelled months = 12 }
 		change_relations = { country = scope:mca_rival value = -25 }
 	}
@@ -763,16 +770,19 @@ mca_rival.20 = {
 	option = {
 		name = mca_rival.20.a
 		default_option = yes
+		custom_tooltip = mca_sum_tr1
 		add_treasury = mca_rival_big_cost
 	}
 	option = {
 		name = mca_rival.20.b
+		custom_tooltip = mca_sum_l2
 		add_modifier = { name = mca_rival_bonds_defended months = 24 }
 		if = { limit = { mca_rival_ratio < 67 } add_modifier = { name = mca_rival_bonds_big months = 12 } }
 		else = { add_modifier = { name = mca_rival_bonds_small months = 12 } }
 	}
 	option = {
 		name = mca_rival.20.c
+		custom_tooltip = mca_sum_lm3
 		if = { limit = { mca_rival_ratio < 67 } add_modifier = { name = mca_rival_bonds_big months = 24 } }
 		else = { add_modifier = { name = mca_rival_bonds_small months = 24 } }
 	}
@@ -813,6 +823,7 @@ mca_rival.21 = {
 	option = {
 		name = mca_rival.21.a
 		default_option = yes
+		custom_tooltip = mca_sum_tr05
 		add_modifier = { name = mca_rival_counter_coalition months = 24 }
 		add_treasury = mca_rival_small_cost
 	}
@@ -863,16 +874,19 @@ mca_rival.22 = {
 	option = {
 		name = mca_rival.22.a
 		default_option = yes
+		custom_tooltip = mca_sum_l5
 		add_modifier = { name = mca_rival_agitators_exposed months = 24 }
 		change_relations = { country = scope:mca_rival value = -20 }
 	}
 	option = {
 		name = mca_rival.22.b
+		custom_tooltip = mca_sum_tr05
 		add_treasury = mca_rival_small_cost
 		if = { limit = { exists = ig:ig_trade_unions } ig:ig_trade_unions = { add_modifier = { name = mca_ig_pleased months = 24 } } }
 	}
 	option = {
 		name = mca_rival.22.c
+		custom_tooltip = mca_sum_lm15
 		if = { limit = { mca_rival_ratio < 67 } add_modifier = { name = mca_rival_agitators_big months = 24 } }
 		else = { add_modifier = { name = mca_rival_agitators_small months = 24 } }
 	}
@@ -912,6 +926,7 @@ mca_rival.23 = {
 	option = {
 		name = mca_rival.23.a
 		default_option = yes
+		custom_tooltip = mca_sum_tr05
 		add_treasury = mca_rival_small_cost
 		add_modifier = { name = mca_rival_homecoming months = 36 }
 	}
@@ -946,6 +961,7 @@ mca_rival.24 = {
 	option = {
 		name = mca_rival.24.a
 		default_option = yes
+		custom_tooltip = mca_sum_tr05
 		add_treasury = mca_rival_small_cost
 		add_modifier = { name = mca_rival_maneuvers_answered months = 24 }
 		if = { limit = { exists = ig:ig_armed_forces } ig:ig_armed_forces = { add_modifier = { name = mca_ig_pleased months = 24 } } }
@@ -957,6 +973,7 @@ mca_rival.24 = {
 	}
 	option = {
 		name = mca_rival.24.c
+		custom_tooltip = mca_sum_lm3
 		add_modifier = { name = mca_rival_maneuvers_ignored months = 12 }
 	}
 }
@@ -989,6 +1006,7 @@ mca_rival.25 = {
 	option = {
 		name = mca_rival.25.a
 		default_option = yes
+		custom_tooltip = mca_sum_tr1
 		add_treasury = mca_rival_big_cost
 		add_modifier = { name = mca_rival_shipping_own months = 24 }
 	}
@@ -998,6 +1016,7 @@ mca_rival.25 = {
 	}
 	option = {
 		name = mca_rival.25.c
+		custom_tooltip = mca_sum_tr05
 		add_treasury = mca_rival_small_cost
 		change_relations = { country = scope:mca_rival value = 10 }
 		if = { limit = { exists = ig:ig_petty_bourgeoisie } ig:ig_petty_bourgeoisie = { add_modifier = { name = mca_ig_pleased months = 12 } } }
@@ -1027,6 +1046,7 @@ mca_rival.26 = {
 	option = {
 		name = mca_rival.26.a
 		default_option = yes
+		custom_tooltip = mca_sum_tr05
 		add_treasury = mca_rival_small_cost
 		add_modifier = { name = mca_rival_spice_own months = 24 }
 	}

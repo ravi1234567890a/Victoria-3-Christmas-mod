@@ -116,6 +116,7 @@ mca_cycle.11 = {
 	option = {
 		name = mca_cycle.11.a
 		default_option = yes
+		custom_tooltip = mca_sum_t05
 		add_treasury = mca_cycle_cost_half
 		add_modifier = { name = mca_cycle_recovery_push months = 12 }
 		set_variable = mca_cycle_pushed
@@ -197,6 +198,7 @@ mca_cycle.13 = {
 	}
 	option = {
 		name = mca_cycle.13.b
+		custom_tooltip = mca_sum_tg05
 		add_treasury = mca_cycle_gain_half
 		set_variable = mca_cycle_cooled
 	}
@@ -301,6 +303,7 @@ mca_cycle.15 = {
 	option = {
 		name = mca_cycle.15.a
 		default_option = yes
+		custom_tooltip = mca_sum_t2
 		add_treasury = mca_cycle_cost_two
 		set_variable = mca_cycle_bailout
 		if = { limit = { exists = ig:ig_industrialists } ig:ig_industrialists = { add_modifier = { name = mca_ig_pleased months = 24 } } }
@@ -317,6 +320,7 @@ mca_cycle.15 = {
 		trigger = {
 			mca_cycle_state_economy = yes
 		}
+		custom_tooltip = mca_sum_t1_l5
 		add_treasury = mca_cycle_cost_one
 		set_variable = mca_cycle_bailout
 		add_modifier = { name = mca_ref_press months = 24 }
@@ -341,6 +345,7 @@ mca_cycle.16 = {
 	option = {
 		name = mca_cycle.16.a
 		default_option = yes
+		custom_tooltip = mca_sum_t15
 		add_treasury = mca_cycle_cost_onehalf
 		add_modifier = { name = mca_cycle_snow_works months = 24 }
 		set_variable = mca_cycle_public_works
@@ -348,12 +353,14 @@ mca_cycle.16 = {
 	}
 	option = {
 		name = mca_cycle.16.b
+		custom_tooltip = mca_sum_c10_t1
 		add_treasury = mca_cycle_cost_one
 		add_modifier = { name = mca_cycle_soup months = 12 }
 		mca_cheer_10 = yes
 	}
 	option = {
 		name = mca_cycle.16.c
+		custom_tooltip = mca_sum_tg05_lm5
 		add_treasury = mca_cycle_gain_half
 		add_modifier = { name = mca_cycle_belt months = 24 }
 		set_variable = mca_cycle_austerity
@@ -379,6 +386,7 @@ mca_cycle.20 = {
 	option = {
 		name = mca_cycle.20.a
 		default_option = yes
+		custom_tooltip = mca_sum_t05
 		add_treasury = mca_cycle_cost_half
 		add_modifier = { name = mca_cycle_icebreakers months = 6 }
 	}
@@ -417,6 +425,7 @@ mca_cycle.21 = {
 	option = {
 		name = mca_cycle.21.a
 		default_option = yes
+		custom_tooltip = mca_sum_c10_t1
 		add_treasury = mca_cycle_cost_one
 		add_modifier = { name = mca_cycle_famine_relief months = 12 }
 		mca_cheer_10 = yes
@@ -462,11 +471,13 @@ mca_cycle.22 = {
 	option = {
 		name = mca_cycle.22.a
 		default_option = yes
+		custom_tooltip = mca_sum_tg05
 		add_treasury = mca_cycle_gain_half
 		set_variable = mca_cycle_hot
 	}
 	option = {
 		name = mca_cycle.22.b
+		custom_tooltip = mca_sum_l5
 		add_modifier = { name = mca_ref_press months = 12 }
 		set_variable = mca_cycle_cooled
 	}
@@ -505,12 +516,14 @@ mca_cycle.23 = {
 	option = {
 		name = mca_cycle.23.a
 		default_option = yes
+		custom_tooltip = mca_sum_t1_l5
 		add_treasury = mca_cycle_cost_one
 		add_modifier = { name = mca_cycle_bank_guarantee months = 24 }
 		set_variable = mca_cycle_bailout
 	}
 	option = {
 		name = mca_cycle.23.b
+		custom_tooltip = mca_sum_lm5
 		add_modifier = { name = mca_cycle_belt months = 12 }
 		set_variable = mca_cycle_let_fail
 	}
@@ -607,6 +620,7 @@ mca_cycle.26 = {
 	option = {
 		name = mca_cycle.26.a
 		default_option = yes
+		custom_tooltip = mca_sum_c5_t05
 		add_treasury = mca_cycle_cost_half
 		add_modifier = { name = mca_cycle_winter_savings months = 60 }
 		mca_cheer_5 = yes
@@ -664,6 +678,7 @@ mca_cycle.27 = {
 	option = {
 		name = mca_cycle.27.a
 		default_option = yes
+		custom_tooltip = mca_sum_c10_t05
 		add_treasury = mca_cycle_cost_half
 		add_modifier = { name = mca_cycle_coat_drive months = 12 }
 		mca_cheer_10 = yes
@@ -715,6 +730,7 @@ mca_cycle.28 = {
 	}
 	option = {
 		name = mca_cycle.28.b
+		custom_tooltip = mca_sum_c10_t05_l3
 		add_treasury = mca_cycle_cost_half
 		add_modifier = { name = mca_cycle_tree_market months = 12 }
 		mca_cheer_10 = yes
@@ -761,6 +777,7 @@ mca_cycle.29 = {
 	}
 	option = {
 		name = mca_cycle.29.b
+		custom_tooltip = mca_sum_c15_t05
 		add_treasury = mca_cycle_cost_half
 		add_modifier = { name = mca_cycle_mulled_wine months = 12 }
 		mca_cheer_15 = yes

@@ -121,6 +121,7 @@ mca_wish.1 = {
 			has_variable = mca_offer_workshop
 		}
 		custom_tooltip = mca_wish_workshop_offer_tt
+		custom_tooltip = mca_wish_workshop_path_tt
 		set_variable = mca_wish_active
 		set_variable = { name = mca_wish_current value = flag:workshop }
 		add_journal_entry = { type = je_mca_wish_workshop_1 }
@@ -132,6 +133,7 @@ mca_wish.1 = {
 			has_variable = mca_offer_market
 		}
 		custom_tooltip = mca_wish_market_offer_tt
+		custom_tooltip = mca_wish_market_path_tt
 		set_variable = mca_wish_active
 		set_variable = { name = mca_wish_current value = flag:market }
 		add_journal_entry = { type = je_mca_wish_market_1 }
@@ -143,6 +145,7 @@ mca_wish.1 = {
 			has_variable = mca_offer_knowledge
 		}
 		custom_tooltip = mca_wish_knowledge_offer_tt
+		custom_tooltip = mca_wish_knowledge_path_tt
 		set_variable = mca_wish_active
 		set_variable = { name = mca_wish_current value = flag:knowledge }
 		add_journal_entry = { type = je_mca_wish_knowledge_1 }
@@ -154,6 +157,7 @@ mca_wish.1 = {
 			has_variable = mca_offer_hearth
 		}
 		custom_tooltip = mca_wish_hearth_offer_tt
+		custom_tooltip = mca_wish_hearth_path_tt
 		set_variable = mca_wish_active
 		set_variable = { name = mca_wish_current value = flag:hearth }
 		add_journal_entry = { type = je_mca_wish_hearth_1 }
@@ -165,6 +169,7 @@ mca_wish.1 = {
 			has_variable = mca_offer_nicelist
 		}
 		custom_tooltip = mca_wish_nicelist_offer_tt
+		custom_tooltip = mca_wish_nicelist_path_tt
 		set_variable = mca_wish_active
 		set_variable = { name = mca_wish_current value = flag:nicelist }
 		add_journal_entry = { type = je_mca_wish_nicelist_1 }
@@ -176,6 +181,7 @@ mca_wish.1 = {
 			has_variable = mca_offer_stockings
 		}
 		custom_tooltip = mca_wish_stockings_offer_tt
+		custom_tooltip = mca_wish_stockings_path_tt
 		set_variable = mca_wish_active
 		set_variable = { name = mca_wish_current value = flag:stockings }
 		add_journal_entry = { type = je_mca_wish_stockings_1 }
@@ -187,6 +193,7 @@ mca_wish.1 = {
 			has_variable = mca_offer_nutcracker
 		}
 		custom_tooltip = mca_wish_nutcracker_offer_tt
+		custom_tooltip = mca_wish_nutcracker_path_tt
 		set_variable = mca_wish_active
 		set_variable = { name = mca_wish_current value = flag:nutcracker }
 		add_journal_entry = { type = je_mca_wish_nutcracker_1 }
@@ -198,6 +205,7 @@ mca_wish.1 = {
 			has_variable = mca_offer_icebreaker
 		}
 		custom_tooltip = mca_wish_icebreaker_offer_tt
+		custom_tooltip = mca_wish_icebreaker_path_tt
 		set_variable = mca_wish_active
 		set_variable = { name = mca_wish_current value = flag:icebreaker }
 		add_journal_entry = { type = je_mca_wish_icebreaker_1 }
@@ -209,6 +217,7 @@ mca_wish.1 = {
 			has_variable = mca_offer_giant
 		}
 		custom_tooltip = mca_wish_giant_offer_tt
+		custom_tooltip = mca_wish_giant_path_tt
 		set_variable = mca_wish_active
 		set_variable = { name = mca_wish_current value = flag:giant }
 		add_journal_entry = { type = je_mca_wish_giant_1 }
@@ -220,6 +229,7 @@ mca_wish.1 = {
 			has_variable = mca_offer_cards
 		}
 		custom_tooltip = mca_wish_cards_offer_tt
+		custom_tooltip = mca_wish_cards_path_tt
 		set_variable = mca_wish_active
 		set_variable = { name = mca_wish_current value = flag:cards }
 		add_journal_entry = { type = je_mca_wish_cards_1 }
@@ -231,6 +241,7 @@ mca_wish.1 = {
 			has_variable = mca_offer_schools
 		}
 		custom_tooltip = mca_wish_schools_offer_tt
+		custom_tooltip = mca_wish_schools_path_tt
 		set_variable = mca_wish_active
 		set_variable = { name = mca_wish_current value = flag:schools }
 		add_journal_entry = { type = je_mca_wish_schools_1 }
@@ -356,6 +367,7 @@ mca_wish.13 = {
 		if = { limit = { exists = ig:ig_industrialists } ig:ig_industrialists = { add_modifier = { name = mca_ig_delighted months = 60 } } }
 		mca_cheer_25 = yes
 		custom_tooltip = mca_wish_done_tt_workshop
+		mca_album_mark = { FLAG = mca_seen_mca_wish_13_a CAT = end }
 	}
 	option = {
 		name = mca_wish.13.b
@@ -363,9 +375,11 @@ mca_wish.13 = {
 		if = { limit = { exists = ig:ig_trade_unions } ig:ig_trade_unions = { add_modifier = { name = mca_ig_delighted months = 60 } } }
 		mca_cheer_25 = yes
 		custom_tooltip = mca_wish_done_tt_workshop
+		mca_album_mark = { FLAG = mca_seen_mca_wish_13_b CAT = end }
 	}
 	after = {
 		set_variable = mca_wish_done_workshop
+		set_variable = { name = mca_last_wish value = flag:workshop }
 		remove_variable = mca_wish_active
 		remove_variable = mca_wish_current
 		if = { limit = { NOT = { has_variable = mca_wishes_granted } } set_variable = { name = mca_wishes_granted value = 0 } }
@@ -376,7 +390,7 @@ mca_wish.13 = {
 			trigger_event = { id = mca_wish.3 days = 3 popup = yes }
 		}
 		if = {
-			limit = { var:mca_wishes_granted >= 10 NOT = { has_variable = mca_wish_all } }
+			limit = { var:mca_wishes_granted >= 11 NOT = { has_variable = mca_wish_all } }
 			set_variable = mca_wish_all
 			trigger_event = { id = mca_wish.4 days = 5 popup = yes }
 		}
@@ -471,6 +485,7 @@ mca_wish.23 = {
 		if = { limit = { exists = ig:ig_petty_bourgeoisie } ig:ig_petty_bourgeoisie = { add_modifier = { name = mca_ig_delighted months = 60 } } }
 		mca_cheer_25 = yes
 		custom_tooltip = mca_wish_done_tt_market
+		mca_album_mark = { FLAG = mca_seen_mca_wish_23_a CAT = end }
 	}
 	option = {
 		name = mca_wish.23.b
@@ -478,9 +493,11 @@ mca_wish.23 = {
 		if = { limit = { exists = ig:ig_industrialists } ig:ig_industrialists = { add_modifier = { name = mca_ig_delighted months = 60 } } }
 		mca_cheer_25 = yes
 		custom_tooltip = mca_wish_done_tt_market
+		mca_album_mark = { FLAG = mca_seen_mca_wish_23_b CAT = end }
 	}
 	after = {
 		set_variable = mca_wish_done_market
+		set_variable = { name = mca_last_wish value = flag:market }
 		remove_variable = mca_wish_active
 		remove_variable = mca_wish_current
 		if = { limit = { NOT = { has_variable = mca_wishes_granted } } set_variable = { name = mca_wishes_granted value = 0 } }
@@ -491,7 +508,7 @@ mca_wish.23 = {
 			trigger_event = { id = mca_wish.3 days = 3 popup = yes }
 		}
 		if = {
-			limit = { var:mca_wishes_granted >= 10 NOT = { has_variable = mca_wish_all } }
+			limit = { var:mca_wishes_granted >= 11 NOT = { has_variable = mca_wish_all } }
 			set_variable = mca_wish_all
 			trigger_event = { id = mca_wish.4 days = 5 popup = yes }
 		}
@@ -586,6 +603,7 @@ mca_wish.33 = {
 		if = { limit = { exists = ig:ig_intelligentsia } ig:ig_intelligentsia = { add_modifier = { name = mca_ig_delighted months = 60 } } }
 		mca_cheer_25 = yes
 		custom_tooltip = mca_wish_done_tt_knowledge
+		mca_album_mark = { FLAG = mca_seen_mca_wish_33_a CAT = end }
 	}
 	option = {
 		name = mca_wish.33.b
@@ -593,9 +611,11 @@ mca_wish.33 = {
 		if = { limit = { exists = ig:ig_trade_unions } ig:ig_trade_unions = { add_modifier = { name = mca_ig_delighted months = 60 } } }
 		mca_cheer_25 = yes
 		custom_tooltip = mca_wish_done_tt_knowledge
+		mca_album_mark = { FLAG = mca_seen_mca_wish_33_b CAT = end }
 	}
 	after = {
 		set_variable = mca_wish_done_knowledge
+		set_variable = { name = mca_last_wish value = flag:knowledge }
 		remove_variable = mca_wish_active
 		remove_variable = mca_wish_current
 		if = { limit = { NOT = { has_variable = mca_wishes_granted } } set_variable = { name = mca_wishes_granted value = 0 } }
@@ -606,7 +626,7 @@ mca_wish.33 = {
 			trigger_event = { id = mca_wish.3 days = 3 popup = yes }
 		}
 		if = {
-			limit = { var:mca_wishes_granted >= 10 NOT = { has_variable = mca_wish_all } }
+			limit = { var:mca_wishes_granted >= 11 NOT = { has_variable = mca_wish_all } }
 			set_variable = mca_wish_all
 			trigger_event = { id = mca_wish.4 days = 5 popup = yes }
 		}
@@ -698,6 +718,7 @@ mca_wish.42 = {
 	}
 	option = {
 		name = mca_wish.42.b
+		custom_tooltip = mca_sum_c15_l10
 		add_modifier = { name = mca_wish_hearth_2_b months = 240 }
 		mca_cheer_15 = yes
 		custom_tooltip = mca_wish_next_tt_hearth_2
@@ -749,16 +770,20 @@ mca_wish.43 = {
 		if = { limit = { exists = ig:ig_trade_unions } ig:ig_trade_unions = { add_modifier = { name = mca_ig_delighted months = 60 } } }
 		mca_cheer_25 = yes
 		custom_tooltip = mca_wish_done_tt_hearth
+		mca_album_mark = { FLAG = mca_seen_mca_wish_43_a CAT = end }
 	}
 	option = {
 		name = mca_wish.43.b
+		custom_tooltip = mca_sum_c25_l15
 		add_modifier = { name = mca_wish_hearth_end_b }
 		if = { limit = { exists = ig:ig_petty_bourgeoisie } ig:ig_petty_bourgeoisie = { add_modifier = { name = mca_ig_delighted months = 60 } } }
 		mca_cheer_25 = yes
 		custom_tooltip = mca_wish_done_tt_hearth
+		mca_album_mark = { FLAG = mca_seen_mca_wish_43_b CAT = end }
 	}
 	after = {
 		set_variable = mca_wish_done_hearth
+		set_variable = { name = mca_last_wish value = flag:hearth }
 		remove_variable = mca_wish_active
 		remove_variable = mca_wish_current
 		if = { limit = { NOT = { has_variable = mca_wishes_granted } } set_variable = { name = mca_wishes_granted value = 0 } }
@@ -769,7 +794,7 @@ mca_wish.43 = {
 			trigger_event = { id = mca_wish.3 days = 3 popup = yes }
 		}
 		if = {
-			limit = { var:mca_wishes_granted >= 10 NOT = { has_variable = mca_wish_all } }
+			limit = { var:mca_wishes_granted >= 11 NOT = { has_variable = mca_wish_all } }
 			set_variable = mca_wish_all
 			trigger_event = { id = mca_wish.4 days = 5 popup = yes }
 		}
@@ -804,6 +829,7 @@ mca_wish.51 = {
 	option = {
 		name = mca_wish.51.a
 		default_option = yes
+		custom_tooltip = mca_sum_c10_a50
 		add_modifier = { name = mca_wish_nicelist_1_a months = 120 }
 		mca_cheer_10 = yes
 		custom_tooltip = mca_wish_next_tt_nicelist_1
@@ -896,20 +922,25 @@ mca_wish.53 = {
 	option = {
 		name = mca_wish.53.a
 		default_option = yes
+		custom_tooltip = mca_sum_c25_a100_l15
 		add_modifier = { name = mca_wish_nicelist_end_a }
 		if = { limit = { exists = ig:ig_landowners } ig:ig_landowners = { add_modifier = { name = mca_ig_delighted months = 60 } } }
 		mca_cheer_25 = yes
 		custom_tooltip = mca_wish_done_tt_nicelist
+		mca_album_mark = { FLAG = mca_seen_mca_wish_53_a CAT = end }
 	}
 	option = {
 		name = mca_wish.53.b
+		custom_tooltip = mca_sum_c25_l5
 		add_modifier = { name = mca_wish_nicelist_end_b }
 		if = { limit = { exists = ig:ig_intelligentsia } ig:ig_intelligentsia = { add_modifier = { name = mca_ig_delighted months = 60 } } }
 		mca_cheer_25 = yes
 		custom_tooltip = mca_wish_done_tt_nicelist
+		mca_album_mark = { FLAG = mca_seen_mca_wish_53_b CAT = end }
 	}
 	after = {
 		set_variable = mca_wish_done_nicelist
+		set_variable = { name = mca_last_wish value = flag:nicelist }
 		remove_variable = mca_wish_active
 		remove_variable = mca_wish_current
 		if = { limit = { NOT = { has_variable = mca_wishes_granted } } set_variable = { name = mca_wishes_granted value = 0 } }
@@ -920,7 +951,7 @@ mca_wish.53 = {
 			trigger_event = { id = mca_wish.3 days = 3 popup = yes }
 		}
 		if = {
-			limit = { var:mca_wishes_granted >= 10 NOT = { has_variable = mca_wish_all } }
+			limit = { var:mca_wishes_granted >= 11 NOT = { has_variable = mca_wish_all } }
 			set_variable = mca_wish_all
 			trigger_event = { id = mca_wish.4 days = 5 popup = yes }
 		}
@@ -1039,16 +1070,20 @@ mca_wish.63 = {
 		if = { limit = { exists = ig:ig_armed_forces } ig:ig_armed_forces = { add_modifier = { name = mca_ig_delighted months = 60 } } }
 		mca_cheer_25 = yes
 		custom_tooltip = mca_wish_done_tt_stockings
+		mca_album_mark = { FLAG = mca_seen_mca_wish_63_a CAT = end }
 	}
 	option = {
 		name = mca_wish.63.b
+		custom_tooltip = mca_sum_c25_l10
 		add_modifier = { name = mca_wish_stockings_end_b }
 		if = { limit = { exists = ig:ig_petty_bourgeoisie } ig:ig_petty_bourgeoisie = { add_modifier = { name = mca_ig_delighted months = 60 } } }
 		mca_cheer_25 = yes
 		custom_tooltip = mca_wish_done_tt_stockings
+		mca_album_mark = { FLAG = mca_seen_mca_wish_63_b CAT = end }
 	}
 	after = {
 		set_variable = mca_wish_done_stockings
+		set_variable = { name = mca_last_wish value = flag:stockings }
 		remove_variable = mca_wish_active
 		remove_variable = mca_wish_current
 		if = { limit = { NOT = { has_variable = mca_wishes_granted } } set_variable = { name = mca_wishes_granted value = 0 } }
@@ -1059,7 +1094,7 @@ mca_wish.63 = {
 			trigger_event = { id = mca_wish.3 days = 3 popup = yes }
 		}
 		if = {
-			limit = { var:mca_wishes_granted >= 10 NOT = { has_variable = mca_wish_all } }
+			limit = { var:mca_wishes_granted >= 11 NOT = { has_variable = mca_wish_all } }
 			set_variable = mca_wish_all
 			trigger_event = { id = mca_wish.4 days = 5 popup = yes }
 		}
@@ -1166,6 +1201,7 @@ mca_wish.73 = {
 		if = { limit = { exists = ig:ig_armed_forces } ig:ig_armed_forces = { add_modifier = { name = mca_ig_delighted months = 60 } } }
 		mca_cheer_25 = yes
 		custom_tooltip = mca_wish_done_tt_nutcracker
+		mca_album_mark = { FLAG = mca_seen_mca_wish_73_a CAT = end }
 	}
 	option = {
 		name = mca_wish.73.b
@@ -1173,9 +1209,11 @@ mca_wish.73 = {
 		if = { limit = { exists = ig:ig_rural_folk } ig:ig_rural_folk = { add_modifier = { name = mca_ig_delighted months = 60 } } }
 		mca_cheer_25 = yes
 		custom_tooltip = mca_wish_done_tt_nutcracker
+		mca_album_mark = { FLAG = mca_seen_mca_wish_73_b CAT = end }
 	}
 	after = {
 		set_variable = mca_wish_done_nutcracker
+		set_variable = { name = mca_last_wish value = flag:nutcracker }
 		remove_variable = mca_wish_active
 		remove_variable = mca_wish_current
 		if = { limit = { NOT = { has_variable = mca_wishes_granted } } set_variable = { name = mca_wishes_granted value = 0 } }
@@ -1186,7 +1224,7 @@ mca_wish.73 = {
 			trigger_event = { id = mca_wish.3 days = 3 popup = yes }
 		}
 		if = {
-			limit = { var:mca_wishes_granted >= 10 NOT = { has_variable = mca_wish_all } }
+			limit = { var:mca_wishes_granted >= 11 NOT = { has_variable = mca_wish_all } }
 			set_variable = mca_wish_all
 			trigger_event = { id = mca_wish.4 days = 5 popup = yes }
 		}
@@ -1281,6 +1319,7 @@ mca_wish.83 = {
 		if = { limit = { exists = ig:ig_armed_forces } ig:ig_armed_forces = { add_modifier = { name = mca_ig_delighted months = 60 } } }
 		mca_cheer_25 = yes
 		custom_tooltip = mca_wish_done_tt_icebreaker
+		mca_album_mark = { FLAG = mca_seen_mca_wish_83_a CAT = end }
 	}
 	option = {
 		name = mca_wish.83.b
@@ -1288,9 +1327,11 @@ mca_wish.83 = {
 		if = { limit = { exists = ig:ig_industrialists } ig:ig_industrialists = { add_modifier = { name = mca_ig_delighted months = 60 } } }
 		mca_cheer_25 = yes
 		custom_tooltip = mca_wish_done_tt_icebreaker
+		mca_album_mark = { FLAG = mca_seen_mca_wish_83_b CAT = end }
 	}
 	after = {
 		set_variable = mca_wish_done_icebreaker
+		set_variable = { name = mca_last_wish value = flag:icebreaker }
 		remove_variable = mca_wish_active
 		remove_variable = mca_wish_current
 		if = { limit = { NOT = { has_variable = mca_wishes_granted } } set_variable = { name = mca_wishes_granted value = 0 } }
@@ -1301,7 +1342,7 @@ mca_wish.83 = {
 			trigger_event = { id = mca_wish.3 days = 3 popup = yes }
 		}
 		if = {
-			limit = { var:mca_wishes_granted >= 10 NOT = { has_variable = mca_wish_all } }
+			limit = { var:mca_wishes_granted >= 11 NOT = { has_variable = mca_wish_all } }
 			set_variable = mca_wish_all
 			trigger_event = { id = mca_wish.4 days = 5 popup = yes }
 		}
@@ -1444,6 +1485,7 @@ mca_wish.93 = {
 		if = { limit = { exists = ig:ig_industrialists } ig:ig_industrialists = { add_modifier = { name = mca_ig_delighted months = 60 } } }
 		mca_cheer_25 = yes
 		custom_tooltip = mca_wish_done_tt_giant
+		mca_album_mark = { FLAG = mca_seen_mca_wish_93_a CAT = end }
 	}
 	option = {
 		name = mca_wish.93.b
@@ -1452,9 +1494,11 @@ mca_wish.93 = {
 		mca_cheer_25 = yes
 		if = { limit = { exists = var:mca_wish_giant } change_relations = { country = var:mca_wish_giant value = 50 } }
 		custom_tooltip = mca_wish_done_tt_giant
+		mca_album_mark = { FLAG = mca_seen_mca_wish_93_b CAT = end }
 	}
 	after = {
 		set_variable = mca_wish_done_giant
+		set_variable = { name = mca_last_wish value = flag:giant }
 		remove_variable = mca_wish_active
 		remove_variable = mca_wish_current
 		if = { limit = { NOT = { has_variable = mca_wishes_granted } } set_variable = { name = mca_wishes_granted value = 0 } }
@@ -1465,7 +1509,7 @@ mca_wish.93 = {
 			trigger_event = { id = mca_wish.3 days = 3 popup = yes }
 		}
 		if = {
-			limit = { var:mca_wishes_granted >= 10 NOT = { has_variable = mca_wish_all } }
+			limit = { var:mca_wishes_granted >= 11 NOT = { has_variable = mca_wish_all } }
 			set_variable = mca_wish_all
 			trigger_event = { id = mca_wish.4 days = 5 popup = yes }
 		}
@@ -1560,6 +1604,7 @@ mca_wish.103 = {
 		if = { limit = { exists = ig:ig_petty_bourgeoisie } ig:ig_petty_bourgeoisie = { add_modifier = { name = mca_ig_delighted months = 60 } } }
 		mca_cheer_25 = yes
 		custom_tooltip = mca_wish_done_tt_cards
+		mca_album_mark = { FLAG = mca_seen_mca_wish_103_a CAT = end }
 	}
 	option = {
 		name = mca_wish.103.b
@@ -1567,9 +1612,11 @@ mca_wish.103 = {
 		if = { limit = { exists = ig:ig_intelligentsia } ig:ig_intelligentsia = { add_modifier = { name = mca_ig_delighted months = 60 } } }
 		mca_cheer_25 = yes
 		custom_tooltip = mca_wish_done_tt_cards
+		mca_album_mark = { FLAG = mca_seen_mca_wish_103_b CAT = end }
 	}
 	after = {
 		set_variable = mca_wish_done_cards
+		set_variable = { name = mca_last_wish value = flag:cards }
 		remove_variable = mca_wish_active
 		remove_variable = mca_wish_current
 		if = { limit = { NOT = { has_variable = mca_wishes_granted } } set_variable = { name = mca_wishes_granted value = 0 } }
@@ -1580,7 +1627,7 @@ mca_wish.103 = {
 			trigger_event = { id = mca_wish.3 days = 3 popup = yes }
 		}
 		if = {
-			limit = { var:mca_wishes_granted >= 10 NOT = { has_variable = mca_wish_all } }
+			limit = { var:mca_wishes_granted >= 11 NOT = { has_variable = mca_wish_all } }
 			set_variable = mca_wish_all
 			trigger_event = { id = mca_wish.4 days = 5 popup = yes }
 		}
@@ -1675,6 +1722,7 @@ mca_wish.113 = {
 		if = { limit = { exists = ig:ig_intelligentsia } ig:ig_intelligentsia = { add_modifier = { name = mca_ig_delighted months = 60 } } }
 		mca_cheer_25 = yes
 		custom_tooltip = mca_wish_done_tt_schools
+		mca_album_mark = { FLAG = mca_seen_mca_wish_113_a CAT = end }
 	}
 	option = {
 		name = mca_wish.113.b
@@ -1682,9 +1730,11 @@ mca_wish.113 = {
 		if = { limit = { exists = ig:ig_rural_folk } ig:ig_rural_folk = { add_modifier = { name = mca_ig_delighted months = 60 } } }
 		mca_cheer_25 = yes
 		custom_tooltip = mca_wish_done_tt_schools
+		mca_album_mark = { FLAG = mca_seen_mca_wish_113_b CAT = end }
 	}
 	after = {
 		set_variable = mca_wish_done_schools
+		set_variable = { name = mca_last_wish value = flag:schools }
 		remove_variable = mca_wish_active
 		remove_variable = mca_wish_current
 		if = { limit = { NOT = { has_variable = mca_wishes_granted } } set_variable = { name = mca_wishes_granted value = 0 } }
@@ -1695,7 +1745,7 @@ mca_wish.113 = {
 			trigger_event = { id = mca_wish.3 days = 3 popup = yes }
 		}
 		if = {
-			limit = { var:mca_wishes_granted >= 10 NOT = { has_variable = mca_wish_all } }
+			limit = { var:mca_wishes_granted >= 11 NOT = { has_variable = mca_wish_all } }
 			set_variable = mca_wish_all
 			trigger_event = { id = mca_wish.4 days = 5 popup = yes }
 		}
@@ -1734,6 +1784,7 @@ mca_wish.2 = {
 	option = {
 		name = mca_wish.2.a
 		default_option = yes
+		custom_tooltip = mca_sum_lm5
 		custom_tooltip = mca_wish_retry_tt
 		add_modifier = { name = mca_wish_delayed months = 24 }
 		if = { limit = { var:mca_wish_faltered = flag:workshop_1 } add_journal_entry = { type = je_mca_wish_workshop_1 } }
@@ -1820,6 +1871,7 @@ mca_wish.3 = {
 	option = {
 		name = mca_wish.3.a
 		default_option = yes
+		custom_tooltip = mca_sum_c20_l5
 		add_modifier = { name = mca_wish_granter }
 		mca_cheer_20 = yes
 	}
@@ -1863,6 +1915,7 @@ mca_wish.4 = {
 	option = {
 		name = mca_wish.4.a
 		default_option = yes
+		custom_tooltip = mca_sum_c25_l10
 		add_modifier = { name = mca_wish_everything }
 		mca_cheer_25 = yes
 	}

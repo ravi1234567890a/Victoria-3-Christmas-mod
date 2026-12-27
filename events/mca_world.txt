@@ -33,6 +33,7 @@ mca_world.1 = {
 	}
 	immediate = {
 		mca_save_austin_scope = yes
+		mca_album_mark = { FLAG = mca_seen_mca_world_1 CAT = local }
 	}
 	option = {
 		name = mca_world.1.a
@@ -42,6 +43,7 @@ mca_world.1 = {
 	}
 	option = {
 		name = mca_world.1.b
+		custom_tooltip = mca_sum_c10_l8
 		add_modifier = { name = mca_fest_islamic_feast months = 12 }
 		mca_cheer_10 = yes
 	}
@@ -83,10 +85,12 @@ mca_world.2 = {
 	}
 	immediate = {
 		mca_save_austin_scope = yes
+		mca_album_mark = { FLAG = mca_seen_mca_world_2 CAT = local }
 	}
 	option = {
 		name = mca_world.2.a
 		default_option = yes
+		custom_tooltip = mca_sum_c10_l5
 		add_modifier = { name = mca_fest_jewish_lights months = 12 }
 		mca_cheer_10 = yes
 	}
@@ -133,6 +137,7 @@ mca_world.3 = {
 	}
 	immediate = {
 		mca_save_austin_scope = yes
+		mca_album_mark = { FLAG = mca_seen_mca_world_3 CAT = local }
 	}
 	option = {
 		name = mca_world.3.a
@@ -142,6 +147,7 @@ mca_world.3 = {
 	}
 	option = {
 		name = mca_world.3.b
+		custom_tooltip = mca_sum_c10_l8
 		add_modifier = { name = mca_fest_dharmic_lamps months = 12 }
 		mca_cheer_10 = yes
 	}
@@ -183,6 +189,7 @@ mca_world.4 = {
 	}
 	immediate = {
 		mca_save_austin_scope = yes
+		mca_album_mark = { FLAG = mca_seen_mca_world_4 CAT = local }
 	}
 	option = {
 		name = mca_world.4.a
@@ -233,6 +240,7 @@ mca_world.5 = {
 	}
 	immediate = {
 		mca_save_austin_scope = yes
+		mca_album_mark = { FLAG = mca_seen_mca_world_5 CAT = local }
 	}
 	option = {
 		name = mca_world.5.a
@@ -242,6 +250,7 @@ mca_world.5 = {
 	}
 	option = {
 		name = mca_world.5.b
+		custom_tooltip = mca_sum_c10_l8
 		add_modifier = { name = mca_fest_shinto_shrine months = 12 }
 		mca_cheer_10 = yes
 	}
@@ -283,15 +292,18 @@ mca_world.6 = {
 	}
 	immediate = {
 		mca_save_austin_scope = yes
+		mca_album_mark = { FLAG = mca_seen_mca_world_6 CAT = local }
 	}
 	option = {
 		name = mca_world.6.a
 		default_option = yes
+		custom_tooltip = mca_sum_c10_l5
 		add_modifier = { name = mca_fest_theravada_lanterns months = 12 }
 		mca_cheer_10 = yes
 	}
 	option = {
 		name = mca_world.6.b
+		custom_tooltip = mca_sum_c10_l8
 		add_modifier = { name = mca_fest_theravada_merit months = 12 }
 		mca_cheer_10 = yes
 	}
@@ -333,6 +345,7 @@ mca_world.7 = {
 	}
 	immediate = {
 		mca_save_austin_scope = yes
+		mca_album_mark = { FLAG = mca_seen_mca_world_7 CAT = local }
 	}
 	option = {
 		name = mca_world.7.a
@@ -342,6 +355,7 @@ mca_world.7 = {
 	}
 	option = {
 		name = mca_world.7.b
+		custom_tooltip = mca_sum_c10_l8
 		add_modifier = { name = mca_fest_animist_elders months = 12 }
 		mca_cheer_10 = yes
 	}
@@ -399,10 +413,12 @@ mca_world.8 = {
 	}
 	immediate = {
 		mca_save_austin_scope = yes
+		mca_album_mark = { FLAG = mca_seen_mca_world_8 CAT = local }
 	}
 	option = {
 		name = mca_world.8.a
 		default_option = yes
+		custom_tooltip = mca_sum_c10_l5
 		add_modifier = { name = mca_fest_secular_trees months = 12 }
 		mca_cheer_10 = yes
 	}
@@ -466,9 +482,13 @@ mca_world.20 = {
 		is_player = yes
 		mca_warm_christmas = yes
 	}
+	immediate = {
+		mca_album_mark = { FLAG = mca_seen_mca_world_20 CAT = fest }
+	}
 	option = {
 		name = mca_world.20.a
 		default_option = yes
+		custom_tooltip = mca_sum_c10_l5
 		add_modifier = { name = mca_heatwave_shade months = 6 }
 		mca_cheer_10 = yes
 	}
@@ -496,6 +516,9 @@ mca_world.21 = {
 	trigger = {
 		is_player = yes
 		mca_warm_christmas = yes
+	}
+	immediate = {
+		mca_album_mark = { FLAG = mca_seen_mca_world_21 CAT = fest }
 	}
 	option = {
 		name = mca_world.21.a
@@ -607,15 +630,20 @@ mca_world.30 = {
 	option = {
 		name = mca_world.30.a
 		default_option = yes
+		custom_tooltip = mca_sum_c5_l5
+		set_variable = { name = mca_ruler_choice value = 1 }
 		add_modifier = { name = mca_austin_ruler_friends months = 60 }
 		mca_cheer_5 = yes
 	}
 	option = {
 		name = mca_world.30.b
+		set_variable = { name = mca_ruler_choice value = 2 }
 		add_modifier = { name = mca_austin_ruler_advice months = 60 }
 	}
 	option = {
 		name = mca_world.30.c
+		custom_tooltip = mca_sum_a25
+		set_variable = { name = mca_ruler_choice value = 3 }
 		add_modifier = { name = mca_austin_ruler_tension months = 36 }
 	}
 }
@@ -760,11 +788,13 @@ mca_world.31 = {
 		mca_save_austin_scope = yes
 		if = { limit = { has_variable = mca_toast_alt } remove_variable = mca_toast_alt }
 		else = { set_variable = mca_toast_alt }
+		mca_memory_next = yes
 	}
 	option = {
 		name = mca_world.31.a
 		default_option = yes
 		mca_cheer_5 = yes
+		mca_album_mark = { FLAG = mca_seen_mca_world_31_a CAT = toast }
 	}
 	option = {
 		name = mca_world.31.b
@@ -772,6 +802,7 @@ mca_world.31 = {
 			is_at_war = yes
 		}
 		add_modifier = { name = mca_toast_underdogs months = 12 }
+		mca_album_mark = { FLAG = mca_seen_mca_world_31_b CAT = toast }
 	}
 	option = {
 		name = mca_world.31.c
@@ -780,6 +811,7 @@ mca_world.31 = {
 			is_at_war = no
 		}
 		add_modifier = { name = mca_toast_top months = 12 }
+		mca_album_mark = { FLAG = mca_seen_mca_world_31_c CAT = toast }
 	}
 	option = {
 		name = mca_world.31.e
@@ -788,6 +820,7 @@ mca_world.31 = {
 			is_at_war = no
 		}
 		add_modifier = { name = mca_toast_lessons months = 24 }
+		mca_album_mark = { FLAG = mca_seen_mca_world_31_e CAT = toast }
 	}
 	option = {
 		name = mca_world.31.g
@@ -796,7 +829,9 @@ mca_world.31 = {
 			NOT = { has_variable = mca_lost_war_recently }
 			gdp_ranking > 3
 		}
+		custom_tooltip = mca_sum_l5
 		add_modifier = { name = mca_toast_peace months = 12 }
+		mca_album_mark = { FLAG = mca_seen_mca_world_31_g CAT = toast }
 	}
 	option = {
 		name = mca_world.31.h
@@ -805,6 +840,7 @@ mca_world.31 = {
 			var:mca_gdp_growth < 0
 		}
 		add_modifier = { name = mca_toast_rebuild months = 12 }
+		mca_album_mark = { FLAG = mca_seen_mca_world_31_h CAT = toast }
 	}
 }
 
@@ -842,6 +878,7 @@ mca_world.32 = {
 	}
 	option = {
 		name = mca_world.32.b
+		custom_tooltip = mca_sum_l5
 		add_modifier = { name = mca_defeat_resolve months = 36 }
 	}
 }
