@@ -921,3 +921,123 @@ mca_rival.23 = {
 		else = { add_modifier = { name = mca_rival_brain_drain_small months = 24 } }
 	}
 }
+
+mca_rival.24 = {
+	type = country_event
+	placement = root
+	title = mca_rival.24.t
+	desc = mca_rival.24.d
+	flavor = mca_rival.24.f
+	event_image = { video = "europenorthamerica_before_the_battle" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+	duration = 3
+	cooldown = { months = 48 }
+	trigger = {
+		is_player = yes
+		exists = var:mca_rival
+		NOT = { var:mca_rival = root }
+		var:mca_rival = { army_size > root.army_size }
+		NOT = { has_war_with = var:mca_rival }
+	}
+	immediate = {
+		if = { limit = { exists = var:mca_rival } var:mca_rival = { save_scope_as = mca_rival } }
+	}
+	option = {
+		name = mca_rival.24.a
+		default_option = yes
+		add_treasury = mca_rival_small_cost
+		add_modifier = { name = mca_rival_maneuvers_answered months = 24 }
+		if = { limit = { exists = ig:ig_armed_forces } ig:ig_armed_forces = { add_modifier = { name = mca_ig_pleased months = 24 } } }
+	}
+	option = {
+		name = mca_rival.24.b
+		mca_cheer_10 = yes
+		change_relations = { country = scope:mca_rival value = 15 }
+	}
+	option = {
+		name = mca_rival.24.c
+		add_modifier = { name = mca_rival_maneuvers_ignored months = 12 }
+	}
+}
+
+mca_rival.25 = {
+	type = country_event
+	placement = root
+	title = mca_rival.25.t
+	desc = mca_rival.25.d
+	flavor = mca_rival.25.f
+	event_image = { video = "unspecific_steam_ship" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_trade.dds"
+	duration = 3
+	cooldown = { months = 48 }
+	trigger = {
+		is_player = yes
+		exists = var:mca_rival
+		NOT = { var:mca_rival = root }
+		var:mca_rival = {
+			OR = {
+				has_law = law_type:law_free_trade
+				navy_size > root.navy_size
+			}
+		}
+	}
+	immediate = {
+		if = { limit = { exists = var:mca_rival } var:mca_rival = { save_scope_as = mca_rival } }
+	}
+	option = {
+		name = mca_rival.25.a
+		default_option = yes
+		add_treasury = mca_rival_big_cost
+		add_modifier = { name = mca_rival_shipping_own months = 24 }
+	}
+	option = {
+		name = mca_rival.25.b
+		add_modifier = { name = mca_rival_shipping_squeezed months = 12 }
+	}
+	option = {
+		name = mca_rival.25.c
+		add_treasury = mca_rival_small_cost
+		change_relations = { country = scope:mca_rival value = 10 }
+		if = { limit = { exists = ig:ig_petty_bourgeoisie } ig:ig_petty_bourgeoisie = { add_modifier = { name = mca_ig_pleased months = 12 } } }
+	}
+}
+
+mca_rival.26 = {
+	type = country_event
+	placement = root
+	title = mca_rival.26.t
+	desc = mca_rival.26.d
+	flavor = mca_rival.26.f
+	event_image = { video = "asia_westerners_arriving" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_trade.dds"
+	duration = 3
+	cooldown = { months = 48 }
+	trigger = {
+		is_player = yes
+		exists = var:mca_rival
+		NOT = { var:mca_rival = root }
+		var:mca_rival = { any_scope_state = { count >= 3 is_incorporated = no } }
+	}
+	immediate = {
+		if = { limit = { exists = var:mca_rival } var:mca_rival = { save_scope_as = mca_rival } }
+	}
+	option = {
+		name = mca_rival.26.a
+		default_option = yes
+		add_treasury = mca_rival_small_cost
+		add_modifier = { name = mca_rival_spice_own months = 24 }
+	}
+	option = {
+		name = mca_rival.26.b
+		add_modifier = { name = mca_rival_spice_squeezed months = 12 }
+		mca_cheer_5 = yes
+	}
+	option = {
+		name = mca_rival.26.c
+		change_relations = { country = scope:mca_rival value = -15 }
+		add_modifier = { name = mca_rival_spice_squeezed months = 12 }
+	}
+}

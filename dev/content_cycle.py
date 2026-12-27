@@ -135,6 +135,9 @@ winter = f"""random_list = {{
 	10 = {{ trigger_event = {{ id = mca_cycle.24 days = 30 popup = yes }} }}
 	10 = {{ trigger = {{ var:mca_cycle_phase = 3 }} trigger_event = {{ id = mca_cycle.25 days = 30 popup = yes }} }}
 	10 = {{ trigger = {{ var:mca_cycle_phase <= 2 }} trigger_event = {{ id = mca_cycle.26 days = 30 popup = yes }} }}
+	10 = {{ trigger = {{ mca_cycle_has_cotton = yes }} trigger_event = {{ id = mca_cycle.27 days = 30 popup = yes }} }}
+	10 = {{ trigger = {{ mca_cycle_has_timber = yes }} trigger_event = {{ id = mca_cycle.28 days = 30 popup = yes }} }}
+	10 = {{ trigger = {{ mca_cycle_has_wine = yes }} trigger_event = {{ id = mca_cycle.29 days = 30 popup = yes }} }}
 }}
 """
 m.event(1, "", "", "", [], "", hidden=True,
@@ -324,3 +327,53 @@ when_taken = {
 	remove_variable = mca_cycle_off
 	remove_variable = mca_cycle_phase
 }""")
+
+# ------------------------------------------------------------ winter goods: shortages in a boom, gluts in a slump
+m.triggers.append("""# The country grows cotton, fells timber or makes wine
+mca_cycle_has_cotton = {
+	any_scope_state = { any_scope_building = { is_building_type = building_cotton_plantation } }
+}
+mca_cycle_has_timber = {
+	any_scope_state = { any_scope_building = { is_building_type = building_logging_camp } }
+}
+mca_cycle_has_wine = {
+	any_scope_state = { any_scope_building = { is_building_type = building_vineyard_plantation } }
+}
+""")
+GLUT = "has_variable = mca_cycle_phase\nvar:mca_cycle_phase >= 5"
+
+m.mod("mca_cycle_coat_drive", "The Winter Coat Drive", "The state bought up cloth and sewed coats for the poor.", "modifier_coins_positive.dds", state_standard_of_living_add=0.5)
+m.mod("mca_cycle_cotton_mills", "Cotton for the Mills", "Cheap cotton is keeping the cloth mills busy through the winter.", "modifier_gear_positive.dds", goods_output_fabric_mult=0.05)
+m.event(27, "The Winter Coat Problem", "",
+        "\"Cloth is cheap when nobody is buying, and dear when everybody is cold.\"",
+        [dict(text="Buy cloth and sew coats for the poor.", effect="add_treasury = mca_cycle_cost_half\nadd_modifier = { name = mca_cycle_coat_drive months = 12 }\nmca_cheer_10 = yes"),
+         dict(text="Help the mills spin more cloth.", effect="add_modifier = { name = mca_cycle_cotton_mills months = 24 }\n" + IGP("ig_industrialists")),
+         dict(text="Leave it to the drapers.", effect=IGP("ig_petty_bourgeoisie", "pleased", 12))],
+        "europenorthamerica_rich_and_poor", icon="event_trade.dds", trigger="is_player = yes\nmca_cycle_has_cotton = yes",
+        descs=[(GLUT, "With the economy frozen, nobody is buying cloth, and the cotton growers of [ROOT.GetCountry.GetName] have bales piled to the roof of every warehouse. Prices have collapsed. In the same streets, families who cannot afford a winter coat are wearing two summer ones.\n\nThe growers want the state to buy their cotton. The charities have a suggestion for what to do with it."),
+               (None, "Christmas orders for warm clothes have emptied the drapers' shelves across [ROOT.GetCountry.GetName]. The cloth mills cannot get enough cotton, the price of a winter coat has doubled since October, and the poorest families are going without.\n\nThe mill owners want help. The charities want coats.")],
+        extra="cooldown = { months = 36 }")
+
+m.mod("mca_cycle_timber_build", "The Timber Year", "Cheap timber went into new houses and workshops.", "modifier_gear_positive.dds", country_construction_add=10)
+m.mod("mca_cycle_tree_market", "A Christmas Tree for Every Home", "Every family in the cities has a Christmas tree this year.", "modifier_flag_positive.dds", country_legitimacy_base_add=3)
+m.event(28, "The Christmas Tree Trade", "",
+        "\"You can't build a house out of tinsel.\"",
+        [dict(text="Put the timber into new building.", effect="add_modifier = { name = mca_cycle_timber_build months = 12 }\n" + IGP("ig_industrialists", "pleased", 12)),
+         dict(text="A Christmas tree for every home.", effect="add_treasury = mca_cycle_cost_half\nadd_modifier = { name = mca_cycle_tree_market months = 12 }\nmca_cheer_10 = yes"),
+         dict(text="Let the timber merchants sort it out.", effect=IGP("ig_landowners", "pleased", 12))],
+        "unspecific_steam_ship", icon="event_trade.dds", trigger="is_player = yes\nmca_cycle_has_timber = yes",
+        descs=[(GLUT, "The slump has stopped the building trade, and the logging camps of [ROOT.GetCountry.GetName] have nowhere to send their timber. The rivers are jammed with floating logs, and the loggers have started cutting Christmas trees instead, selling them for pennies on every street corner.\n\nThe Treasury points out that timber has never been cheaper. Austin points out that Christmas trees have never been cheaper either."),
+               (None, "Builders, shipwrights and Christmas tree sellers are all fighting over the same timber this winter. The logging camps of [ROOT.GetCountry.GetName] cannot keep up, and the price of a Christmas tree in the capital is now higher than a week's wages.\n\nThe builders want the timber for houses. The city wants its Christmas trees.")],
+        extra="cooldown = { months = 36 }")
+
+m.mod("mca_cycle_wine_export", "The Christmas Wine Trade", "Our wine is on Christmas tables abroad.", "modifier_coins_positive.dds", goods_output_wine_mult=0.1)
+m.mod("mca_cycle_mulled_wine", "Mulled Wine for All", "The state bought the surplus and served it hot in every square.", "modifier_flag_positive.dds", state_standard_of_living_add=0.5)
+m.event(29, "The Mulled Wine Question", "",
+        "\"In vino, Christmas.\"",
+        [dict(text="Sell it abroad as Christmas wine.", effect="add_modifier = { name = mca_cycle_wine_export months = 24 }\n" + IGP("ig_landowners", "pleased", 12)),
+         dict(text="Mulled wine in every square, on the state.", effect="add_treasury = mca_cycle_cost_half\nadd_modifier = { name = mca_cycle_mulled_wine months = 12 }\nmca_cheer_15 = yes"),
+         dict(text="Let the market decide.", effect=IGP("ig_petty_bourgeoisie", "pleased", 12))],
+        "middleeast_middleclass_cafe", icon="event_trade.dds", trigger="is_player = yes\nmca_cycle_has_wine = yes",
+        descs=[(GLUT, "Nobody can afford wine in a slump, and the vineyards of [ROOT.GetCountry.GetName] are drowning in it. The cellars are full, last year's barrels are still unsold, and the growers are threatening to pour the new vintage into the river.\n\nAustin is horrified, and has suggested several better uses for it."),
+               (None, "Every Christmas table in [ROOT.GetCountry.GetName] wants wine this year, and the vineyards cannot keep up. The price of a bottle has doubled, the taverns are watering their mulled wine, and there have been arrests at a wine auction.\n\nThe growers want to sell abroad, where prices are higher still. The taverns want it kept at home.")],
+        extra="cooldown = { months = 36 }")

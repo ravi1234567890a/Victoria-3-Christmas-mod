@@ -89,6 +89,9 @@ mca_cycle.1 = {
 			10 = { trigger_event = { id = mca_cycle.24 days = 30 popup = yes } }
 			10 = { trigger = { var:mca_cycle_phase = 3 } trigger_event = { id = mca_cycle.25 days = 30 popup = yes } }
 			10 = { trigger = { var:mca_cycle_phase <= 2 } trigger_event = { id = mca_cycle.26 days = 30 popup = yes } }
+			10 = { trigger = { mca_cycle_has_cotton = yes } trigger_event = { id = mca_cycle.27 days = 30 popup = yes } }
+			10 = { trigger = { mca_cycle_has_timber = yes } trigger_event = { id = mca_cycle.28 days = 30 popup = yes } }
+			10 = { trigger = { mca_cycle_has_wine = yes } trigger_event = { id = mca_cycle.29 days = 30 popup = yes } }
 		}
 	}
 }
@@ -611,5 +614,159 @@ mca_cycle.26 = {
 	option = {
 		name = mca_cycle.26.b
 		mca_cheer_5 = yes
+	}
+}
+
+mca_cycle.27 = {
+	type = country_event
+	placement = root
+	title = mca_cycle.27.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					has_variable = mca_cycle_phase
+					var:mca_cycle_phase >= 5
+				}
+				desc = mca_cycle.27.d0
+			}
+			triggered_desc = {
+				desc = mca_cycle.27.d1
+			}
+		}
+	}
+	flavor = mca_cycle.27.f
+	event_image = {
+		trigger = { mca_art_asia = yes }
+		video = "asia_poor_people_moving"
+	}
+	event_image = {
+		trigger = { mca_art_middle_east = yes }
+		video = "middleeast_middleclass_cafe"
+	}
+	event_image = {
+		trigger = { mca_art_africa = yes }
+		video = "africa_city_center"
+	}
+	event_image = {
+		trigger = { mca_art_latin_america = yes }
+		video = "southamerica_aristocrats"
+	}
+	event_image = { video = "europenorthamerica_rich_and_poor" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_trade.dds"
+	duration = 3
+	cooldown = { months = 36 }
+	trigger = {
+		is_player = yes
+		mca_cycle_has_cotton = yes
+	}
+	option = {
+		name = mca_cycle.27.a
+		default_option = yes
+		add_treasury = mca_cycle_cost_half
+		add_modifier = { name = mca_cycle_coat_drive months = 12 }
+		mca_cheer_10 = yes
+	}
+	option = {
+		name = mca_cycle.27.b
+		add_modifier = { name = mca_cycle_cotton_mills months = 24 }
+		if = { limit = { exists = ig:ig_industrialists } ig:ig_industrialists = { add_modifier = { name = mca_ig_pleased months = 24 } } }
+	}
+	option = {
+		name = mca_cycle.27.c
+		if = { limit = { exists = ig:ig_petty_bourgeoisie } ig:ig_petty_bourgeoisie = { add_modifier = { name = mca_ig_pleased months = 12 } } }
+	}
+}
+
+mca_cycle.28 = {
+	type = country_event
+	placement = root
+	title = mca_cycle.28.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					has_variable = mca_cycle_phase
+					var:mca_cycle_phase >= 5
+				}
+				desc = mca_cycle.28.d0
+			}
+			triggered_desc = {
+				desc = mca_cycle.28.d1
+			}
+		}
+	}
+	flavor = mca_cycle.28.f
+	event_image = { video = "unspecific_steam_ship" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_trade.dds"
+	duration = 3
+	cooldown = { months = 36 }
+	trigger = {
+		is_player = yes
+		mca_cycle_has_timber = yes
+	}
+	option = {
+		name = mca_cycle.28.a
+		default_option = yes
+		add_modifier = { name = mca_cycle_timber_build months = 12 }
+		if = { limit = { exists = ig:ig_industrialists } ig:ig_industrialists = { add_modifier = { name = mca_ig_pleased months = 12 } } }
+	}
+	option = {
+		name = mca_cycle.28.b
+		add_treasury = mca_cycle_cost_half
+		add_modifier = { name = mca_cycle_tree_market months = 12 }
+		mca_cheer_10 = yes
+	}
+	option = {
+		name = mca_cycle.28.c
+		if = { limit = { exists = ig:ig_landowners } ig:ig_landowners = { add_modifier = { name = mca_ig_pleased months = 12 } } }
+	}
+}
+
+mca_cycle.29 = {
+	type = country_event
+	placement = root
+	title = mca_cycle.29.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					has_variable = mca_cycle_phase
+					var:mca_cycle_phase >= 5
+				}
+				desc = mca_cycle.29.d0
+			}
+			triggered_desc = {
+				desc = mca_cycle.29.d1
+			}
+		}
+	}
+	flavor = mca_cycle.29.f
+	event_image = { video = "middleeast_middleclass_cafe" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_trade.dds"
+	duration = 3
+	cooldown = { months = 36 }
+	trigger = {
+		is_player = yes
+		mca_cycle_has_wine = yes
+	}
+	option = {
+		name = mca_cycle.29.a
+		default_option = yes
+		add_modifier = { name = mca_cycle_wine_export months = 24 }
+		if = { limit = { exists = ig:ig_landowners } ig:ig_landowners = { add_modifier = { name = mca_ig_pleased months = 12 } } }
+	}
+	option = {
+		name = mca_cycle.29.b
+		add_treasury = mca_cycle_cost_half
+		add_modifier = { name = mca_cycle_mulled_wine months = 12 }
+		mca_cheer_15 = yes
+	}
+	option = {
+		name = mca_cycle.29.c
+		if = { limit = { exists = ig:ig_petty_bourgeoisie } ig:ig_petty_bourgeoisie = { add_modifier = { name = mca_ig_pleased months = 12 } } }
 	}
 }

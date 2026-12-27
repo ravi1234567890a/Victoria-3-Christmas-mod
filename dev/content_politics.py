@@ -133,6 +133,42 @@ crisis(20, "mca_austin_alive = yes", "Austin's Christmas Ultimatum",
         dict(text="Call his bluff.", effect="mca_cheer_minus_10 = yes")],
        "unspecific_politicians_arguing", "event_default.dds", 48)
 
+# ------------------------------------------------------------ crises tied to specific laws
+m.mod("mca_winter_lantern_march", "The Lantern March", "The government let the suffrage march reach the palace, and met its leaders.", "modifier_documents_positive.dds", country_legitimacy_base_add=5)
+m.mod("mca_winter_march_dispersed", "The March Was Dispersed", "Police broke up the Christmas suffrage march. The photographs are everywhere.", "modifier_fist_negative.dds", country_authority_add=25, country_legitimacy_base_add=-5)
+crisis(21, "OR = {\n\tis_enacting_law = law_type:law_universal_suffrage\n\tis_enacting_law = law_type:law_womens_suffrage\n}", "The Christmas Lantern March",
+       "On the longest night of the year, thousands of people have marched through the snow to the palace carrying paper lanterns, each one with a name written on it: the name of someone who cannot vote. They are singing carols with new words about the suffrage bill now before the chamber.\n\nThe police chief wants to clear the square before midnight.",
+       "\"A lantern for every voice that isn't heard.\"",
+       [dict(text="Let them reach the palace, and meet their leaders.", effect="add_law_progress = 0.1\nadd_modifier = { name = mca_winter_lantern_march months = 24 }\n" + ig("ig_intelligentsia") + "\n" + ig("ig_landowners", "displeased") + "\nmca_cheer_10 = yes"),
+        dict(text="Clear the square.", effect="add_law_progress = -0.1\nadd_modifier = { name = mca_winter_march_dispersed months = 24 }\n" + ig("ig_intelligentsia", "furious"))],
+       "europenorthamerica_sufferage", "event_election.dds", 48)
+
+m.mod("mca_winter_mill_children", "The Mill Children's Christmas", "The government closed the mills to children over Christmas, and the country noticed.", "modifier_documents_positive.dds", country_legitimacy_base_add=5)
+crisis(22, "OR = {\n\tis_enacting_law = law_type:law_worker_protections\n\tis_enacting_law = law_type:law_restricted_child_labor\n\tis_enacting_law = law_type:law_compulsory_primary_school\n}", "The Mill Children's Christmas",
+       "A newspaper has printed a photograph taken on Christmas Eve: a row of children, none older than ten, asleep against the looms of a cotton mill at midnight. The labor bill now before the chamber would stop it. The mill owners say the bill will close their mills.\n\nThe photograph is pinned up in every pub in the country.",
+       "\"Some children wake up to presents. Some wake up to the factory whistle.\"",
+       [dict(text="Close the mills to children over Christmas, by decree.", effect="add_law_progress = 0.1\nadd_modifier = { name = mca_winter_mill_children months = 24 }\n" + ig("ig_trade_unions") + "\n" + ig("ig_industrialists", "displeased") + "\nmca_cheer_10 = yes"),
+        dict(text="Compensate the mill owners to win them over.", effect="add_treasury = mca_winter_cost_half\nadd_law_progress = 0.05\n" + ig("ig_industrialists")),
+        dict(text="Let the bill take its course.", effect=ig("ig_trade_unions", "displeased"))],
+       "southamerica_factory_opening", "event_industry.dds", 48)
+
+m.mod("mca_winter_carol_allowed", "The Forbidden Carol", "The government let the banned carol be sung, and the country sang it.", "modifier_documents_positive.dds", country_legitimacy_base_add=5, country_authority_add=-25)
+m.mod("mca_winter_carol_banned", "The Carol Stays Banned", "The censors kept the carol banned. People hum it in the street anyway.", "modifier_documents_negative.dds", country_authority_add=25, country_radicals_from_legitimacy_mult=0.1)
+crisis(23, "OR = {\n\thas_law = law_type:law_censorship\n\thas_law = law_type:law_outlawed_dissent\n}", "The Forbidden Carol",
+       "The censors have banned a new Christmas carol. It is about a king who sends soldiers to stop the shepherds visiting the manger, and everyone knows which government it means. Choirs all over the country have announced they will sing it at midnight mass anyway.",
+       "\"You can ban the words. You cannot ban the tune.\"",
+       [dict(text="Let the choirs sing.", effect="add_modifier = { name = mca_winter_carol_allowed months = 24 }\n" + ig("ig_intelligentsia") + "\nmca_cheer_10 = yes"),
+        dict(text="Arrest the choirmasters.", effect="add_modifier = { name = mca_winter_carol_banned months = 24 }\n" + ig("ig_intelligentsia", "furious") + "\n" + ig("ig_devout", "displeased"))],
+       "middleeast_police_breaking_door", "event_newspaper.dds", 48)
+
+m.mod("mca_winter_serfs_feast", "The Christmas Feast for the Serfs", "The landlords were made to give their serfs a Christmas feast and a week of rest.", "modifier_documents_positive.dds", country_legitimacy_base_add=3)
+crisis(24, "has_law = law_type:law_serfdom", "The Serfs' Christmas Petition",
+       "Serfs from a hundred villages have walked to the capital through the snow with a petition. They do not ask for their freedom, not yet. They ask for an old custom that the landlords stopped keeping long ago: a Christmas feast, and a week without work.\n\nThe landlords say that if the serfs get a week this year, they will want a lifetime next year.",
+       "\"First a week. Then a lifetime.\"",
+       [dict(text="Make the landlords keep the old custom.", effect="add_modifier = { name = mca_winter_serfs_feast months = 36 }\n" + ig("ig_rural_folk") + "\n" + ig("ig_landowners", "displeased") + "\nmca_cheer_10 = yes"),
+        dict(text="Send the petitioners home.", effect=ig("ig_rural_folk", "furious") + "\n" + ig("ig_landowners"))],
+       "europenorthamerica_russian_serfs", "event_protest.dds", 60)
+
 # ------------------------------------------------------------ dispatcher
 pick = "random_list = {\n\t40 = { }\n" + "".join(
     (f"\t10 = {{\n\t\ttrigger = {{\n" + "".join(f"\t\t\t{l}\n" for l in cond.split("\n")) + "\t\t}\n" if cond else "\t10 = {\n")

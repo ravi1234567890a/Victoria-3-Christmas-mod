@@ -1,4 +1,4 @@
-"""Austin's Christmas Wishes: a random draw of 3 of 10 long-term national goals.
+"""Austin's Christmas Wishes: a random draw of 3 of 11 long-term national goals.
 
 Each wish has three tiers (First Snow, Deep Winter, Christmas Miracle). Goals are
 set relative to the country's own size when a tier starts, so every wish works
@@ -178,15 +178,37 @@ wish(key="cards", name="Christmas Cards to the World", video="africa_diplomats_n
             ("The Christmas Concert of Nations", "Our capital hosts the world's diplomats every December, and the great disputes are settled over mulled wine.",
              dict(country_prestige_add=25, country_infamy_decay_mult=0.4), "ig_intelligentsia")]})
 
-SHORT = {'workshop': "an economy that makes the whole world's Christmas presents", 'market': "a nation at the center of the world's winter markets", 'knowledge': 'a nation of inventors with a new marvel every Christmas', 'hearth': 'a nation where no family spends Christmas cold or hungry', 'nicelist': 'a government so trusted that even Santa would vote for it', 'stockings': "more provinces fully part of the nation's Christmas family", 'nutcracker': "an army as steadfast as the Nutcracker's", 'icebreaker': 'a navy that sails when the harbors freeze', 'giant': 'overtaking the biggest economy in the world', 'cards': 'a Christmas card from every capital in the world'}
+wish(key="schools", name="A School in Every Village", video="europenorthamerica_art_gallery", icon="event_newspaper.dds",
+     elig="literacy_rate < 0.7", metric="root.mca_wish_literacy_pct",
+     goals={1: add(6), 2: add(8), 3: add(10)},
+     offer="Austin wishes for a school in every village, so that every child in the country can read the Christmas cards they are sent. Raise our literacy.",
+     goal={1: "Raise literacy by 6 points.", 2: "Raise literacy by 8 more points.", 3: "Raise literacy by 10 more points."},
+     rewards={
+        1: [("A Christmas book for every child.", dict(country_weekly_innovation_mult=0.05)),
+            ("Night classes for the workers.", dict(state_standard_of_living_add=0.5))],
+        2: [("Train a teacher for every village.", dict(country_weekly_innovation_mult=0.08)),
+            ("Libraries in every market town.", dict(country_tech_spread_mult=0.15))],
+        3: [("A Nation of Readers", "Every child in the country can read, and the Christmas card trade has never been better.",
+             dict(country_weekly_innovation_mult=0.08, country_prestige_add=15), "ig_intelligentsia"),
+            ("The Village School", "The schools belong to the villages that built them, and every one has a Christmas play.",
+             dict(country_weekly_innovation_mult=0.05, state_standard_of_living_add=1), "ig_rural_folk")]})
+
+SHORT = {'workshop': "an economy that makes the whole world's Christmas presents", 'market': "a nation at the center of the world's winter markets", 'knowledge': 'a nation of inventors with a new marvel every Christmas', 'hearth': 'a nation where no family spends Christmas cold or hungry', 'nicelist': 'a government so trusted that even Santa would vote for it', 'stockings': "more provinces fully part of the nation's Christmas family", 'nutcracker': "an army as steadfast as the Nutcracker's", 'icebreaker': 'a navy that sails when the harbors freeze', 'giant': 'overtaking the biggest economy in the world', 'cards': 'a Christmas card from every capital in the world', 'schools': 'a school in every village and a reader in every home'}
 KEYS = [w["key"] for w in W]
 # What each wish's target counts, and how many decimals to show it with.
 UNIT = {"workshop": ("building levels", 0), "market": ("total trade", 0), "knowledge": ("technologies researched", 0),
         "hearth": ("average standard of living", 1), "nicelist": ("legitimacy", 0), "stockings": ("incorporated states", 0),
         "nutcracker": ("army size", 0), "icebreaker": ("ships", 0), "giant": ("percent of the Grinch's GDP", 0),
-        "cards": ("countries with positive relations", 0)}
+        "cards": ("countries with positive relations", 0),
+        "schools": ("percent literacy", 0)}
 
 # ---------------------------------------------------------------- script values and triggers
+m.values.append("""# Our literacy as a percent (0 to 100). Country scope.
+mca_wish_literacy_pct = {
+	value = literacy_rate
+	multiply = 100
+}
+""")
 m.values.append("""# Our GDP as a percent of the Grinch's (the economy chosen for Topple the Grinch). Country scope.
 mca_wish_giant_ratio = {
 	value = 0

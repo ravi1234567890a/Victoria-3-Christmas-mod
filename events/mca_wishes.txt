@@ -47,6 +47,7 @@ mca_wish.1 = {
 		remove_variable = mca_offer_icebreaker
 		remove_variable = mca_offer_giant
 		remove_variable = mca_offer_cards
+		remove_variable = mca_offer_schools
 		set_local_variable = { name = mca_wish_offers value = 0 }
 		while = {
 			limit = {
@@ -62,6 +63,7 @@ mca_wish.1 = {
 					mca_wish_icebreaker_available = yes
 					mca_wish_giant_available = yes
 					mca_wish_cards_available = yes
+					mca_wish_schools_available = yes
 				}
 			}
 			random_list = {
@@ -104,6 +106,10 @@ mca_wish.1 = {
 				10 = {
 					trigger = { mca_wish_cards_available = yes }
 					set_variable = mca_offer_cards
+				}
+				10 = {
+					trigger = { mca_wish_schools_available = yes }
+					set_variable = mca_offer_schools
 				}
 			}
 			change_local_variable = { name = mca_wish_offers add = 1 }
@@ -220,6 +226,17 @@ mca_wish.1 = {
 		mca_cheer_5 = yes
 	}
 	option = {
+		name = mca_wish.1.schools
+		trigger = {
+			has_variable = mca_offer_schools
+		}
+		custom_tooltip = mca_wish_schools_offer_tt
+		set_variable = mca_wish_active
+		set_variable = { name = mca_wish_current value = flag:schools }
+		add_journal_entry = { type = je_mca_wish_schools_1 }
+		mca_cheer_5 = yes
+	}
+	option = {
 		name = mca_wish.1.z
 		default_option = yes
 		custom_tooltip = mca_wish_later_tt
@@ -235,6 +252,7 @@ mca_wish.1 = {
 		remove_variable = mca_offer_icebreaker
 		remove_variable = mca_offer_giant
 		remove_variable = mca_offer_cards
+		remove_variable = mca_offer_schools
 	}
 }
 
@@ -1569,6 +1587,121 @@ mca_wish.103 = {
 	}
 }
 
+mca_wish.111 = {
+	type = country_event
+	placement = root
+	title = mca_wish.111.t
+	desc = mca_wish.111.d
+	flavor = mca_wish.111.f
+	event_image = { video = "europenorthamerica_art_gallery" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	duration = 3
+	trigger = {
+		is_player = yes
+	}
+	option = {
+		name = mca_wish.111.a
+		default_option = yes
+		add_modifier = { name = mca_wish_schools_1_a months = 120 }
+		mca_cheer_10 = yes
+		custom_tooltip = mca_wish_next_tt_schools_1
+	}
+	option = {
+		name = mca_wish.111.b
+		add_modifier = { name = mca_wish_schools_1_b months = 120 }
+		mca_cheer_10 = yes
+		custom_tooltip = mca_wish_next_tt_schools_1
+	}
+	after = {
+		add_journal_entry = { type = je_mca_wish_schools_2 }
+	}
+}
+
+mca_wish.112 = {
+	type = country_event
+	placement = root
+	title = mca_wish.112.t
+	desc = mca_wish.112.d
+	flavor = mca_wish.112.f
+	event_image = { video = "europenorthamerica_art_gallery" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	duration = 3
+	trigger = {
+		is_player = yes
+	}
+	option = {
+		name = mca_wish.112.a
+		default_option = yes
+		add_modifier = { name = mca_wish_schools_2_a months = 240 }
+		mca_cheer_15 = yes
+		custom_tooltip = mca_wish_next_tt_schools_2
+	}
+	option = {
+		name = mca_wish.112.b
+		add_modifier = { name = mca_wish_schools_2_b months = 240 }
+		mca_cheer_15 = yes
+		custom_tooltip = mca_wish_next_tt_schools_2
+	}
+	after = {
+		add_journal_entry = { type = je_mca_wish_schools_3 }
+	}
+}
+
+mca_wish.113 = {
+	type = country_event
+	placement = root
+	title = mca_wish.113.t
+	desc = mca_wish.113.d
+	flavor = mca_wish.113.f
+	event_image = { video = "europenorthamerica_art_gallery" }
+	gui_window = event_window_1char_tabloid
+	left_icon = scope:austin
+	on_opened_soundeffect = "event:/SFX/Events/misc/1Character_Banner"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	duration = 3
+	trigger = {
+		is_player = yes
+	}
+	immediate = {
+		mca_save_austin_scope = yes
+	}
+	option = {
+		name = mca_wish.113.a
+		default_option = yes
+		add_modifier = { name = mca_wish_schools_end_a }
+		if = { limit = { exists = ig:ig_intelligentsia } ig:ig_intelligentsia = { add_modifier = { name = mca_ig_delighted months = 60 } } }
+		mca_cheer_25 = yes
+		custom_tooltip = mca_wish_done_tt_schools
+	}
+	option = {
+		name = mca_wish.113.b
+		add_modifier = { name = mca_wish_schools_end_b }
+		if = { limit = { exists = ig:ig_rural_folk } ig:ig_rural_folk = { add_modifier = { name = mca_ig_delighted months = 60 } } }
+		mca_cheer_25 = yes
+		custom_tooltip = mca_wish_done_tt_schools
+	}
+	after = {
+		set_variable = mca_wish_done_schools
+		remove_variable = mca_wish_active
+		remove_variable = mca_wish_current
+		if = { limit = { NOT = { has_variable = mca_wishes_granted } } set_variable = { name = mca_wishes_granted value = 0 } }
+		change_variable = { name = mca_wishes_granted add = 1 }
+		if = {
+			limit = { var:mca_wishes_granted >= 3 NOT = { has_variable = mca_wish_granter } }
+			set_variable = mca_wish_granter
+			trigger_event = { id = mca_wish.3 days = 3 popup = yes }
+		}
+		if = {
+			limit = { var:mca_wishes_granted >= 10 NOT = { has_variable = mca_wish_all } }
+			set_variable = mca_wish_all
+			trigger_event = { id = mca_wish.4 days = 5 popup = yes }
+		}
+	}
+}
+
 mca_wish.2 = {
 	type = country_event
 	placement = root
@@ -1633,6 +1766,9 @@ mca_wish.2 = {
 		if = { limit = { var:mca_wish_faltered = flag:cards_1 } add_journal_entry = { type = je_mca_wish_cards_1 } }
 		if = { limit = { var:mca_wish_faltered = flag:cards_2 } add_journal_entry = { type = je_mca_wish_cards_2 } }
 		if = { limit = { var:mca_wish_faltered = flag:cards_3 } add_journal_entry = { type = je_mca_wish_cards_3 } }
+		if = { limit = { var:mca_wish_faltered = flag:schools_1 } add_journal_entry = { type = je_mca_wish_schools_1 } }
+		if = { limit = { var:mca_wish_faltered = flag:schools_2 } add_journal_entry = { type = je_mca_wish_schools_2 } }
+		if = { limit = { var:mca_wish_faltered = flag:schools_3 } add_journal_entry = { type = je_mca_wish_schools_3 } }
 	}
 	option = {
 		name = mca_wish.2.b

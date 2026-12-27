@@ -3,18 +3,19 @@
 
 Built around what Austin loves in a campaign: **an incredibly powerful economy, deep political institutions, diplomacy, beating stronger opponents, and changing the course of history.**
 
-**A winter grand-campaign expansion: 170+ events · 32 journal entries · 360+ modifiers · built to play differently every campaign**
+**A winter grand-campaign expansion: 200+ events · 36 journal entries · 420+ modifiers · built to play differently every campaign**
 
 Every system is themed around winter and Christmas, and every one is driven by the real state of your country, so no two campaigns go the same way:
 
 | System | What it does |
 |---|---|
-| 🎅 **Austin's Letter to Santa** | 3 random Christmas Wishes out of 10 each time, each a 3-stage national goal that scales to your size |
+| 🎅 **Austin's Letter to Santa** | 3 random Christmas Wishes out of 11 each time, each a 3-stage national goal that scales to your size |
 | 🎄 **The Christmas Rivalry** | Climb past bigger economies one rival at a time, then defend the Star on Top of the Tree |
 | ❄️ **The Winter Economy** | A business cycle of booms, Tinsel Mania bubbles, Big Freeze panics and Long Winters |
 | 🔥 **The Winter of Discontent** | Political crises that grow out of your interest groups, laws and economy |
 | 📜 **Christmases That Changed History** | An alternate-history chain from 1840 to the 1930s that ends in your Austin Doctrine |
 | 🌍 **Christmas around the world** | Summer Christmases in the south, warm ones in the tropics, and your own faith's festival every December |
+| 📖 **Christmas sagas** | A three-Christmas road back after a lost war, the Frost King who wants to own Christmas, and a chronicle of your campaign |
 | 🎁 **The Christmas season** | The original storylines, Baron Humbug, the Christmas Ledger, Christmas Cheer and Austin's legend |
 
 Built for **Victoria 3 1.15**. No DLC required. All art is Victoria 3's own built-in event videos, icons and character portraits.
@@ -32,12 +33,13 @@ Built for **Victoria 3 1.15**. No DLC required. All art is Victoria 3's own buil
 ---
 
 ## 🎅 Austin's Letter to Santa: Christmas Wishes
-Soon after the game starts, and every Christmas you have no wish running, Austin writes Santa a letter with **3 different random wishes out of 10** (fewer only when fewer than 3 are left to grant or within your reach). Each wish is a journal entry in three stages, **First Snow → Deep Winter → Christmas Miracle**, with goals set relative to your own country when each stage starts, so every wish works for a small country and a great power alike.
+Soon after the game starts, and every Christmas you have no wish running, Austin writes Santa a letter with **3 different random wishes out of 11** (fewer only when fewer than 3 are left to grant or within your reach). Each wish is a journal entry in three stages, **First Snow → Deep Winter → Christmas Miracle**, with goals set relative to your own country when each stage starts, so every wish works for a small country and a great power alike.
 
 | Wish | Goal |
 |---|---|
 | Santa's Workshop of the World | Grow your building levels |
 | The Great Christmas Market | Grow your trade with the world |
+| A School in Every Village | Raise your literacy (offered while literacy is under 70%) |
 | The Gift of Knowledge | Research technologies |
 | A Warm Hearth for Every Home | Raise your average standard of living |
 | Top of the Nice List | Raise legitimacy to 60, 75, then 90 |
@@ -55,16 +57,17 @@ Every stage ends with a choice of gifts, and the Christmas Miracle offers two pe
 From your second Christmas, Austin draws a ladder of the world's economies and picks your **rival**: the next bigger economy, or, if you are bold, the biggest one of all. A journal entry tracks your GDP as a percent of theirs.
 - **Overtake your rival** and the nation hangs a new permanent decoration on its tree: Tinsel → Glass Bauble → Candy Cane → Silver Bell → Golden Angel. Then the next rival up is chosen.
 - **Reach number one** and you must keep **the Star on Top of the Tree** for 10 years against a challenger.
-- Every winter your rival pushes back, in 14 ways: Coal in Our Stocking tariffs, poached toymakers, the Nutcracker arms race, their Christmas fair, a spy at the Christmas ball, a snub at the Winter Ball, frost on the border, a Christmas Truce offer in wartime, gifts from a rival, the winter price war, a Christmas bond sale, a Christmas coalition against you, rival-funded strikes and emigration to their brighter cities.
+- Every winter your rival pushes back, in 17 ways: Coal in Our Stocking tariffs, poached toymakers, the Nutcracker arms race, their Christmas fair, a spy at the Christmas ball, a snub at the Winter Ball, frost on the border, a Christmas Truce offer in wartime, gifts from a rival, the winter price war, a Christmas bond sale, a Christmas coalition against you, rival-funded strikes and emigration to their brighter cities. Three more depend on what kind of power your rival is: **winter maneuvers at the border** from a bigger army, **the Christmas freight squeeze** from a trading or naval power, and **the spice and sugar squeeze** from a colonial power.
+- The Christmas Rivalry journal entry describes the decoration you have hung so far, from a bare tree to the Golden Angel.
 - **The stronger your rival, the harder it pushes.** Treasury costs grow by half when its economy is half again the size of yours, and double when it is two and a half times bigger. The four newest pushbacks have a harder version against a much bigger rival.
 
 ## ❄️ The Winter Economy
 Every New Year your economy may move between six phases, each with its own modifier and an event with choices:
 **The Thaw → A Mild Winter → The Christmas Rush → Tinsel Mania → The Big Freeze → The Long Winter.**
-What you choose changes next year's odds: cheap credit feeds a mania, saving the windfall cools it, bailouts and public works shorten a slump, letting banks fail deepens it. Some options need the right economic laws, and panics are more likely in the years real panics broke out (1837, 1857, 1873, 1893, 1907, 1929 and more). Winter events add frozen harbors, famines, toy-share speculation, a Boxing Day bank run, coal shortages, the Christmas hiring boom and Christmas savings clubs. Don't want it? Turn it off with the **Winter Economy: Turn Off** decision.
+What you choose changes next year's odds: cheap credit feeds a mania, saving the windfall cools it, bailouts and public works shorten a slump, letting banks fail deepens it. Some options need the right economic laws, and panics are more likely in the years real panics broke out (1837, 1857, 1873, 1893, 1907, 1929 and more). Winter events add frozen harbors, famines, toy-share speculation, a Boxing Day bank run, coal shortages, the Christmas hiring boom and Christmas savings clubs. If you grow cotton, fell timber or make wine, those goods get their own winter events: shortages in a boom and gluts in a slump. Don't want it? Turn it off with the **Winter Economy: Turn Off** decision.
 
 ## 🔥 The Winter of Discontent
-Each New Year one political crisis may break out, chosen from those your country's politics allow: the Christmas Bonus Strike (powerful trade unions), the Coal Ration Scandal, the Snowed-In Parliament and the Frost Fair Revolt (while a law is being enacted, and both can move it forward or back), the Christmas Pardon Petition (a radical population), the Officers' Winter Ball, Midnight Mass and the Marketplace, the Scrooge Cartoon, the Bread and Gingerbread Riots (during a Big Freeze or Long Winter), the Snowed-In Villages and Austin's Christmas Ultimatum.
+Each New Year one political crisis may break out, chosen from those your country's politics allow: the Christmas Bonus Strike (powerful trade unions), the Coal Ration Scandal, the Snowed-In Parliament and the Frost Fair Revolt (while a law is being enacted, and both can move it forward or back), the Christmas Pardon Petition (a radical population), the Officers' Winter Ball, Midnight Mass and the Marketplace, the Scrooge Cartoon, the Bread and Gingerbread Riots (during a Big Freeze or Long Winter), the Snowed-In Villages and Austin's Christmas Ultimatum. Four crises come from specific laws: **the Christmas Lantern March** while suffrage is being enacted, **the Mill Children's Christmas** while a labor or child-labor law is being enacted, **the Forbidden Carol** under censorship, and **the Serfs' Christmas Petition** under serfdom.
 
 ## 📜 Christmases That Changed History
 One turning point per era, met at Christmas: the Christmas Railway (1840s), the Winter of Revolutions (1848), a Crystal Christmas Exhibition (1850s), the Steel Christmas (1860s), the Long Winter of '73, the Electric Christmas City (1880s), Christmas Markets of the World (1890s), the Motor Sleigh (1900s), the Last Christmas of Peace (1910s) and Christmas on the Wireless (1920s). **Earlier choices change later ones**: private railways in the 1840s mean the crash of 1873 hits you, the exhibition hall unlocks an electrical exhibition, and an 1848 constitution strengthens the peace league. Every choice leans toward liberty, order, industry, trade or peace, and in the 1930s the strongest becomes your permanent **Austin Doctrine**.
@@ -87,7 +90,7 @@ Every December the Treasury compares your real GDP with last Christmas. The even
 - **Flat year:** spend 1% of GDP on Christmas public works, or trust the markets.
 - **Recession (−2% or worse):** spend 1% of GDP on relief, or save money with a lean Christmas that costs legitimacy.
 
-Five growth years in a row unlocks the permanent **Economic Powerhouse** bonus.
+Five growth years in a row unlocks the permanent **Economic Powerhouse** bonus. Three Christmases in a row without real growth (under +2%) bring **The Lean Years**, with a plan for industry, Austin's make-do-and-mend Christmas or foreign capital, and a reward when growth comes back.
 
 ## ⚔️ Beating stronger opponents
 - **Giant-Slayer:** when you enforce a war goal on a country with a bigger economy or more prestige, you choose between a 10-year Giant-Slayer bonus and a gracious peace that improves relations. The mod counts how many giants you've beaten.
@@ -99,9 +102,17 @@ From the third Christmas onward, **Baron Grimsby Humbug**, the richest man in th
 - **Rally the nation:** your odds depend on your Christmas Cheer (30% with none, up to 90% at *A Christmas Miracle*), and every Humbug event shows your current chance. Lose, and he's back next year for a rematch.
 - **Buy him out:** a guaranteed win, but it costs 2% of a year's GDP and hurts your construction for two years.
 
+## 📖 Christmas sagas
+- **The Long Road Back:** lose a war, and the next three Christmases tell what comes after: families from the lost provinces sleeping in the railway stations, the exiles' own Christmas market, and a homecoming. You choose to rebuild, remember or reconcile, and the ending depends on what you did since: grown the economy again, made peace with the old enemy, or won victories of your own.
+- **The Frost King:** in later campaigns, once Baron Humbug is beaten (or by your 14th Christmas), the financier **Cornelius Frostwick** arrives. Humbug hated Christmas; Frostwick wants to own it. Over four Christmases he buys the toy factories, corners the coal (or the ice and candles where Christmas is warm) and offers to buy the national Christmas. Each choice you make decides the reckoning: break up his trusts, give him a second chance, sign a Christmas Compact, or live in his grip.
+- **The Chronicle of Austin's Christmases:** when one of Austin's storylines ends, he reads back your campaign: the wars you won or lost, the laws you passed, your place in the world economy and Baron Humbug's fate. The dedication you choose is only offered if your history earned it.
+
 ## 🌍 Christmas around the world
 - **Summer and warm Christmases:** if your capital is in the Southern Hemisphere (Brazil, the River Plate, the Andes, southern Africa, Australia and New Zealand), Christmas comes in high summer. In the tropics (Southeast Asia, South and East India, Central America, Gran Colombia, West, Central and East Africa, Ethiopia and the Nile basin) it comes in the warm dry season. Those countries get **The Christmas Heatwave** in place of the blizzard and **The Great Christmas Water Fight** in place of the snowball fight, the December text describes their own weather, and they are spared the snowed-in parliament, snowed-in villages, frozen harbors and frozen border river.
 - **Your own festival:** if your state religion isn't Christian, Austin still brings his December season, but every December he also celebrates your nation's own great festival with you: **Eid al-Fitr** (Muslim nations), **Hanukkah** (Jewish), **Diwali** (Hindu and Sikh), **the Lunar New Year** (Confucian, Mahayana and Gelugpa), **the New Year festival** (Shinto), **the Festival of Lights on the Water** (Theravada), **the Feast of the Ancestors** (animist) or **the New Year holiday** (atheist states).
+- **The far north:** in Scandinavia, the Baltic, Russia, Siberia and Canada, Christmas can bring **the Polar Night** and **the Rivers Have Frozen**, when the ice becomes the best road in the country.
+- **Under another flag:** if your country is a subject, its overlord's envoy holds a Christmas reception, and your people keep Christmas their own way.
+- **The territories you rule:** if you hold unincorporated territories, their people's leaders ask to keep their own festivals and for the school and hospital they were promised. Austin's view: a present nobody asked for is not a present.
 
 ## 🥂 Austin and you
 - **Austin Meets the Ruler:** every new ruler gets a first meeting with Austin, and what happens depends on the ruler: a child, a cruel or a kind ruler, a charismatic, clever, pious, daring, proud or very old one.
@@ -173,15 +184,17 @@ python3 dev/validate.py
 
 It needs only Python 3 and finishes in a second or two. It checks for broken braces and missing file encodings, localization lines that are malformed, duplicated or missing in any language, events, modifiers, journal entries, decisions and scripted triggers or effects that are used but never defined, events whose window could open with no button, journal entries that can't end, a wish letter that could offer the same wish twice, and generated files that are out of date with `dev/`. It prints `OK, no errors.` and exits with 0 when everything passes. It doesn't replace a test in the game, so still check `error.log` after a session.
 
-To change a translation, edit `dev/translations/<language>/<module>_l_<language>.yml` for the six generated systems (then run `python3 dev/generate.py`), or `localization/<language>/merry_christmas_austin_l_<language>.yml` for the original Christmas season. Keep every key, and copy every `[...]`, `$...$` and `\n` from the English line exactly; `dev/validate.py` reports any that differ. A line missing from `dev/translations/` falls back to English.
+To change a translation, edit `dev/translations/<language>/<module>_l_<language>.yml` for the seven generated systems (then run `python3 dev/generate.py`), or `localization/<language>/merry_christmas_austin_l_<language>.yml` for the original Christmas season. Keep every key, and copy every `[...]`, `$...$` and `\n` from the English line exactly; `dev/validate.py` reports any that differ. A line missing from `dev/translations/` falls back to English.
 
-## What's new in 6.5
-- **New:** a **Legend of Austin Tang** journal entry. From the first December it shows a progress bar and a done or to-do line for each of the three conditions: the Grand Vision, *A Christmas Miracle* and Baron Humbug.
-- **New:** event art that fits the country. The ten videos the mod used most now switch to a matching Victoria 3 video when your capital is in Asia, the Middle East, Africa or Latin America, and some military and industry events change art with the era.
-- **New:** nine more Christmas toasts from Austin, including ones for a Christmas Miracle, twenty Christmases together and a summer Christmas. The most common toasts now have two versions that take turns, so the same words don't come back two years running.
-- **New:** every non-Christian festival has a second description with other customs of that faith (the Night of Power and Eid prayers, the menorah and dreidel, rangoli and Bandi Chhor Divas, the reunion dinner, kadomatsu and osechi, Kathina robes, the new-yam festival, Grandfather Frost and the Snow Maiden). The two take turns each December.
-- **Fixed:** six of the tropical regions and one religion that 6.3 checked for don't exist in Victoria 3, so warm Christmases never fired for South India, West, Central and East Africa or Ethiopia. The checks now use the game's own names: Madras, Bombay, Bengal, Central India, Senegal, the Niger, the Congo, the Zanj coast, Ethiopia and the Nile basin.
-- **Balance:** the permanent late-game bonuses stack less. With every system completed, the best possible permanent building throughput bonus falls from about +50% to about +37%, and influence from about +355 to about +300. A Christmas Miracle, the Legend, Ten Christmases on Top, the Wish-Granter and Every Wish Come True give less throughput or influence; their prestige is unchanged.
-- **Project:** a LICENSE file (MIT) and a CHANGELOG.
+## What's new in 6.6
+- **New:** **The Long Road Back**, a three-Christmas story after a lost war, with exiles from the lost provinces and an ending that depends on what you did since.
+- **New:** a second villain, **Cornelius Frostwick, the Frost King**, in a four-Christmas arc for later campaigns, with four endings.
+- **New:** **The Chronicle of Austin's Christmases**, an epilogue to each of Austin's storylines that reads back your wars, laws, economy and Humbug, with dedications your campaign has to earn.
+- **New:** **The Lean Years**, the Christmas Ledger's band for three Christmases without real growth, and a reward when they end.
+- **New:** cotton, timber and wine winter events, with shortages in a boom and gluts in a slump.
+- **New:** four Winter of Discontent crises tied to specific laws: suffrage, labor and child-labor laws, censorship and serfdom.
+- **New:** Christmas in the far north (the Polar Night, the frozen rivers), Christmas under another flag for subject nations, and Christmas in the territories you rule.
+- **New:** an 11th wish, **A School in Every Village**, for literacy.
+- **New:** three rival pushbacks that depend on whether your rival is a military, trading or colonial power, and a description in the rivalry journal entry for each decoration on your tree.
 
 Older versions are in [CHANGELOG.md](CHANGELOG.md).

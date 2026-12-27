@@ -88,6 +88,33 @@ m.je("je_mca_rival_climb", "The Christmas Rivalry",
      """activation_description = {
 	always = yes
 }
+status_desc = {
+	first_valid = {
+		triggered_desc = {
+			trigger = { root = { has_variable = mca_rival_rungs var:mca_rival_rungs >= 5 } }
+			desc = je_mca_rival_tree_5
+		}
+		triggered_desc = {
+			trigger = { root = { has_variable = mca_rival_rungs var:mca_rival_rungs >= 4 } }
+			desc = je_mca_rival_tree_4
+		}
+		triggered_desc = {
+			trigger = { root = { has_variable = mca_rival_rungs var:mca_rival_rungs >= 3 } }
+			desc = je_mca_rival_tree_3
+		}
+		triggered_desc = {
+			trigger = { root = { has_variable = mca_rival_rungs var:mca_rival_rungs >= 2 } }
+			desc = je_mca_rival_tree_2
+		}
+		triggered_desc = {
+			trigger = { root = { has_variable = mca_rival_rungs var:mca_rival_rungs >= 1 } }
+			desc = je_mca_rival_tree_1
+		}
+		triggered_desc = {
+			desc = je_mca_rival_tree_0
+		}
+	}
+}
 outcome = {
 	header = je_standard_completion_header
 	effect_header = je_standard_on_completion_header
@@ -130,6 +157,9 @@ on_yearly_pulse = {
 		100 = mca_rival.20
 		100 = mca_rival.21
 		100 = mca_rival.22
+		100 = mca_rival.24
+		100 = mca_rival.25
+		100 = mca_rival.26
 		100 = mca_rival.23
 	}
 }
@@ -198,6 +228,9 @@ on_yearly_pulse = {
 		100 = mca_rival.19
 		100 = mca_rival.20
 		100 = mca_rival.22
+		100 = mca_rival.24
+		100 = mca_rival.25
+		100 = mca_rival.26
 	}
 }
 current_value = {
@@ -208,6 +241,13 @@ goal_add_value = {
 }
 weight = 60
 progressbar = yes""", icon="event_scales.dds", group="je_group_foreign_affairs")
+
+m.L("je_mca_rival_tree_0", "The nation's tree is still bare. Overtake our rival to hang the first decoration.")
+m.L("je_mca_rival_tree_1", 'Tinsel on the Tree: the first strand of tinsel, hung by Austin himself from a wobbling ladder in the capital square. It is a modest start, and everyone can see it.')
+m.L("je_mca_rival_tree_2", "A Glass Bauble: blown in the capital's oldest glassworks, it catches the light of every lamp in the square. Children are lifted up to see their faces in it.")
+m.L("je_mca_rival_tree_3", "The Candy Cane: striped red and white, and taller than Austin. The confectioners' guild made it, and has asked the police to stop people licking it.")
+m.L("je_mca_rival_tree_4", 'The Silver Bell: cast from the coins of a thousand donors. It rings on Christmas Eve, and the sound carries across the whole capital.')
+m.L("je_mca_rival_tree_5", "The Golden Angel: the crown of the nation's tree, gilded by the best craftsmen in the land. Austin says only one thing could be higher: the star itself.")
 
 # ------------------------------------------------------------ choosing a rival
 pick_next = """ordered_country = {
@@ -464,3 +504,37 @@ scaled(23, "The Lights of Their Cities",
         dict(text="Let them go. They will send money home.", effect=tier("mca_rival_brain_drain_small", "mca_rival_brain_drain_big"))],
        "asia_poor_people_moving", "event_default.dds", 48)
 
+
+# ------------------------------------------------------------ pushbacks that depend on the kind of rival
+MIL = "\nvar:mca_rival = { army_size > root.army_size }"
+TRADE = "\nvar:mca_rival = {\n\tOR = {\n\t\thas_law = law_type:law_free_trade\n\t\tnavy_size > root.navy_size\n\t}\n}"
+COLONIAL = "\nvar:mca_rival = { any_scope_state = { count >= 3 is_incorporated = no } }"
+rmod("mca_rival_maneuvers_answered", "Our Own Winter Maneuvers", "We answered our rival's war games with our own.", "modifier_rifle_positive.dds", country_prestige_add=10, unit_morale_recovery_mult=0.05)
+rmod("mca_rival_maneuvers_ignored", "Nervous at the Border", "Our rival's armies held their winter maneuvers on our doorstep, and our people are uneasy.", "modifier_rifle_negative.dds", country_legitimacy_base_add=-3)
+m.event(24, "Winter Maneuvers at the Border",
+        f"The army of {R} is larger than ours, and this Christmas it is reminding us. Whole divisions are holding winter maneuvers within sight of our border posts, and their campfires can be seen from our villages at night. Their newspapers call it a Christmas parade.",
+        "\"Funny sort of parade. They brought the artillery.\"",
+        [dict(text="Hold winter maneuvers of our own.", effect="add_treasury = mca_rival_small_cost\nadd_modifier = { name = mca_rival_maneuvers_answered months = 24 }\n" + IGL("ig_armed_forces")),
+         dict(text="Send Austin to the border with Christmas pudding for both sides.", effect="mca_cheer_10 = yes\nchange_relations = { country = scope:mca_rival value = 15 }"),
+         dict(text="Ignore it.", effect="add_modifier = { name = mca_rival_maneuvers_ignored months = 12 }")],
+        "europenorthamerica_before_the_battle", icon="event_military.dds", trigger=REQ + MIL + "\nNOT = { has_war_with = var:mca_rival }", immediate=SAVE, extra="cooldown = { months = 48 }")
+
+rmod("mca_rival_shipping_own", "Our Own Christmas Fleet", "We chartered ships of our own to carry the Christmas trade.", "modifier_coins_positive.dds", country_influence_add=5)
+rmod("mca_rival_shipping_squeezed", "The Christmas Freight Squeeze", "Our rival's shipping lines are charging us double to carry our goods.", "modifier_coins_negative.dds", building_throughput_add=-0.01)
+m.event(25, "The Christmas Freight Squeeze",
+        f"The merchant houses of {R} carry a great share of the world's trade, and this December their shipping lines have doubled their rates on any cargo bound for our ports. Our Christmas imports are stuck on foreign docks, and our exports are waiting in warehouses.",
+        "\"Whoever owns the ships owns the Christmas presents.\"",
+        [dict(text="Charter ships of our own, whatever it costs.", effect="add_treasury = mca_rival_big_cost\nadd_modifier = { name = mca_rival_shipping_own months = 24 }"),
+         dict(text="Pay their rates this year.", effect="add_modifier = { name = mca_rival_shipping_squeezed months = 12 }"),
+         dict(text="Make a deal with their merchants.", effect="add_treasury = mca_rival_small_cost\nchange_relations = { country = scope:mca_rival value = 10 }\n" + IGL("ig_petty_bourgeoisie", "pleased", 12))],
+        "unspecific_steam_ship", icon="event_trade.dds", trigger=REQ + TRADE, immediate=SAVE, extra="cooldown = { months = 48 }")
+
+rmod("mca_rival_spice_own", "Spices from New Suppliers", "We found other suppliers for the Christmas spices and sugar.", "modifier_coins_positive.dds", country_influence_add=10)
+rmod("mca_rival_spice_squeezed", "A Christmas Without Spice", "Our rival's colonial companies cut off the cinnamon, cloves and sugar, and our Christmas baking suffers.", "modifier_coins_negative.dds", state_standard_of_living_add=-0.5)
+m.event(26, "The Spice and Sugar Squeeze",
+        f"The cinnamon, the cloves, the sugar and the oranges on our Christmas tables come from plantations that {R} controls overseas, and this winter its colonial companies have stopped selling them to us. Our bakers have no spice for the gingerbread, and the price of sugar has tripled.\n\nAustin notes, quietly, that nobody asked the people who grow the spice about any of this either.",
+        "\"No cinnamon, no Christmas.\"",
+        [dict(text="Find new suppliers who trade fairly.", effect="add_treasury = mca_rival_small_cost\nadd_modifier = { name = mca_rival_spice_own months = 24 }"),
+         dict(text="A plain Christmas this year: bake with honey.", effect="add_modifier = { name = mca_rival_spice_squeezed months = 12 }\nmca_cheer_5 = yes"),
+         dict(text="Protest to their government.", effect="change_relations = { country = scope:mca_rival value = -15 }\nadd_modifier = { name = mca_rival_spice_squeezed months = 12 }")],
+        "asia_westerners_arriving", icon="event_trade.dds", trigger=REQ + COLONIAL, immediate=SAVE, extra="cooldown = { months = 48 }")

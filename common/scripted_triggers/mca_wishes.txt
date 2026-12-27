@@ -51,3 +51,9 @@ mca_wish_cards_available = {
 	NOT = { has_variable = mca_wish_done_cards }
 	NOT = { has_variable = mca_offer_cards }
 }
+
+mca_wish_schools_available = {
+	NOT = { has_variable = mca_wish_done_schools }
+	NOT = { has_variable = mca_offer_schools }
+	literacy_rate < 0.7
+}

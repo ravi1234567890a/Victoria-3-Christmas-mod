@@ -383,6 +383,148 @@ mca_winter.20 = {
 	}
 }
 
+mca_winter.21 = {
+	type = country_event
+	placement = root
+	title = mca_winter.21.t
+	desc = mca_winter.21.d
+	flavor = mca_winter.21.f
+	event_image = { video = "europenorthamerica_sufferage" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_election.dds"
+	duration = 3
+	cooldown = { months = 48 }
+	trigger = {
+		is_player = yes
+		OR = {
+			is_enacting_law = law_type:law_universal_suffrage
+			is_enacting_law = law_type:law_womens_suffrage
+		}
+	}
+	option = {
+		name = mca_winter.21.a
+		default_option = yes
+		add_law_progress = 0.1
+		add_modifier = { name = mca_winter_lantern_march months = 24 }
+		if = { limit = { exists = ig:ig_intelligentsia } ig:ig_intelligentsia = { add_modifier = { name = mca_ig_pleased months = 24 } } }
+		if = { limit = { exists = ig:ig_landowners } ig:ig_landowners = { add_modifier = { name = mca_ig_displeased months = 24 } } }
+		mca_cheer_10 = yes
+	}
+	option = {
+		name = mca_winter.21.b
+		add_law_progress = -0.1
+		add_modifier = { name = mca_winter_march_dispersed months = 24 }
+		if = { limit = { exists = ig:ig_intelligentsia } ig:ig_intelligentsia = { add_modifier = { name = mca_ig_furious months = 24 } } }
+	}
+}
+
+mca_winter.22 = {
+	type = country_event
+	placement = root
+	title = mca_winter.22.t
+	desc = mca_winter.22.d
+	flavor = mca_winter.22.f
+	event_image = {
+		trigger = { game_date >= 1885.1.1 }
+		video = "unspecific_gears_pistons"
+	}
+	event_image = { video = "southamerica_factory_opening" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_industry.dds"
+	duration = 3
+	cooldown = { months = 48 }
+	trigger = {
+		is_player = yes
+		OR = {
+			is_enacting_law = law_type:law_worker_protections
+			is_enacting_law = law_type:law_restricted_child_labor
+			is_enacting_law = law_type:law_compulsory_primary_school
+		}
+	}
+	option = {
+		name = mca_winter.22.a
+		default_option = yes
+		add_law_progress = 0.1
+		add_modifier = { name = mca_winter_mill_children months = 24 }
+		if = { limit = { exists = ig:ig_trade_unions } ig:ig_trade_unions = { add_modifier = { name = mca_ig_pleased months = 24 } } }
+		if = { limit = { exists = ig:ig_industrialists } ig:ig_industrialists = { add_modifier = { name = mca_ig_displeased months = 24 } } }
+		mca_cheer_10 = yes
+	}
+	option = {
+		name = mca_winter.22.b
+		add_treasury = mca_winter_cost_half
+		add_law_progress = 0.05
+		if = { limit = { exists = ig:ig_industrialists } ig:ig_industrialists = { add_modifier = { name = mca_ig_pleased months = 24 } } }
+	}
+	option = {
+		name = mca_winter.22.c
+		if = { limit = { exists = ig:ig_trade_unions } ig:ig_trade_unions = { add_modifier = { name = mca_ig_displeased months = 24 } } }
+	}
+}
+
+mca_winter.23 = {
+	type = country_event
+	placement = root
+	title = mca_winter.23.t
+	desc = mca_winter.23.d
+	flavor = mca_winter.23.f
+	event_image = { video = "middleeast_police_breaking_door" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	duration = 3
+	cooldown = { months = 48 }
+	trigger = {
+		is_player = yes
+		OR = {
+			has_law = law_type:law_censorship
+			has_law = law_type:law_outlawed_dissent
+		}
+	}
+	option = {
+		name = mca_winter.23.a
+		default_option = yes
+		add_modifier = { name = mca_winter_carol_allowed months = 24 }
+		if = { limit = { exists = ig:ig_intelligentsia } ig:ig_intelligentsia = { add_modifier = { name = mca_ig_pleased months = 24 } } }
+		mca_cheer_10 = yes
+	}
+	option = {
+		name = mca_winter.23.b
+		add_modifier = { name = mca_winter_carol_banned months = 24 }
+		if = { limit = { exists = ig:ig_intelligentsia } ig:ig_intelligentsia = { add_modifier = { name = mca_ig_furious months = 24 } } }
+		if = { limit = { exists = ig:ig_devout } ig:ig_devout = { add_modifier = { name = mca_ig_displeased months = 24 } } }
+	}
+}
+
+mca_winter.24 = {
+	type = country_event
+	placement = root
+	title = mca_winter.24.t
+	desc = mca_winter.24.d
+	flavor = mca_winter.24.f
+	event_image = { video = "europenorthamerica_russian_serfs" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_protest.dds"
+	duration = 3
+	cooldown = { months = 60 }
+	trigger = {
+		is_player = yes
+		has_law = law_type:law_serfdom
+	}
+	option = {
+		name = mca_winter.24.a
+		default_option = yes
+		add_modifier = { name = mca_winter_serfs_feast months = 36 }
+		if = { limit = { exists = ig:ig_rural_folk } ig:ig_rural_folk = { add_modifier = { name = mca_ig_pleased months = 24 } } }
+		if = { limit = { exists = ig:ig_landowners } ig:ig_landowners = { add_modifier = { name = mca_ig_displeased months = 24 } } }
+		mca_cheer_10 = yes
+	}
+	option = {
+		name = mca_winter.24.b
+		if = { limit = { exists = ig:ig_rural_folk } ig:ig_rural_folk = { add_modifier = { name = mca_ig_furious months = 24 } } }
+		if = { limit = { exists = ig:ig_landowners } ig:ig_landowners = { add_modifier = { name = mca_ig_pleased months = 24 } } }
+	}
+}
+
 mca_winter.1 = {
 	type = country_event
 	placement = root
@@ -465,6 +607,40 @@ mca_winter.1 = {
 					mca_austin_alive = yes
 				}
 				trigger_event = { id = mca_winter.20 days = 45 popup = yes }
+			}
+			10 = {
+				trigger = {
+					OR = {
+						is_enacting_law = law_type:law_universal_suffrage
+						is_enacting_law = law_type:law_womens_suffrage
+					}
+				}
+				trigger_event = { id = mca_winter.21 days = 45 popup = yes }
+			}
+			10 = {
+				trigger = {
+					OR = {
+						is_enacting_law = law_type:law_worker_protections
+						is_enacting_law = law_type:law_restricted_child_labor
+						is_enacting_law = law_type:law_compulsory_primary_school
+					}
+				}
+				trigger_event = { id = mca_winter.22 days = 45 popup = yes }
+			}
+			10 = {
+				trigger = {
+					OR = {
+						has_law = law_type:law_censorship
+						has_law = law_type:law_outlawed_dissent
+					}
+				}
+				trigger_event = { id = mca_winter.23 days = 45 popup = yes }
+			}
+			10 = {
+				trigger = {
+					has_law = law_type:law_serfdom
+				}
+				trigger_event = { id = mca_winter.24 days = 45 popup = yes }
 			}
 		}
 	}

@@ -133,3 +133,33 @@ mca_cycle_winter_savings = {
 	icon = "gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds"
 	country_minting_mult = 0.05
 }
+
+mca_cycle_coat_drive = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds"
+	state_standard_of_living_add = 0.5
+}
+
+mca_cycle_cotton_mills = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds"
+	goods_output_fabric_mult = 0.05
+}
+
+mca_cycle_timber_build = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds"
+	country_construction_add = 10
+}
+
+mca_cycle_tree_market = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	country_legitimacy_base_add = 3
+}
+
+mca_cycle_wine_export = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds"
+	goods_output_wine_mult = 0.1
+}
+
+mca_cycle_mulled_wine = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	state_standard_of_living_add = 0.5
+}

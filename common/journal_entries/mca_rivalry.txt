@@ -6,6 +6,33 @@ je_mca_rival_climb = {
 	activation_description = {
 		always = yes
 	}
+	status_desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { root = { has_variable = mca_rival_rungs var:mca_rival_rungs >= 5 } }
+				desc = je_mca_rival_tree_5
+			}
+			triggered_desc = {
+				trigger = { root = { has_variable = mca_rival_rungs var:mca_rival_rungs >= 4 } }
+				desc = je_mca_rival_tree_4
+			}
+			triggered_desc = {
+				trigger = { root = { has_variable = mca_rival_rungs var:mca_rival_rungs >= 3 } }
+				desc = je_mca_rival_tree_3
+			}
+			triggered_desc = {
+				trigger = { root = { has_variable = mca_rival_rungs var:mca_rival_rungs >= 2 } }
+				desc = je_mca_rival_tree_2
+			}
+			triggered_desc = {
+				trigger = { root = { has_variable = mca_rival_rungs var:mca_rival_rungs >= 1 } }
+				desc = je_mca_rival_tree_1
+			}
+			triggered_desc = {
+				desc = je_mca_rival_tree_0
+			}
+		}
+	}
 	outcome = {
 		header = je_standard_completion_header
 		effect_header = je_standard_on_completion_header
@@ -48,6 +75,9 @@ je_mca_rival_climb = {
 			100 = mca_rival.20
 			100 = mca_rival.21
 			100 = mca_rival.22
+			100 = mca_rival.24
+			100 = mca_rival.25
+			100 = mca_rival.26
 			100 = mca_rival.23
 		}
 	}
@@ -118,6 +148,9 @@ je_mca_rival_crown = {
 			100 = mca_rival.19
 			100 = mca_rival.20
 			100 = mca_rival.22
+			100 = mca_rival.24
+			100 = mca_rival.25
+			100 = mca_rival.26
 		}
 	}
 	current_value = {

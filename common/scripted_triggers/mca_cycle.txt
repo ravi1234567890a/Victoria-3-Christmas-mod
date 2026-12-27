@@ -24,3 +24,14 @@ mca_cycle_state_economy = {
 		has_law = law_type:law_cooperative_ownership
 	}
 }
+
+# The country grows cotton, fells timber or makes wine
+mca_cycle_has_cotton = {
+	any_scope_state = { any_scope_building = { is_building_type = building_cotton_plantation } }
+}
+mca_cycle_has_timber = {
+	any_scope_state = { any_scope_building = { is_building_type = building_logging_camp } }
+}
+mca_cycle_has_wine = {
+	any_scope_state = { any_scope_building = { is_building_type = building_vineyard_plantation } }
+}

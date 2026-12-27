@@ -329,6 +329,38 @@ mca_wish_cards_end_b = {
 	country_infamy_decay_mult = 0.4
 }
 
+mca_wish_schools_1_a = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds"
+	country_weekly_innovation_mult = 0.05
+}
+
+mca_wish_schools_1_b = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds"
+	state_standard_of_living_add = 0.5
+}
+
+mca_wish_schools_2_a = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds"
+	country_weekly_innovation_mult = 0.08
+}
+
+mca_wish_schools_2_b = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds"
+	country_tech_spread_mult = 0.15
+}
+
+mca_wish_schools_end_a = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds"
+	country_weekly_innovation_mult = 0.08
+	country_prestige_add = 15
+}
+
+mca_wish_schools_end_b = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds"
+	country_weekly_innovation_mult = 0.05
+	state_standard_of_living_add = 1
+}
+
 mca_wish_delayed = {
 	icon = "gfx/interface/icons/timed_modifier_icons/modifier_statue_negative.dds"
 	country_legitimacy_base_add = -5

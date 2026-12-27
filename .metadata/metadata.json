@@ -1,9 +1,9 @@
 {
   "name": "Merry Christmas, Austin!",
   "id": "merry.christmas.austin",
-  "version": "6.5",
+  "version": "6.6",
   "supported_game_version": "1.15.*",
-  "short_description": "A winter grand-campaign expansion dedicated to Austin Tang, built to play differently every campaign: 10 Christmas Wishes (3 different ones offered each Christmas) with 3 stages each, the Christmas Rivalry ladder of nations, a Winter Economy business cycle, winter political crises, an alternate-history chain from 1840 to the Austin Doctrine, summer Christmases in the south and festivals for every faith, Austin's reactions to your ruler and wars, plus the original Christmas storylines and Baron Humbug. In all 11 game languages.",
+  "short_description": "A winter grand-campaign expansion dedicated to Austin Tang, built to play differently every campaign: 11 Christmas Wishes (3 different ones offered each Christmas) with 3 stages each, the Christmas Rivalry ladder of nations, a Winter Economy business cycle, winter political crises, an alternate-history chain from 1840 to the Austin Doctrine, summer Christmases in the south and festivals for every faith, Austin's reactions to your ruler and wars, a road back after defeat, the Frost King, plus the original Christmas storylines and Baron Humbug. In all 11 game languages.",
   "tags": [
     "Events",
     "Gameplay"

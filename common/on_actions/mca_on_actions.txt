@@ -34,6 +34,7 @@ mca_wargoal_enforced = {
 	}
 	on_actions = {
 		mca_world_wargoal_enforced   # Austin after a defeat (we were the target)
+		mca_saga_wargoal_enforced    # counts wars won and lost; starts the Long Road Back
 	}
 }
 

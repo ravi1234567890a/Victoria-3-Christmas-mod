@@ -2,6 +2,18 @@
 
 All notable changes to Merry Christmas, Austin!, newest first. The latest version is also in the README.
 
+## 6.6
+- **New:** **The Long Road Back**, a three-Christmas story after a lost war, with exiles from the lost provinces and an ending that depends on what you did since.
+- **New:** a second villain, **Cornelius Frostwick, the Frost King**, in a four-Christmas arc for later campaigns, with four endings.
+- **New:** **The Chronicle of Austin's Christmases**, an epilogue to each of Austin's storylines that reads back your wars, laws, economy and Humbug, with dedications your campaign has to earn.
+- **New:** **The Lean Years**, the Christmas Ledger's band for three Christmases without real growth, and a reward when they end.
+- **New:** cotton, timber and wine winter events, with shortages in a boom and gluts in a slump.
+- **New:** four Winter of Discontent crises tied to specific laws: suffrage, labor and child-labor laws, censorship and serfdom.
+- **New:** Christmas in the far north (the Polar Night, the frozen rivers), Christmas under another flag for subject nations, and Christmas in the territories you rule.
+- **New:** an 11th wish, **A School in Every Village**, for literacy.
+- **New:** three rival pushbacks that depend on whether your rival is a military, trading or colonial power, and a description in the rivalry journal entry for each decoration on your tree.
+- **Counters:** the mod now counts the war goals you enforce and lose, for the Chronicle and the Long Road Back.
+
 ## 6.5
 - **New:** a **Legend of Austin Tang** journal entry. From the first December it shows a progress bar and a done or to-do line for each of the three conditions: the Grand Vision, *A Christmas Miracle* and Baron Humbug.
 - **New:** event art that fits the country. The ten videos the mod used most now switch to a matching Victoria 3 video when your capital is in Asia, the Middle East, Africa or Latin America, and some military and industry events change art with the era.
